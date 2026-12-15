@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Examination · LMS</title>
+<meta name="description" content="Online examination portal — timed MCQ tests with admin panel.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2313307f'/><path d='M9 16l5 5 9-10' stroke='white' stroke-width='3' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e3e7f4;--card:#fff;--ink:#1d2125;--mut:#5b6169;--line:#d5d9e0;--qbg:#d3e4f6;--info:#f8f9fa;--navy:#13307f;--soft:#c9d5ec;--red:#c8321f;--ok:#1b7a3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:4px;padding:8px 14px;min-height:38px;background:var(--soft);color:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+button.pri{background:var(--navy);color:#fff}button.del{background:transparent;color:var(--red);border:1px solid var(--red)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+input,textarea,select{font-size:16px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 10px;width:100%}
+h1{font-size:clamp(22px,3.4vw,30px);font-weight:600;text-align:center;margin:26px 0 22px;line-height:1.15}
+a{color:var(--navy)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.tab{background:#cfd3dc;font-size:11px;padding:4px 12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{background:#fff;display:flex;align-items:center;gap:8px;padding:8px 18px;border-bottom:1px solid var(--line)}
+header .lms{font-weight:700;letter-spacing:.3px;flex:1;cursor:pointer}
+header button{background:none;min-height:40px;padding:6px 10px;font-size:14px}
+main{max-width:1240px;width:100%;margin:0 auto;padding:0 16px 48px;flex:1}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:14px}
+.card{background:var(--card);border-radius:6px;padding:18px;box-shadow:0 1px 2px #0001}
+
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
+@media(max-width:820px){.exam{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1400px}
+.grid{gap:5px 3px}
+.tab .apple{width:17px;height:17px}
+.timer{display:flex;justify-content:flex-end;margin:28px 0 8px}
+.timer span{border:1px solid #333;background:#fff;padding:2px 8px;font-size:13px;font-variant-numeric:tabular-nums}
+.timer span.low{border-color:var(--red);color:var(--red);font-weight:700}
+.q{display:flex;gap:14px;align-items:flex-start}
+@media(max-width:560px){.q{flex-direction:column}.qinfo{width:100%!important}}
+.qinfo{width:130px;flex:none;background:var(--info);border:1px solid var(--line);padding:8px;font-size:12px;line-height:1.35}
+.qinfo b{font-size:15px}.qinfo p{margin:6px 0}
+.qinfo button{background:none;padding:2px 0;min-height:30px;font-size:12px;color:var(--mut)}
+.qinfo button.on{color:var(--red);font-weight:700}
+.qtext{flex:1;background:var(--qbg);border-radius:4px;padding:14px 18px 18px;width:100%}
+.qtext .stem{margin:0 0 12px;white-space:pre-wrap}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 6px;border-radius:4px;cursor:pointer;font-size:14px}
+.opt:hover{background:#ffffff60}
+.opt input{width:16px;height:16px;margin:3px 0 0;flex:none;accent-color:var(--navy)}
+.clear{background:none;padding:4px 6px;min-height:30px;font-size:13px;color:var(--navy);text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.side{display:grid;gap:14px}
+.side h3{margin:0 0 10px;font-size:15px}
+.grid{display:flex;flex-wrap:wrap;gap:5px}
+.nb{width:26px;height:34px;min-height:0;padding:0;border:1px solid #555;border-radius:2px;background:#fff;font-size:10px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.nb i{font-style:normal;flex:1;display:grid;place-items:center}
+.nb::after{content:"";height:12px;border-top:1px solid #888}
+.nb.ans::after{background:#8a8f96}
+.nb.cur{border-width:2px;border-color:#000}
+.nb.flag::before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 9px 9px 0;border-color:transparent var(--red) transparent transparent}
+.fin{background:none;padding:0;min-height:0;margin-top:12px;font-size:13px;color:var(--navy)}
+.fin:hover{text-decoration:underline}
+.cam{aspect-ratio:4/3;border-radius:2px;background:linear-gradient(160deg,#21324d,#0b1220);display:grid;place-items:center;color:#9fb2d4;font-size:12px;text-align:center;overflow:hidden}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam svg{width:44px;height:44px;display:block;margin:0 auto 6px}
+.warn{background:#fff3cd;border:1px solid #e0c46b;color:#6b5100;border-radius:4px;padding:8px 12px;font-size:13px;margin-top:10px}
+
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.tc h2{margin:0 0 4px;font-size:18px}.meta{color:var(--mut);font-size:13px;margin:0 0 14px}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--soft)}
+.badge.g{background:#d7f0df;color:var(--ok)}
+.field{display:grid;gap:4px;margin-bottom:12px}.field span{font-size:13px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px}.chk input{width:18px;height:18px;accent-color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--info)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button.on{background:var(--navy);color:#fff}
+.qe{border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:12px;background:var(--info)}
+.oe{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
+.oe input[type=radio]{width:18px;height:18px;accent-color:var(--ok)}
+.note{font-size:13px;color:var(--mut)}
+.err{color:var(--red);font-size:14px;margin:8px 0}
+.okm{color:var(--ok);font-size:14px;margin:8px 0}
+.big{font-size:40px;font-weight:700;color:var(--navy);margin:6px 0}
+.rv{border-bottom:1px solid var(--line);padding:10px 0}.rv p{margin:2px 0}
+.rv .y{color:var(--ok);font-weight:600}.rv .n{color:var(--red);font-weight:600}
+dialog{border:0;border-radius:8px;padding:22px;max-width:min(680px,94vw);width:100%;background:#fff;color:var(--ink)}
+dialog.sm{max-width:420px}
+dialog::backdrop{background:#0007}
+pre{background:var(--info);padding:10px;border-radius:4px;font-size:13px;overflow-x:auto}
+.auth{max-width:420px;margin:0 auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
+
+/* ---- match original Moodle / Safe Exam Browser look ---- */
+body{font-family:"Kanit","Nunito Sans",system-ui,sans-serif;font-weight:300;background:linear-gradient(180deg,#dfe3f2,#e6e9f5)}
+b,strong,th,h2,h3{font-weight:500}
+h1{font-weight:400;margin:34px 0 26px}
+.tab{background:#d8dbe3;color:#2b2f36;font-size:11px;padding:5px 12px;display:flex;gap:6px;align-items:center}
+.tab::before{content:"";width:11px;height:11px;border-radius:50%;border:1.5px solid #4a4f58;flex:none}
+.chrome{background:#e9ecf4;padding:2px 10px;border-bottom:1px solid #d3d7e2}
+.chrome button{background:none;min-height:32px;padding:0 8px;font-size:20px;line-height:1;color:#1f3c8a}
+header{padding:14px 22px;border-bottom:0;position:relative;background:#f7f8fc}
+header .lms{font-weight:400;font-size:15px;letter-spacing:0}
+#menuBtn{font-size:22px;line-height:1;padding:4px 8px;min-height:36px}
+.menu{position:absolute;right:14px;top:calc(100% - 4px);background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 16px #0002;display:grid;z-index:20;min-width:170px;padding:4px 0}
+.menu[hidden]{display:none}
+.menu button{background:none;text-align:left;border-radius:0;padding:10px 16px;min-height:0;font-size:14px}
+.menu button:hover{background:var(--info)}
+main{max-width:1320px;padding-bottom:40px}
+.exam{grid-template-columns:minmax(0,1fr) 275px;gap:10px}
+.exam>.card,.side>.card{border-radius:3px;box-shadow:none}
+.exam>.card{padding:12px 16px 16px}
+.eb{min-height:0;padding:5px 12px;font-size:12px;background:#b7c7e8;border:1px solid #8ea4d3;border-radius:3px}
+.timer{margin:44px 0 6px}
+.timer span{font-size:12px;border-color:#222;padding:2px 7px}
+.q{gap:12px}
+.qinfo{width:80px;font-size:11px;padding:6px 7px;background:#f6f7f9;border-color:#d9dce2;line-height:1.3}
+.qinfo b{font-size:13px}.qinfo p{margin:5px 0}
+.qinfo button{font-size:11px;min-height:26px}
+.qtext{background:#d5e5f6;border-radius:3px;padding:12px 18px 16px;font-size:13px}
+.qtext .stem{margin:0 0 14px}
+.opt{font-size:13px;padding:4px 6px;gap:8px}
+.opt input{width:14px;height:14px}
+.pager{margin-top:22px}
+.pv{min-height:0;padding:6px 14px;font-size:13px;background:#c7d2ec;border-radius:3px}
+.nx{min-height:0;padding:6px 12px;font-size:13px;background:#13237a;border-radius:3px}
+.side h3{font-size:15px;font-weight:500;margin:0 0 10px}
+.side h3.wh{font-size:19px;margin:26px 0 12px}
+.grid{gap:4px}
+.nb{width:24px;height:31px;border-color:#444;font-size:9px}
+.nb::after{height:11px}
+.fin{font-size:12px;margin-top:14px}
+.cam{border-radius:0}
+main{max-width:1240px;padding-inline:max(16px,5vw)}
+.exam{grid-template-columns:minmax(0,1fr) 290px}
+.qinfo button{text-align:left;display:block}
+.qinfo b{white-space:nowrap}
+.grid{gap:4px 3px}
+/* v3: bigger sizes */
+body{font-size:16px}
+.tab{font-size:12px;padding:6px 12px}
+.tab::before{content:none}
+.tab .apple{width:15px;height:15px;flex:none}
+header .lms{font-size:17px}
+h1{font-size:clamp(24px,3.6vw,34px)}
+.exam{grid-template-columns:minmax(0,1fr) 360px;gap:14px}
+.eb{font-size:14px;padding:7px 16px}
+.timer span{font-size:14px;padding:3px 9px}
+.qinfo{width:110px;font-size:13px;padding:8px 9px}
+.qinfo b{font-size:16px}
+.qinfo button{font-size:13px}
+.qtext{font-size:16px;padding:16px 22px 20px}
+.opt{font-size:16px;padding:6px 8px;gap:10px}
+.opt input{width:17px;height:17px;margin-top:4px}
+.pv,.nx{font-size:15px;padding:9px 18px}
+.side h3{font-size:18px}
+.side h3.wh{font-size:22px}
+.grid{gap:5px 4px}
+.nb{width:33px;height:42px;font-size:13px}
+.nb::after{height:14px}
+.nb.flag::before{border-width:0 11px 11px 0}
+.fin{font-size:15px;margin-top:16px}
+.clear{font-size:14px}
+@media(max-width:820px){.exam{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1400px}
+.exam{grid-template-columns:minmax(0,1fr) 400px}
+.grid{gap:6px 3px}
+.nb{width:37px;height:47px;font-size:15px}
+.nb::after{height:16px}
+.fin{font-size:16px}
+@media(max-width:820px){.exam{grid-template-columns:minmax(0,1fr)}}
+/* v5: SEB-style bottom bar, nav icons, question format */
+body{padding-bottom:58px}
+.chrome{display:flex;gap:4px;align-items:center}
+.chrome button{font-size:18px;min-width:34px}
+.chrome button:disabled{opacity:.35}
+#sebbar{position:fixed;left:0;right:0;bottom:0;z-index:40;font-family:system-ui,"Segoe UI",sans-serif}
+#sebbar .line{height:9px;background:#c6c9d0;border-top:1px solid #aeb2ba;position:relative}
+#sebbar .line::before{content:"";position:absolute;left:3px;top:1px;border-style:solid;border-width:3px 6px 3px 0;border-color:transparent #3d4148 transparent transparent}
+#sebbar .bar{height:44px;background:#fff;display:flex;align-items:center;gap:14px;padding:0 10px 0 6px;border-top:1px solid #d6d8de}
+#sebbar .logo{width:38px;height:38px;flex:none}
+#sebbar .sp{flex:1}
+#sebbar .sys{display:flex;align-items:center;gap:14px;font-size:12px;color:#222}
+#sebbar .sys svg{width:18px;height:18px}
+#sebbar .clk{text-align:right;line-height:1.25}
+#sebbar .pw{background:none;padding:0;min-height:0;width:30px;height:30px;display:grid;place-items:center}
+.qtext .stem{line-height:1.85;margin:0 0 18px}
+.qtext .stem sub,.opt sub{font-size:.72em}
+.opt{padding:9px 8px}
+.qtext .clear{color:#1f4fb4;text-decoration:none;margin:14px 0 0 6px;display:inline-block}
+.qtext .clear:hover{text-decoration:underline}
+.exam{grid-template-columns:minmax(0,1fr) 420px}
+.side>.card{padding:22px 20px}
+.grid{gap:10px 8px}
+.nb{width:35px;height:47px;border:1.5px solid #3a3d42;border-radius:5px;background:#fff;font-size:14px;overflow:hidden}
+.nb i{flex:none;height:22px;display:flex;align-items:flex-start;justify-content:center;padding-top:3px;line-height:1}
+.nb::after{content:"";flex:1;height:auto;border-top:0;background:none}
+.nb.ans::after{background:#9aa0a8;border-top:1.5px solid #3a3d42}
+.nb.cur{border:2.5px solid #000}
+.nb:hover{background:#f0f3fa}
+.fin{margin-top:20px}
+</style>
+</head>
+<body>
+<div class="tab"><span id="tabline">Online Examination</span></div>
+<div class="chrome"><button id="cFirst" aria-label="Exams home" title="Home">&#8676;</button><button id="cPrev" aria-label="Previous" title="Previous">&#10094;</button><button id="cNext" aria-label="Next" title="Next">&#10095;</button><button id="reload" aria-label="Reload page" title="Reload">&#8635;</button></div>
+<header>
+  <span class="lms" id="logo">LMS</span>
+  <button id="menuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <div class="menu" id="menu" hidden><button id="homeBtn">Exams</button><button id="adminBtn">Admin panel</button></div>
+</header>
+<div id="sebbar"><div class="line"></div><div class="bar">
+<svg class="logo" viewBox="0 0 40 40" aria-label="Online exam"><circle cx="20" cy="20" r="18.5" fill="#1b5fc9"/><circle cx="20" cy="20" r="15.5" fill="#3d86ea"/><rect x="12.5" y="9.5" width="15" height="20" rx="2" fill="#fff"/><path d="M15.5 14.5h9M15.5 18h9M15.5 21.5h5" stroke="#3d86ea" stroke-width="1.6" stroke-linecap="round"/><circle cx="27" cy="27" r="6" fill="#f08a24" stroke="#fff" stroke-width="1.5"/><path d="m24.4 27 1.8 1.8 3.4-3.6" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span class="sp"></span>
+<div class="sys"><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.3a9.5 9.5 0 0 1 13 0"/><path d="M8.7 15.6a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19" r="1.2" fill="#222"/></svg>
+<span>ENG</span><div class="clk" id="clk"></div>
+<button class="pw" id="pwBtn" aria-label="Exit to exams" title="Exit"><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button></div>
+</div></div>
+<main id="app"><h1>Loading…</h1></main>
+
+<dialog id="dlg" class="sm"><h3 id="dlgT" style="margin-top:0"></h3><p id="dlgB"></p><div class="row" style="justify-content:flex-end"><button id="dlgNo">Cancel</button><button class="pri" id="dlgYes">Confirm</button></div></dialog>
+<dialog id="rvd"><div id="rvb"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button id="rvc">Close</button></div></dialog>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script>
+{
+const SB_URL='https://jdxuzebrrklpouonhxsi.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpkeHV6ZWJycmtscG91b25oeHNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTMxODksImV4cCI6MjExMTI4OTE4OX0.ucvemTxxhzECpo0SQeq8E2zyY7sh0BtVI-n3kz_D-s0';
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'exam-portal-auth'}});
+
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L={get(k,d){try{const v=JSON.parse(localStorage.getItem('xp_'+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem('xp_'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('xp_'+k)}catch(e){}}};
+const L4='abcdefgh';
+const fx=v=>esc(v).replace(/&lt;=/g,'\u2264').replace(/&gt;=/g,'\u2265').replace(/!=/g,'\u2260')
+  .replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/_([0-9a-zA-Z]+)/g,'<sub>$1</sub>')
+  .replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/\^([0-9a-zA-Z]+)/g,'<sup>$1</sup>');
+const fmt=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
+const dt=t=>t?new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+const num=n=>Math.round(n*100)/100;
+const errMsg=e=>{const m=String(e?.message||e||'');
+  if(m.includes('no_attempts_left'))return 'You have used all the attempts allowed for this test. Ask your examiner if you need another attempt.';
+  if(m.includes('already_started'))return 'An attempt with this roll number has already been started. Continue on the same device, or ask your examiner to reset it.';
+  if(m.includes('test_closed'))return 'This test is closed now.';
+  if(m.includes('name_roll_required'))return 'Please enter your name and roll number.';
+  if(m.includes('Failed to fetch'))return 'No internet connection. Please try again.';
+  return m||'Something went wrong. Please try again.'};
+function ask(title,body,yes='Confirm'){
+  return new Promise(res=>{const d=$('#dlg');$('#dlgT').textContent=title;$('#dlgB').textContent=body;$('#dlgYes').textContent=yes;
+    const done=v=>{d.close();$('#dlgYes').onclick=$('#dlgNo').onclick=null;res(v)};
+    $('#dlgYes').onclick=()=>done(true);$('#dlgNo').onclick=()=>done(false);d.showModal()});
+}
+const S={tests:[],test:null,att:null,cred:null,page:0,offset:0,timer:null,view:'home',stream:null,camTried:false};
+function stopTimer(){if(S.timer){clearInterval(S.timer);S.timer=null}}
+function setTab(t){$('#tabline').textContent=t;document.title=t}
+
+/* ================= STUDENT ================= */
+async function home(){
+  S.view='home';stopTimer();setTab('Online Examination');
+  app.innerHTML='<h1>Available examinations</h1><div class="card"><p>Loading tests…</p></div>';
+  const {data,error}=await sb.from('exam_tests').select('id,title,duration,info,questions,show_result,neg,attempts_allowed,created_at').eq('active',true).order('created_at',{ascending:false});
+  if(S.view!=='home')return;
+  if(error){app.innerHTML=`<h1>Available examinations</h1><div class="card"><p class="err">${esc(errMsg(error))}</p><button id="rl">Retry</button></div>`;$('#rl').onclick=home;return}
+  S.tests=data;
+  app.innerHTML=`<h1>Available examinations</h1>
+  ${data.length?`<div class="list">${data.map(t=>{const c=L.get('att_'+t.id,null);const more=c?.done&&(!t.attempts_allowed||(c.no||1)<t.attempts_allowed);const st=c?.done?'<span class="badge g">Submitted</span>':c?'<span class="badge">In progress</span>':'';
+    return `<div class="card tc"><h2>${esc(t.title)}</h2><p class="meta">${t.questions.length} questions · Time limit ${t.duration} min ${st}</p>
+    <div class="row">${more?`<button class="pri" data-re="${esc(t.id)}">Re-attempt quiz</button><button data-t="${esc(t.id)}">View last attempt</button>`:`<button class="pri" data-t="${esc(t.id)}">${c?.done?'View attempt':c?'Continue attempt':'Attempt quiz'}</button>`}</div></div>`}).join('')}</div>`
+  :'<div class="card" style="text-align:center"><p>No exam is open right now. Please check again later.</p></div>'}`;
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=data.find(x=>x.id===b.dataset.t);const c=L.get('att_'+t.id,null);c?resume(t.id,c):start(t)});
+  app.querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>{const t=data.find(x=>x.id===b.dataset.re);start(t)});
+}
+
+function start(t){
+  S.view='start';setTab(t.title);
+  app.innerHTML=`<h1>${esc(t.title)}</h1>
+  <div class="card" style="max-width:620px;margin:0 auto">
+   ${t.info?`<p style="white-space:pre-wrap">${esc(t.info)}</p>`:''}
+   <p class="meta" style="text-align:center">Attempts allowed: ${t.attempts_allowed?t.attempts_allowed:'Unlimited'} · Time limit: ${t.duration} mins · Questions: ${t.questions.length}${+t.neg?` · Negative marking: −${t.neg} per wrong answer`:''}</p>
+   <form id="f"><label class="field"><span>Full name</span><input id="nm" required autocomplete="name" maxlength="120" value="${esc(L.get('me',{}).name||'')}"></label>
+   <label class="field"><span>Roll number</span><input id="rl" required maxlength="60" value="${esc(L.get('me',{}).roll||'')}"></label>
+   <p class="note">The timer starts when you click Attempt quiz and keeps running even if you close this page. When time is up, your answers are submitted automatically. Leaving this tab during the test is recorded.</p>
+   <div class="row"><button type="button" id="bk">Back</button><button class="pri" id="go">Attempt quiz</button></div><p class="err" id="er"></p></form></div>`;
+  $('#bk').onclick=home;
+  $('#f').onsubmit=async e=>{e.preventDefault();const name=$('#nm').value.trim(),roll=$('#rl').value.trim();if(!name||!roll)return;
+    $('#go').disabled=true;$('#er').textContent='';
+    const {data,error}=await sb.rpc('exam_start',{p_test:t.id,p_name:name,p_roll:roll});
+    if(error){$('#go').disabled=false;$('#er').textContent=errMsg(error);return}
+    L.set('me',{name,roll});const c={id:data.id,token:data.token,no:data.attempt_no};L.set('att_'+t.id,c);resume(t.id,c)};
+}
+
+async function resume(testId,c){
+  app.innerHTML='<h1>Loading your attempt…</h1>';
+  const {data,error}=await sb.rpc('exam_load',{p_id:c.id,p_token:c.token});
+  if(error){L.del('att_'+testId);app.innerHTML=`<h1>Attempt not found</h1><div class="card" style="text-align:center"><p>Your attempt may have been reset by the examiner.</p><button class="pri" id="h">Back to exams</button></div>`;$('#h').onclick=home;return}
+  S.cred=c;S.test=data.test;S.att=data.attempt;S.att.answers=S.att.answers||{};S.att.flags=S.att.flags||{};
+  S.offset=new Date(data.now).getTime()-Date.now();S.page=0;
+  if(S.att.submitted_at){L.set('att_'+testId,{...c,done:true,no:S.att.attempt_no||1});return done()}
+  attempt();
+}
+const now=()=>Date.now()+S.offset;
+const left=()=>S.test.duration*60-(now()-new Date(S.att.started_at).getTime())/1000;
+
+/* autosave: one request at a time */
+let saving=false,pending=false,saveT=null;
+function queueSave(){clearTimeout(saveT);saveT=setTimeout(persist,500)}
+async function persist(){
+  if(saving){pending=true;return}
+  saving=true;
+  const {data,error}=await sb.rpc('exam_save',{p_id:S.cred.id,p_token:S.cred.token,p_answers:S.att.answers,p_flags:S.att.flags,p_switches:S.att.switches||0});
+  saving=false;
+  const el=$('#saveErr');
+  if(error){if(el)el.textContent='Could not save — check your internet. Your answers are kept on this screen and will be saved when you reconnect.';setTimeout(queueSave,4000)}
+  else{if(el)el.textContent='';if(data&&!data.ok&&data.reason==='time_up'&&S.view!=='done')submit(true)}
+  if(pending){pending=false;persist()}
+}
+
+async function camera(){
+  if(S.camTried)return;S.camTried=true;
+  try{S.stream=await navigator.mediaDevices.getUserMedia({video:{width:320,height:240},audio:false});attachCam()}catch(e){S.stream=null;const c=$('#camtxt');if(c)c.textContent='Camera not available'}
+}
+function attachCam(){const v=$('#camv');if(v&&S.stream){v.srcObject=S.stream;v.hidden=false;const p=$('#camph');if(p)p.hidden=true}}
+function stopCam(){if(S.stream){S.stream.getTracks().forEach(t=>t.stop());S.stream=null}S.camTried=false}
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(S.view==='attempt'||S.view==='summary')&&S.att&&!S.att.submitted_at){S.att.switches=(S.att.switches||0)+1;queueSave()}
+  if(!document.hidden&&S.view==='attempt')attempt()});
+
+function attempt(){
+  S.view='attempt';
+  const t=S.test,a=S.att,i=S.page,q=t.questions[i],n=t.questions.length;
+  if(left()<=0)return submit(true);
+  const ans=a.answers[i];
+  setTab(t.title+' (page '+(i+1)+' of '+n+')');
+  app.innerHTML=`<h1>${esc(t.title)}</h1>
+  <div class="exam"><section class="card">
+    <button id="bk" class="eb">Back</button>
+    ${a.switches?`<div class="warn">You left the exam tab ${a.switches} time${a.switches>1?'s':''}. This is recorded and visible to your examiner.</div>`:''}
+    <div class="timer"><span id="tm">Time left ${fmt(left())}</span></div>
+    <div class="q"><div class="qinfo"><b>Question ${i+1}</b><p>${ans!=null?'Answer saved':'Not yet answered'}</p><p>Marked out of ${num(+(q.marks??1)).toFixed(2)}</p>
+      <button id="fl" class="${a.flags[i]?'on':''}">⚑ ${a.flags[i]?'Remove flag':'Flag question'}</button></div>
+     <div class="qtext"><p class="stem">${fx(q.q)}</p>
+      ${q.opts.map((o,k)=>`<label class="opt"><input type="radio" name="o" value="${k}" ${ans===k?'checked':''}><span>${L4[k]}. &nbsp;&nbsp;${fx(o)}</span></label>`).join('')}
+      ${ans!=null?'<button class="clear" id="clr">Clear my choice</button>':''}</div></div>
+    <p class="err" id="saveErr"></p>
+    <div class="pager"><button id="pv" class="pv" ${i===0?'disabled':''}>Previous page</button><button class="pri nx" id="nx">${i===n-1?'Finish attempt':'Next page'}</button></div>
+  </section>
+  <aside class="side"><div class="card"><h3>Quiz navigation</h3>
+    <div class="grid">${t.questions.map((_,k)=>`<button class="nb ${a.answers[k]!=null?'ans':''} ${k===i?'cur':''} ${a.flags[k]?'flag':''}" data-p="${k}" aria-label="Question ${k+1}"><i>${k+1}</i></button>`).join('')}</div>
+    <button class="fin" id="fn">Finish attempt ...</button>
+   <h3 class="wh">Webcam</h3><div class="cam"><video id="camv" autoplay muted playsinline hidden></video><div id="camph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><span id="camtxt">Starting camera…</span><br>${esc(a.name)} · ${esc(a.roll)}</div></div></div>
+  </aside></div>`;
+  app.querySelectorAll('input[name=o]').forEach(r=>r.onchange=()=>{a.answers[i]=+r.value;queueSave();attempt()});
+  const c=$('#clr');if(c)c.onclick=()=>{delete a.answers[i];queueSave();attempt()};
+  $('#fl').onclick=()=>{if(a.flags[i])delete a.flags[i];else a.flags[i]=true;queueSave();attempt()};
+  $('#pv').onclick=()=>{if(i>0){S.page--;attempt()}};
+  $('#nx').onclick=()=>{if(i<n-1){S.page++;attempt();window.scrollTo(0,0)}else summary()};
+  $('#fn').onclick=summary;
+  $('#bk').onclick=()=>{persist();stopTimer();stopCam();home()};
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.page=+b.dataset.p;attempt()});
+  if(S.stream)attachCam();else if(!S.camTried)camera();else{const ct=$('#camtxt');if(ct)ct.textContent='Camera not available'}
+  startTimer();
+}
+function startTimer(){
+  if(S.timer)return;
+  S.timer=setInterval(()=>{const s=left(),el=$('#tm');
+    if(el){el.textContent='Time left '+fmt(s);el.classList.toggle('low',s<300)}
+    if(s<=0){stopTimer();submit(true)}},1000);
+}
+function summary(){
+  S.view='summary';
+  const t=S.test,a=S.att;setTab(t.title+' — Summary');
+  app.innerHTML=`<h1>${esc(t.title)}</h1><div class="card" style="max-width:760px;margin:0 auto">
+   <h2 style="margin-top:0;font-size:20px">Summary of attempt</h2>
+   <div class="timer" style="margin-top:0"><span id="tm">Time left ${fmt(left())}</span></div>
+   <table class="stack"><thead><tr><th>Question</th><th>Status</th></tr></thead><tbody>
+   ${t.questions.map((_,k)=>`<tr><td><button class="clear" data-p="${k}">${k+1}${a.flags[k]?' ⚑':''}</button></td><td>${a.answers[k]!=null?'Answer saved':'Not yet answered'}</td></tr>`).join('')}</tbody></table>
+   <div class="row" style="justify-content:center;margin-top:18px"><button id="rt">Return to attempt</button><button class="pri" id="sb">Submit all and finish</button></div>
+   <p class="err" id="saveErr" style="text-align:center"></p>
+   <p class="note" style="text-align:center">This attempt must be submitted by ${dt(new Date(a.started_at).getTime()+t.duration*60000)}.</p></div>`;
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.page=+b.dataset.p;attempt()});
+  $('#rt').onclick=attempt;
+  $('#sb').onclick=async()=>{if(await ask('Submit all your answers and finish?','Once you submit, you will no longer be able to change your answers for this attempt.','Submit all and finish'))submit(false)};
+  startTimer();
+}
+let submitting=false;
+async function submit(auto){
+  if(submitting)return;submitting=true;stopTimer();clearTimeout(saveT);
+  app.innerHTML='<h1>Submitting…</h1>';
+  let tries=0,res;
+  while(tries<5){res=await sb.rpc('exam_submit',{p_id:S.cred.id,p_token:S.cred.token,p_answers:S.att.answers,p_flags:S.att.flags,p_switches:S.att.switches||0,p_auto:!!auto});
+    if(!res.error)break;tries++;await new Promise(r=>setTimeout(r,2000))}
+  submitting=false;
+  if(res.error){app.innerHTML=`<h1>Could not submit</h1><div class="card" style="text-align:center"><p class="err">${esc(errMsg(res.error))}</p><button class="pri" id="rt">Try again</button></div>`;$('#rt').onclick=()=>submit(auto);return}
+  Object.assign(S.att,{submitted_at:res.data.submitted_at,auto:res.data.auto,score:res.data.score,total:res.data.total});
+  L.set('att_'+S.test.id,{...S.cred,done:true,no:S.att.attempt_no||1});
+  done();
+}
+function done(){
+  S.view='done';stopTimer();stopCam();
+  const t=S.test,a=S.att,n=t.questions.length,c=Object.keys(a.answers||{}).length;setTab(t.title+' — Submitted');
+  app.innerHTML=`<h1>${esc(t.title)}</h1><div class="card" style="max-width:620px;margin:0 auto;text-align:center">
+   <h2 style="margin-top:0;font-size:20px">Your attempt has been submitted</h2>
+   ${a.auto?'<p class="err">Time was up, so your answers were submitted automatically.</p>':''}
+   ${a.score!=null?`<p class="note" style="margin:0">Your score</p><p class="big">${num(+a.score)} / ${num(+a.total)}</p>`:''}
+   <table style="margin:12px 0"><tbody><tr><th>Name</th><td>${esc(a.name)}</td></tr><tr><th>Roll number</th><td>${esc(a.roll)}</td></tr>
+   <tr><th>Started on</th><td>${dt(a.started_at)}</td></tr><tr><th>Completed on</th><td>${dt(a.submitted_at)}</td></tr><tr><th>Answered</th><td>${c} of ${n}</td></tr></tbody></table>
+   ${a.score==null?'<p class="note">Marks will be shared by your examiner.</p>':''}<button class="pri" id="h">Back to exams</button></div>`;
+  $('#h').onclick=home;
+}
+
+/* ================= ADMIN ================= */
+const A={tab:'tests',edit:null,tests:[],resTest:null};
+async function admin(){
+  S.view='admin';stopTimer();stopCam();setTab('Admin panel');
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session)return login();
+  const {data:isA,error}=await sb.rpc('is_exam_admin');
+  if(error){app.innerHTML=`<h1>Admin panel</h1><div class="card"><p class="err">${esc(errMsg(error))}</p></div>`;return}
+  if(!isA)return claim(session);
+  if(A.edit)return editor();
+  app.innerHTML=`<h1>Admin panel</h1><div class="row" style="justify-content:space-between;margin-bottom:14px"><div class="tabs" style="margin:0"><button data-tab="tests" class="${A.tab==='tests'?'on':''}">Tests</button><button data-tab="results" class="${A.tab==='results'?'on':''}">Results</button></div>
+   <div class="row"><span class="note">${esc(session.user.email)}</span><button id="lo">Log out</button></div></div><div id="ap"><div class="card">Loading…</div></div>`;
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{A.tab=b.dataset.tab;admin()});
+  $('#lo').onclick=async()=>{await sb.auth.signOut();admin()};
+  const r=await sb.from('exam_tests').select('*').order('created_at',{ascending:false});
+  if(r.error){$('#ap').innerHTML=`<div class="card"><p class="err">${esc(errMsg(r.error))}</p></div>`;return}
+  A.tests=r.data;
+  A.tab==='tests'?testsTab():resultsTab();
+}
+function login(mode='in'){
+  app.innerHTML=`<h1>Admin ${mode==='in'?'login':'sign up'}</h1><div class="card auth"><form id="f">
+   <label class="field"><span>Email</span><input id="em" type="email" required autocomplete="email"></label>
+   <label class="field"><span>Password</span><input id="pw" type="password" required minlength="6" autocomplete="${mode==='in'?'current-password':'new-password'}"></label>
+   <button class="pri" id="go" style="width:100%">${mode==='in'?'Log in':'Create admin account'}</button>
+   <p class="err" id="er"></p><p class="okm" id="ok"></p></form>
+   <p class="note" style="text-align:center">${mode==='in'?'First time? <a href="#admin" id="sw">Create an admin account</a>':'Already have an account? <a href="#admin" id="sw">Log in</a>'}</p></div>`;
+  $('#sw').onclick=e=>{e.preventDefault();login(mode==='in'?'up':'in')};
+  $('#f').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;$('#er').textContent='';
+    const email=$('#em').value.trim(),password=$('#pw').value;
+    const r=mode==='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+'/#admin'}});
+    $('#go').disabled=false;
+    if(r.error){$('#er').textContent=r.error.message;return}
+    if(!r.data.session){$('#ok').textContent='Account created. Open the confirmation email we sent you, then come back and log in.';return}
+    admin()};
+}
+function claim(session){
+  app.innerHTML=`<h1>Admin setup</h1><div class="card auth"><p>You are logged in as <b>${esc(session.user.email)}</b>, but this account is not an admin yet. Enter the admin setup code to activate it.</p>
+   <form id="f"><label class="field"><span>Setup code</span><input id="cd" required autocomplete="off"></label><button class="pri" id="go">Activate admin</button>
+   <p class="err" id="er"></p></form><button id="lo" style="margin-top:8px">Log out</button></div>`;
+  $('#lo').onclick=async()=>{await sb.auth.signOut();admin()};
+  $('#f').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;
+    const {data,error}=await sb.rpc('exam_claim_admin',{p_code:$('#cd').value.trim()});$('#go').disabled=false;
+    if(error)return $('#er').textContent=errMsg(error);if(!data)return $('#er').textContent='Wrong setup code.';admin()};
+}
+function testsTab(){
+  const ap=$('#ap');const ts=A.tests;
+  ap.innerHTML=`<div class="row" style="margin-bottom:12px"><button class="pri" id="nw">+ New test</button></div>
+  ${ts.length?`<div class="card"><table class="stack"><thead><tr><th>Test</th><th>Questions</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+  ${ts.map(t=>`<tr><td><b>${esc(t.title)}</b><br><span class="note">Created ${dt(t.created_at)}</span></td><td>${t.questions.length}</td><td>${t.duration} min<br><span class="note">${t.attempts_allowed?t.attempts_allowed+' attempt'+(t.attempts_allowed>1?'s':''):'Unlimited'}</span></td>
+   <td><span class="badge ${t.active?'g':''}">${t.active?'Open':'Closed'}</span></td>
+   <td><div class="row"><button data-e="${esc(t.id)}">Edit</button><button data-o="${esc(t.id)}">${t.active?'Close':'Open'}</button><button data-r="${esc(t.id)}">Results</button><button data-ra="${esc(t.id)}" title="Give every student one more attempt">Allow re-attempt</button><button class="del" data-d="${esc(t.id)}">Delete</button></div></td></tr>`).join('')}
+  </tbody></table></div>`:'<div class="card"><p>No tests yet. Click “New test” to make your first one.</p></div>'}<p class="err" id="ae"></p>`;
+  $('#nw').onclick=()=>{A.edit={id:crypto.randomUUID(),title:'',duration:60,info:'',active:true,show_result:false,neg:0,attempts_allowed:1,questions:[{q:'',opts:['','','',''],marks:1,c:0}],isNew:true};editor()};
+  ap.querySelectorAll('[data-e]').forEach(b=>b.onclick=async()=>{const t=A.tests.find(x=>x.id===b.dataset.e);
+    const {data:k}=await sb.from('exam_keys').select('correct').eq('test_id',t.id).maybeSingle();
+    A.edit={...t,questions:t.questions.map((q,i)=>({...q,opts:[...q.opts],c:k?.correct?.[i]??0}))};editor()});
+  ap.querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{const t=A.tests.find(x=>x.id===b.dataset.o);b.disabled=true;
+    const {error}=await sb.from('exam_tests').update({active:!t.active}).eq('id',t.id);if(error)$('#ae').textContent=errMsg(error);else admin()});
+  ap.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{A.resTest=b.dataset.r;A.tab='results';admin()});
+  ap.querySelectorAll('[data-ra]').forEach(b=>b.onclick=async()=>{const t=A.tests.find(x=>x.id===b.dataset.ra);
+    if(!t.attempts_allowed){$('#ae').textContent='This test already allows unlimited attempts.';return}
+    if(!await ask('Allow one more attempt?','Every student will be able to take “'+t.title+'” one more time (attempts allowed: '+t.attempts_allowed+' → '+(t.attempts_allowed+1)+'). Old attempts and scores are kept.','Allow re-attempt'))return;
+    const {error}=await sb.from('exam_tests').update({attempts_allowed:t.attempts_allowed+1,active:true}).eq('id',t.id);if(error)$('#ae').textContent=errMsg(error);else admin()});
+  ap.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{const t=A.tests.find(x=>x.id===b.dataset.d);
+    if(!await ask('Delete “'+t.title+'”?','The test, its answer key and ALL student attempts for it will be deleted permanently.','Delete'))return;
+    const {error}=await sb.from('exam_tests').delete().eq('id',t.id);if(error)$('#ae').textContent=errMsg(error);else admin()});
+}
+function editor(){
+  S.view='admin';const e=A.edit;setTab(e.isNew?'New test':'Edit test');
+  app.innerHTML=`<h1>${e.isNew?'New test':'Edit test'}</h1><div class="card">
+   <label class="field"><span>Test title</span><input id="ti" value="${esc(e.title)}" placeholder="Mock End Semester Examination"></label>
+   <div class="row" style="align-items:flex-end"><label class="field" style="width:170px"><span>Time limit (minutes)</span><input id="du" type="number" min="1" value="${e.duration}"></label>
+   <label class="field" style="width:220px"><span>Negative marks per wrong answer</span><input id="ng" type="number" min="0" step="0.25" value="${+e.neg||0}"></label></div>
+   <div class="row" style="margin-bottom:12px"><label class="chk"><input type="checkbox" id="ac" ${e.active?'checked':''}> Open for students</label>
+   <label class="chk"><input type="checkbox" id="sr" ${e.show_result?'checked':''}> Show score to students after submit</label></div>
+   <label class="field" style="max-width:260px"><span>Attempts allowed per student</span><select id="at">${[1,2,3,4,5,0].map(v=>`<option value="${v}" ${(e.attempts_allowed??1)===v?'selected':''}>${v||'Unlimited'}</option>`).join('')}</select></label>
+   <p class="note" style="margin-top:-4px">Tip: write x_1 for x₁, x^2 for x², &lt;= for ≤ and &gt;= for ≥. Press Enter in a question for a new line.</p>
+   <label class="field"><span>Instructions (optional)</span><textarea id="in" rows="2">${esc(e.info)}</textarea></label></div>
+  <div class="row" style="justify-content:space-between;margin:22px 0 10px"><h2 style="font-size:18px;margin:0">Questions (${e.questions.length})</h2><span class="note">Total marks: ${num(e.questions.reduce((s,q)=>s+(+q.marks||0),0))}</span></div>
+  <div id="qs">${e.questions.map((q,i)=>`<div class="qe"><div class="row" style="justify-content:space-between"><b>Question ${i+1}</b>
+    <div class="row"><label class="row" style="gap:6px;font-size:13px">Marks <input type="number" min="0" step="0.5" value="${q.marks??1}" data-m="${i}" style="width:80px"></label>
+    <button data-up="${i}" ${i===0?'disabled':''} aria-label="Move up">↑</button><button class="del" data-x="${i}">Remove</button></div></div>
+    <textarea rows="2" data-q="${i}" placeholder="Type the question" style="margin-top:8px">${esc(q.q)}</textarea>
+    ${q.opts.map((o,k)=>`<div class="oe"><input type="radio" name="c${i}" data-c="${i}" value="${k}" ${q.c===k?'checked':''} aria-label="Correct answer ${L4[k]}"><b>${L4[k]}.</b><input data-o="${i}-${k}" value="${esc(o)}" placeholder="Option ${L4[k]}"></div>`).join('')}
+    <div class="row"><button data-ao="${i}" style="font-size:13px" ${q.opts.length>=8?'disabled':''}>+ Option</button>${q.opts.length>2?`<button data-ro="${i}" style="font-size:13px">− Option</button>`:''}<span class="note">Select the green circle next to the correct answer.</span></div></div>`).join('')}</div>
+  <div class="row"><button id="aq">+ Add question</button><button id="bi">Bulk import</button></div>
+  <div id="bulk" hidden class="card" style="margin-top:12px"><p class="note">Paste as many questions as you like. Put * before the correct option and leave a blank line between questions.</p>
+   <pre>Who is the writer of "Vande Mataram" song?
+a) Mahadevi Verma
+*b) Bankim Chandra Chatterjee
+c) M F Hussain
+d) Rabindranath Tagore</pre><textarea id="bt" rows="8"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="bd">Add these questions</button></div></div>
+  <p class="err" id="ee"></p><p class="okm" id="eo"></p>
+  <div class="row" style="margin-top:18px;position:sticky;bottom:0;background:var(--bg);padding:10px 0;z-index:2"><button id="cn">Cancel</button><button class="pri" id="sv">Save test</button></div>`;
+  const sync=()=>{e.title=$('#ti').value;e.duration=Math.max(1,parseInt($('#du').value)||1);e.neg=Math.max(0,+$('#ng').value||0);e.active=$('#ac').checked;e.show_result=$('#sr').checked;e.attempts_allowed=+$('#at').value;e.info=$('#in').value;
+    app.querySelectorAll('[data-q]').forEach(x=>e.questions[+x.dataset.q].q=x.value);
+    app.querySelectorAll('[data-m]').forEach(x=>e.questions[+x.dataset.m].marks=Math.max(0,+x.value||0));
+    app.querySelectorAll('input[data-o]').forEach(x=>{const [i,k]=x.dataset.o.split('-').map(Number);e.questions[i].opts[k]=x.value});
+    app.querySelectorAll('[data-c]:checked').forEach(x=>e.questions[+x.dataset.c].c=+x.value)};
+  const keep=fn=>()=>{sync();const y=scrollY;fn();editor();scrollTo(0,y)};
+  $('#aq').onclick=()=>{sync();e.questions.push({q:'',opts:['','','',''],marks:1,c:0});editor();scrollTo(0,document.body.scrollHeight)};
+  app.querySelectorAll('[data-x]').forEach(b=>b.onclick=keep(()=>e.questions.splice(+b.dataset.x,1)));
+  app.querySelectorAll('[data-up]').forEach(b=>b.onclick=keep(()=>{const i=+b.dataset.up;[e.questions[i-1],e.questions[i]]=[e.questions[i],e.questions[i-1]]}));
+  app.querySelectorAll('[data-ao]').forEach(b=>b.onclick=keep(()=>{const q=e.questions[+b.dataset.ao];if(q.opts.length<8)q.opts.push('')}));
+  app.querySelectorAll('[data-ro]').forEach(b=>b.onclick=keep(()=>{const q=e.questions[+b.dataset.ro];q.opts.pop();if(q.c>=q.opts.length)q.c=0}));
+  $('#bi').onclick=()=>{$('#bulk').hidden=!$('#bulk').hidden};
+  $('#bd').onclick=()=>{sync();const blocks=$('#bt').value.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);let added=0;
+    for(const b of blocks){const lines=b.split('\n').map(l=>l.trim()).filter(Boolean);const opts=[];let c=0;const stem=[];
+      for(const l of lines){const m=l.match(/^(\*?)\s*\(?([a-hA-H])[\).:]\s*(.*?)\s*(\*?)$/);if(m&&(opts.length||stem.length)){if(m[1]||m[4])c=opts.length;opts.push(m[3])}else if(!opts.length)stem.push(l.replace(/^(Q\.?\s*\d*[:.)]|\d+[.)])\s*/i,''))}
+      if(stem.length&&opts.length>=2){e.questions.push({q:stem.join('\n'),opts:opts.slice(0,8),marks:1,c});added++}}
+    e.questions=e.questions.filter(q=>q.q.trim()||q.opts.some(o=>o.trim()));editor();
+    if(added)$('#eo').textContent=added+' question(s) added. Click Save test to keep them.';else $('#ee').textContent='No questions found. Check the format.'};
+  $('#cn').onclick=()=>{A.edit=null;admin()};
+  $('#sv').onclick=async()=>{sync();$('#ee').textContent='';
+    if(!e.title.trim())return $('#ee').textContent='Give the test a title.';
+    if(!e.questions.length)return $('#ee').textContent='Add at least one question.';
+    const bad=e.questions.findIndex(q=>!q.q.trim()||q.opts.filter(o=>o.trim()).length<2||!q.opts[q.c]?.trim());
+    if(bad>=0)return $('#ee').textContent='Question '+(bad+1)+' needs text, at least 2 options, and a correct answer that is not empty.';
+    const qs=e.questions.map(q=>{const kp=q.opts.map((o,k)=>({o:o.trim(),k})).filter(x=>x.o);return {q:q.q.trim(),opts:kp.map(x=>x.o),marks:+q.marks,c:kp.findIndex(x=>x.k===q.c)}});
+    const row={id:e.id,title:e.title.trim(),duration:e.duration,neg:e.neg,info:e.info.trim(),active:e.active,show_result:e.show_result,attempts_allowed:e.attempts_allowed??1,questions:qs.map(({q,opts,marks})=>({q,opts,marks}))};
+    $('#sv').disabled=true;$('#sv').textContent='Saving…';
+    const r1=await sb.from('exam_tests').upsert(row);
+    const r2=r1.error?r1:await sb.from('exam_keys').upsert({test_id:e.id,correct:qs.map(q=>q.c)});
+    if(r2.error){$('#sv').disabled=false;$('#sv').textContent='Save test';$('#ee').textContent=errMsg(r2.error);return}
+    A.edit=null;A.tab='tests';admin()};
+}
+async function resultsTab(){
+  const ap=$('#ap');
+  if(!A.tests.length){ap.innerHTML='<div class="card"><p>No tests yet.</p></div>';return}
+  if(!A.tests.some(t=>t.id===A.resTest))A.resTest=A.tests[0].id;
+  const t=A.tests.find(x=>x.id===A.resTest);
+  ap.innerHTML=`<div class="row" style="margin-bottom:12px"><select id="rs" style="max-width:420px">${A.tests.map(x=>`<option value="${esc(x.id)}" ${x.id===A.resTest?'selected':''}>${esc(x.title)}</option>`).join('')}</select><button id="rf">Refresh</button><button id="dl">Download CSV</button></div><div id="rt" class="card"><p>Loading results…</p></div>`;
+  $('#rs').onchange=()=>{A.resTest=$('#rs').value;resultsTab()};$('#rf').onclick=resultsTab;
+  const [ra,rk]=await Promise.all([sb.from('exam_attempts').select('id,name,roll,answers,switches,started_at,submitted_at,auto,attempt_no').eq('test_id',t.id).order('started_at'),sb.from('exam_keys').select('correct').eq('test_id',t.id).maybeSingle()]);
+  if(ra.error){$('#rt').innerHTML=`<p class="err">${esc(errMsg(ra.error))}</p>`;return}
+  const key=rk.data?.correct||[];const total=t.questions.reduce((s,q)=>s+(+(q.marks??1)),0);
+  const rows=ra.data.map(a=>{let sc=0,cor=0,wr=0;t.questions.forEach((q,i)=>{const v=a.answers?.[i];if(v==null)return;if(v===key[i]){sc+=+(q.marks??1);cor++}else{sc-=+t.neg||0;wr++}});return {a,sc:num(sc),cor,wr}})
+    .sort((x,y)=>y.sc-x.sc);
+  const sub=rows.filter(r=>r.a.submitted_at);const avg=sub.length?num(sub.reduce((s,r)=>s+r.sc,0)/sub.length):0;
+  $('#rt').innerHTML=rows.length?`<div class="row" style="gap:28px;margin-bottom:10px"><div><span class="note">Attempts</span><div style="font-size:24px;font-weight:700">${rows.length}</div></div><div><span class="note">Submitted</span><div style="font-size:24px;font-weight:700">${sub.length}</div></div><div><span class="note">Average</span><div style="font-size:24px;font-weight:700">${avg} / ${num(total)}</div></div><div><span class="note">Highest</span><div style="font-size:24px;font-weight:700">${sub.length?Math.max(...sub.map(r=>r.sc)):0}</div></div></div>
+   <div class="scroll"><table class="stack"><thead><tr><th>Rank</th><th>Name</th><th>Roll no.</th><th>Attempt</th><th>Submitted</th><th>Score</th><th>Right / Wrong</th><th>Tab switches</th><th></th></tr></thead><tbody>
+   ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.a.name)}</td><td>${esc(r.a.roll)}</td><td>#${r.a.attempt_no||1}</td><td>${r.a.submitted_at?dt(r.a.submitted_at)+(r.a.auto?' (time up)':''):'<span class="badge">In progress</span>'}</td><td><b>${r.sc}</b> / ${num(total)}</td><td>${r.cor} / ${r.wr}</td><td>${r.a.switches?`<span style="color:var(--red);font-weight:700">${r.a.switches}</span>`:'0'}</td><td><div class="row"><button data-v="${esc(r.a.id)}">View</button><button class="del" data-x="${esc(r.a.id)}">Reset</button></div></td></tr>`).join('')}</tbody></table></div>`:'<p>No one has attempted this test yet.</p>';
+  $('#dl').onclick=()=>{const csv=['Rank,Name,Roll,Started,Submitted,Score,Total,Right,Wrong,Tab switches',...rows.map((r,i)=>[i+1,r.a.name,r.a.roll,dt(r.a.started_at),r.a.submitted_at?dt(r.a.submitted_at):'In progress',r.sc,num(total),r.cor,r.wr,r.a.switches||0].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n');
+    const u=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download=t.title.replace(/[^\w ]+/g,'').trim()+' results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+  ap.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const r=rows.find(x=>x.a.id===b.dataset.v);
+    $('#rvb').innerHTML=`<h3 style="margin-top:0">${esc(r.a.name)} · ${esc(r.a.roll)} — ${r.sc} / ${num(total)}</h3>`+t.questions.map((q,i)=>{const v=r.a.answers?.[i];const ok=v!=null&&v===key[i];
+      return `<div class="rv"><p><b>Q${i+1}.</b> <span style="white-space:pre-wrap">${fx(q.q)}</span></p><p>Answer: ${v==null?'<span class="note">Not answered</span>':`<span class="${ok?'y':'n'}">${L4[v]}. ${esc(q.opts[v])} ${ok?'✓':'✗'}</span>`}</p>${ok?'':`<p class="note">Correct: ${L4[key[i]]}. ${esc(q.opts[key[i]])}</p>`}</div>`}).join('');
+    $('#rvd').showModal()});
+  ap.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{const r=rows.find(x=>x.a.id===b.dataset.x);
+    if(!await ask('Reset this attempt?','“'+r.a.name+'” ('+r.a.roll+') will be able to take this test again from the start. Their current answers will be deleted.','Reset'))return;
+    const {error}=await sb.from('exam_attempts').delete().eq('id',r.a.id);if(error)alert(errMsg(error));resultsTab()});
+}
+$('#rvc').onclick=()=>$('#rvd').close();
+
+
+/* hide host-injected badges (e.g. "Powered by Netlify") */
+const ours=new Set(['tab','chrome','app','dlg','rvd','sebbar']);
+function hideInjected(){for(const el of [...document.body.children,...document.documentElement.children]){
+  if(el===document.head||el===document.body||['SCRIPT','STYLE','LINK','HEADER','MAIN','DIALOG'].includes(el.tagName))continue;
+  if(el.classList&&(el.classList.contains('tab')||el.classList.contains('chrome')))continue;
+  if(ours.has(el.id))continue;
+  el.style.setProperty('display','none','important')}}
+hideInjected();new MutationObserver(hideInjected).observe(document.documentElement,{childList:true,subtree:false});new MutationObserver(hideInjected).observe(document.body,{childList:true});
+{const tick=()=>{const d=new Date();$('#clk').innerHTML=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'<br>'+d.toLocaleDateString('en-GB').replace(/\//g,'-')};tick();setInterval(tick,15000)}
+$('#cFirst').onclick=$('#pwBtn').onclick=()=>{if(S.view==='attempt'||S.view==='summary'){clearTimeout(saveT);persist();stopTimer();stopCam()}A.edit=null;if(location.hash)location.hash='';else home()};
+$('#cPrev').onclick=()=>{if(S.view==='attempt'&&S.page>0){S.page--;attempt()}else if(S.view==='summary'){attempt()}};
+$('#cNext').onclick=()=>{if(S.view==='attempt'){if(S.page<S.test.questions.length-1){S.page++;attempt()}else summary()}};
+/* ================= ROUTER ================= */
+function route(){if(location.hash==='#admin')admin();else home()}
+const closeMenu=()=>{$('#menu').hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')};
+$('#menuBtn').onclick=e=>{e.stopPropagation();const m=$('#menu');m.hidden=!m.hidden;$('#menuBtn').setAttribute('aria-expanded',String(!m.hidden))};
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))closeMenu()});
+$('#reload').onclick=async()=>{if(S.cred&&(S.view==='attempt'||S.view==='summary')){clearTimeout(saveT);await persist()}location.reload()};
+$('#homeBtn').onclick=$('#logo').onclick=()=>{if(location.hash){location.hash=''}else route()};
+$('#adminBtn').onclick=()=>{closeMenu();A.edit=null;if(location.hash==='#admin')admin();else location.hash='admin'};
+window.addEventListener('hashchange',()=>{if(S.view==='attempt'||S.view==='summary'){persist();stopTimer();stopCam()}A.edit=null;route()});
+route();
+}
+</script>
+</body>
+</html>

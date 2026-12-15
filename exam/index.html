@@ -203,6 +203,26 @@ body{padding-bottom:58px}
 .nb.cur{border:2.5px solid #000}
 .nb:hover{background:#f0f3fa}
 .fin{margin-top:20px}
+/* v7: dark theme for admin pages */
+.thbtn{display:inline-flex;align-items:center;gap:6px}
+.thbtn svg{width:16px;height:16px}
+html.dark{color-scheme:dark;--bg:#121418;--card:#1d2027;--ink:#e7e9ee;--mut:#a2a8b3;--line:#363b47;--info:#262a33;--soft:#344057;--qbg:#1d3246}
+html.dark body{background:#121418}
+html.dark header,html.dark .menu{background:#1a1d23;border-color:#2c313b}
+html.dark .tab{background:#23262d;color:#c9ccd3}
+html.dark .chrome{background:#1a1d23;border-color:#2c313b}
+html.dark .chrome button{color:#8fb0ff}
+html.dark input,html.dark textarea,html.dark select{background:#15181d;color:var(--ink);border-color:#3a404c}
+html.dark button.pri{background:#3d6be0}
+html.dark a,html.dark .clear,html.dark .fin{color:#8fb0ff}
+html.dark .badge.g{background:#1e3a29;color:#6fd39a}
+html.dark .err{color:#ff8a7a}
+html.dark dialog{background:var(--card);color:var(--ink)}
+html.dark #sebbar .bar{background:#1a1d23;border-color:#2c313b}
+html.dark #sebbar .sys{color:#d8dbe0}
+html.dark #sebbar .sys svg{filter:invert(1)}
+html.dark #sebbar .line{background:#3a3e46;border-color:#4a4f58}
+html.dark .menu button:hover{background:#262a33}
 </style>
 </head>
 <body>
@@ -258,7 +278,11 @@ function ask(title,body,yes='Confirm'){
 }
 const S={tests:[],test:null,att:null,cred:null,page:0,offset:0,timer:null,view:'home',stream:null,camTried:false};
 function stopTimer(){if(S.timer){clearInterval(S.timer);S.timer=null}}
-function setTab(t){$('#tabline').textContent=t;document.title=t}
+const themeOn=()=>L.get('theme','light')==='dark';
+function applyTheme(){document.documentElement.classList.toggle('dark',S.view==='admin'&&themeOn())}
+function themeBtn(){return `<button class="thbtn" data-theme-toggle aria-label="Switch theme">${themeOn()?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Light mode':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>Dark mode'}</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-toggle]');if(!b)return;L.set('theme',themeOn()?'light':'dark');applyTheme();document.querySelectorAll('[data-theme-toggle]').forEach(x=>x.outerHTML=themeBtn())});
+function setTab(t){$('#tabline').textContent=t;document.title=t;applyTheme()}
 
 /* ================= STUDENT ================= */
 async function home(){
@@ -425,7 +449,7 @@ async function admin(){
   if(!isA)return claim(session);
   if(A.edit)return editor();
   app.innerHTML=`<h1>Admin panel</h1><div class="row" style="justify-content:space-between;margin-bottom:14px"><div class="tabs" style="margin:0"><button data-tab="tests" class="${A.tab==='tests'?'on':''}">Tests</button><button data-tab="results" class="${A.tab==='results'?'on':''}">Results</button></div>
-   <div class="row"><span class="note">${esc(session.user.email)}</span><button id="lo">Log out</button></div></div><div id="ap"><div class="card">Loading…</div></div>`;
+   <div class="row"><span class="note">${esc(session.user.email)}</span>${themeBtn()}<button id="lo">Log out</button></div></div><div id="ap"><div class="card">Loading…</div></div>`;
   app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{A.tab=b.dataset.tab;admin()});
   $('#lo').onclick=async()=>{await sb.auth.signOut();admin()};
   const r=await sb.from('exam_tests').select('*').order('created_at',{ascending:false});
@@ -434,7 +458,7 @@ async function admin(){
   A.tab==='tests'?testsTab():resultsTab();
 }
 function login(mode='in'){
-  app.innerHTML=`<h1>Admin ${mode==='in'?'login':'sign up'}</h1><div class="card auth"><form id="f">
+  app.innerHTML=`<div class="row" style="justify-content:flex-end;margin-top:16px">${themeBtn()}</div><h1 style="margin-top:10px">Admin ${mode==='in'?'login':'sign up'}</h1><div class="card auth"><form id="f">
    <label class="field"><span>Email</span><input id="em" type="email" required autocomplete="email"></label>
    <label class="field"><span>Password</span><input id="pw" type="password" required minlength="6" autocomplete="${mode==='in'?'current-password':'new-password'}"></label>
    <button class="pri" id="go" style="width:100%">${mode==='in'?'Log in':'Create admin account'}</button>
@@ -483,7 +507,7 @@ function testsTab(){
 }
 function editor(){
   S.view='admin';const e=A.edit;setTab(e.isNew?'New test':'Edit test');
-  app.innerHTML=`<h1>${e.isNew?'New test':'Edit test'}</h1><div class="card">
+  app.innerHTML=`<div class="row" style="justify-content:flex-end;margin-top:16px">${themeBtn()}</div><h1 style="margin-top:10px">${e.isNew?'New test':'Edit test'}</h1><div class="card">
    <label class="field"><span>Test title</span><input id="ti" value="${esc(e.title)}" placeholder="Mock End Semester Examination"></label>
    <div class="row" style="align-items:flex-end"><label class="field" style="width:170px"><span>Time limit (minutes)</span><input id="du" type="number" min="1" value="${e.duration}"></label>
    <label class="field" style="width:220px"><span>Negative marks per wrong answer</span><input id="ng" type="number" min="0" step="0.25" value="${+e.neg||0}"></label></div>

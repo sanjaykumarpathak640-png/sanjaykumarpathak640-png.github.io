@@ -390,6 +390,7 @@ function homePage(){
 }
 
 /* ---------- dashboard ---------- */
+function miniCard(c){const p=isStu()?progress(c.id):null;return `<div class="ccard"><a class="img" href="#/course/${esc(c.id)}" style="background:${pattern(c.color,cIdx(c.id))}" aria-label="${esc(c.title)}">${c.semester?`<span class="sem">${esc(c.semester)}</span>`:''}</a><div class="bd"><a class="nm" href="#/course/${esc(c.id)}">${esc(c.code)}: ${esc(c.title)}</a>${p?`<div class="prog"><div class="bar"><i style="width:${p}%"></i></div><span>${p}% complete</span></div>`:''}</div></div>`}
 function dashboard(){
   const cs=myCourses(),ev=events().filter(e=>new Date(e.d).getTime()>Date.now()-90*60e3);
   const showDrawer=L.get('drawer',true),rec=recent(),range=L.get('tl',7);
@@ -404,7 +405,7 @@ function dashboard(){
      <div class="tl">${Object.entries(byDay).map(([d,es])=>`<div class="day">${esc(d)}</div>${es.map(e=>{const c=course(e.c);const cls=e.t==='live'?'live':'assign';
        const act=e.t==='live'?(liveState(e.it)==='Live now'?`<button class="pri sm" data-join="${esc(e.it.id)}">Join</button>`:''):e.t==='due'?`<a href="${e.href}"><button class="out sm" tabindex="-1">${isStu()?(mySub(e.a)?'View submission':'Add submission'):'Grade'}</button></a>`:'';
        return `<div class="ev"><span class="tm">${fmtT(e.d)}</span><div class="aico ${cls}" style="width:34px;height:34px">${e.t==='live'?I.live:I.assign}</div><div class="t"><a href="${e.href}">${esc(e.title)}</a><span>${esc(c?.code||'')} · ${esc(c?.title||'')}</span></div>${act}</div>`}).join('')}`).join('')||'<p class="empty">No upcoming activities due</p>'}</div></div>
-   <div class="card"><h3 class="bt">My courses</h3><div class="mylist">${cs.map(c=>`<a href="#/course/${esc(c.id)}">${I.cap}${esc(c.code)}: ${esc(c.title)}</a>`).join('')||'<p class="empty">You are not enrolled in any course.</p>'}</div></div>
+   <div class="card"><div class="row" style="margin-bottom:4px"><h3 class="bt" style="margin:0;flex:1">Course overview</h3><a href="#/courses" class="sm">All courses</a></div><div class="cgrid" style="gap:20px;margin-top:12px">${cs.map(miniCard).join('')||'<p class="empty">You are not enrolled in any course.</p>'}</div></div>
   </div>
   ${showDrawer?`<aside style="display:grid;gap:16px;align-content:start"><div class="row" style="justify-content:flex-end;margin:-52px 0 -6px"><button class="iconbtn" id="clD" aria-label="Close block drawer" style="font-size:24px">×</button></div>
    <div class="block"><h3>Recently accessed items</h3>${rec.length?rec.slice(0,L.get('more',false)?8:3).map(r=>{const c=course(r.c);const q=r.type==='assign'||r.type==='exam';return `<a class="ra" href="${esc(r.href)}"><div class="aico ${q?'quiz':r.type==='live'?'live':'file'}">${q?I.assign:r.type==='live'?I.live:I.file}</div><div class="t"><b>${esc(r.title)}</b><span>${esc(c?(c.code+':'+c.title):'')}</span></div></a>`}).join('')+(rec.length>3?`<button class="sm" id="more">${L.get('more',false)?'Show fewer items':'Show more items'}</button>`:''):'<p class="mut sm">No recent items</p>'}</div>

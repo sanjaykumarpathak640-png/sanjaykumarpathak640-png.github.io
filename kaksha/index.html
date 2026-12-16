@@ -5,127 +5,171 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaksha · Hybrid Learning Portal</title>
 <meta name="description" content="Kaksha is a hybrid learning portal: courses, live classes, assignments, grades and proctored online exams in one place.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='10' fill='%232453d6'/><path d='M11 29V11h5v7l7-7h6l-8.5 8.5L30 29h-6l-6-6.5-2 2V29z' fill='white'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='10' fill='%230f47ad'/><path d='M11 29V11h5v7l7-7h6l-8.5 8.5L30 29h-6l-6-6.5-2 2V29z' fill='white'/></svg>">
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#141b2d;--mut:#5d6679;--line:#e3e7ef;--soft:#eef2fb;--pri:#2453d6;--pri2:#1b3fa8;--acc:#f59e0b;--ok:#15803d;--okbg:#e3f5ea;--warn:#b45309;--warnbg:#fff4dc;--bad:#c2261d;--badbg:#fde8e6;--side:#0f1a3a;--sideink:#c9d3ee;--shadow:0 1px 2px #0f1a3a0d,0 4px 16px #0f1a3a0a;color-scheme:light}
-html.dark{--bg:#0d1120;--card:#161c2e;--ink:#e8ebf4;--mut:#99a3ba;--line:#283149;--soft:#1d2540;--pri:#5b84ff;--pri2:#8aa6ff;--okbg:#14301f;--ok:#5fd08a;--warnbg:#3a2a0c;--warn:#f5b54a;--badbg:#3a1714;--bad:#ff8f84;--side:#090d1a;--shadow:0 1px 2px #0004;color-scheme:dark}
+:root{--bg:#f5f5f5;--card:#fff;--ink:#1d2125;--mut:#6a737b;--line:#dee2e6;--soft:#f8f9fa;--pri:#0f6cbf;--navy:#0f47ad;--ok:#357a32;--okbg:#d7e6d6;--warn:#7d5a29;--warnbg:#fcefdc;--bad:#ca3120;--badbg:#f4d6d2;--forum:#f7634d;--file:#399be2;--live:#11a676;--quiz:#eb66a2;color-scheme:light}
+html.dark{--bg:#121417;--card:#1d2025;--ink:#e6e8eb;--mut:#a0a8b1;--line:#343a40;--soft:#262a30;--pri:#5ea8ff;--navy:#2a5fc8;--okbg:#1f3a1e;--ok:#7fcf7a;--warnbg:#3a2c12;--warn:#f0c27a;--badbg:#3d1915;--bad:#ff8a7a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
 a{color:var(--pri);text-decoration:none}a:hover{text-decoration:underline}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:10px;padding:9px 16px;min-height:40px;background:var(--soft);color:var(--ink);font-weight:600}
-button:hover{filter:brightness(.97)}button:disabled{opacity:.55;cursor:default}
-button.pri{background:var(--pri);color:#fff}button.ghost{background:transparent;border:1px solid var(--line)}
-button.del{background:transparent;color:var(--bad);border:1px solid currentColor}
-button.sm{min-height:32px;padding:5px 12px;font-size:13px;border-radius:8px}
-input,select,textarea{width:100%;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+button{cursor:pointer;border:1px solid transparent;border-radius:.5rem;padding:7px 14px;min-height:38px;background:#ced4da;color:#1d2125}
+html.dark button{background:#3a4048;color:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+button.pri,html.dark button.pri{background:var(--pri);color:#fff}
+button.out,html.dark button.out{background:transparent;border-color:var(--line);color:var(--ink)}
+button.del,html.dark button.del{background:transparent;color:var(--bad);border-color:currentColor}
+button.sm{min-height:31px;padding:4px 11px;font-size:13px}
+button.link,html.dark button.link{background:none;border:0;padding:0;min-height:0;color:var(--pri)}
+input,select,textarea{width:100%;font-size:16px;background:var(--card);border:1px solid #8f959e;border-radius:.5rem;padding:7px 11px}
+html.dark input,html.dark select,html.dark textarea{border-color:#555c66}
 textarea{resize:vertical}
-:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-h1,h2,h3{line-height:1.2;margin:0}
+:focus-visible{outline:3px solid #0f6cbf66;outline-offset:1px}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
 .mut{color:var(--mut)}.sm{font-size:13px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.sp{flex:1}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
-.grid{display:grid;gap:16px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-.g3{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mut);white-space:nowrap}
-.badge.ok{background:var(--okbg);color:var(--ok)}.badge.warn{background:var(--warnbg);color:var(--warn)}.badge.bad{background:var(--badbg);color:var(--bad)}.badge.pri{background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri)}
-.field{display:grid;gap:5px;margin-bottom:12px}.field>span{font-size:13px;font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:24px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:.4rem;background:var(--soft);color:var(--mut);white-space:nowrap;border:1px solid var(--line)}
+.badge svg{width:13px;height:13px}
+.badge.ok{background:var(--okbg);color:var(--ok);border-color:transparent}.badge.warn{background:var(--warnbg);color:var(--warn);border-color:transparent}.badge.bad{background:var(--badbg);color:var(--bad);border-color:transparent}
+.field{display:grid;gap:5px;margin-bottom:12px}.field>span{font-size:14px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;color:var(--mut);font-weight:600;background:var(--soft)}
+th{font-weight:700;background:var(--soft)}
 .scroll{overflow-x:auto}
-.err{color:var(--bad);font-size:14px}.okm{color:var(--ok);font-size:14px}
-.empty{text-align:center;color:var(--mut);padding:26px 10px}
+.err{color:var(--bad);font-size:14px}
+.empty{text-align:center;color:var(--mut);padding:22px 10px}
+h3.bt{font-size:22px;font-weight:600;margin-bottom:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-/* landing */
-.land{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-@media(max-width:900px){.land{grid-template-columns:1fr}}
-.hero{background:radial-gradient(1200px 600px at -10% -10%,#3b6cff 0,transparent 60%),linear-gradient(150deg,#0f1a3a,#1b2f73 60%,#2453d6);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;gap:26px;position:relative;overflow:hidden}
-.hero .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}
-.hero h1{font-size:clamp(32px,4.6vw,54px);font-weight:800;line-height:1.05;letter-spacing:-.02em;max-width:14ch}
-.hero h1 em{font-style:normal;color:#ffc35a}
-.hero p.lead{font-size:18px;color:#d5defa;max-width:46ch;margin:0}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:auto}
-.feat div{background:#ffffff14;border:1px solid #ffffff24;border-radius:14px;padding:14px 16px;font-size:14px;color:#dfe6ff}
-.feat b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
-.loginwrap{display:grid;place-items:center;padding:clamp(24px,5vw,60px)}
-.login{width:min(420px,100%)}
-.login h2{font-size:28px;font-weight:800;margin-bottom:6px}
-.demo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.demo button{background:var(--soft);font-size:13px;text-align:left;line-height:1.3;padding:10px 12px}
-.demo button b{display:block;font-size:14px}
-</style>
-<div id="root"></div>
-
-<style>
-/* app shell */
-.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
-.side{background:var(--side);color:var(--sideink);padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.side .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:20px;padding:4px 8px 18px}
-.side a{display:flex;align-items:center;gap:11px;color:var(--sideink);padding:10px 12px;border-radius:10px;font-weight:500;font-size:14.5px}
-.side a:hover{background:#ffffff12;text-decoration:none;color:#fff}
-.side a.on{background:#2453d6;color:#fff}
-.side a svg{width:19px;height:19px;flex:none}
-.side .grp{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#7f8bb0;padding:16px 12px 6px}
-.side .me{margin-top:auto;padding:12px;border-top:1px solid #ffffff1a;display:flex;gap:10px;align-items:center;font-size:13px}
-.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#f59e0b;flex:none;font-size:14px}
-.top{display:flex;align-items:center;gap:12px;padding:14px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
-.top h1{font-size:20px;font-weight:700}
-.main{padding:clamp(16px,3vw,32px);display:grid;gap:20px;align-content:start;max-width:1280px}
-#menuT{display:none}
-@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:270px;z-index:30;transform:translateX(-105%);transition:transform .2s}.side.open{transform:none}#menuT{display:inline-flex}.scrim{position:fixed;inset:0;background:#0007;z-index:20}}
-.stat{display:flex;flex-direction:column;gap:2px}
-.stat b{font-size:30px;font-weight:800;letter-spacing:-.02em}
-.stat span{font-size:13px;color:var(--mut)}
-.ccard{padding:0;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
-.ccard:hover{border-color:var(--pri)}
-.ccard .band{height:84px;padding:14px 16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background-image:radial-gradient(120px 80px at 90% 0,#ffffff33,transparent)}
-.ccard .band b{font-size:13px;letter-spacing:.04em;opacity:.95}
-.ccard .body{padding:14px 16px 16px;display:grid;gap:6px}
-.ccard h3{font-size:16px}
-.list{display:grid}
-.li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.li:last-child{border-bottom:0}
-.ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--pri)}
-.ico svg{width:20px;height:20px}
-.ico.live{background:#fde8e6;color:#c2261d}.ico.due{background:var(--warnbg);color:var(--warn)}.ico.exam{background:#e9e3ff;color:#6234d6}
-html.dark .ico.live{background:#3a1714;color:#ff8f84}html.dark .ico.exam{background:#2a2150;color:#b9a4ff}
-.li .t{flex:1}.li .t b{display:block;font-size:14.5px;font-weight:600}.li .t span{font-size:13px;color:var(--mut)}
-.sec{display:flex;align-items:center;gap:10px;margin-bottom:12px}.sec h2{font-size:17px;font-weight:700}
-.banner{border-radius:18px;color:#fff;padding:clamp(18px,3vw,28px);display:grid;gap:8px;background-image:radial-gradient(400px 200px at 95% 0,#ffffff30,transparent)}
-.banner h2{font-size:clamp(22px,3vw,30px);font-weight:800}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs a{padding:10px 14px;font-weight:600;color:var(--mut);border-bottom:2.5px solid transparent;white-space:nowrap;font-size:14px}
-.tabs a.on{color:var(--pri);border-color:var(--pri)}.tabs a:hover{text-decoration:none;color:var(--ink)}
-.mod h3{font-size:16px;margin-bottom:4px}
-.vid{aspect-ratio:16/9;width:100%;border:0;border-radius:12px;margin-top:8px;background:#000}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.cal .h{font-size:12px;color:var(--mut);text-align:center;padding:4px 0;font-weight:600}
-.cal .d{min-height:78px;border:1px solid var(--line);border-radius:10px;padding:6px;font-size:12px;background:var(--card);display:flex;flex-direction:column;gap:3px}
-.cal .d.o{opacity:.4}.cal .d.today{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
-.cal .d i{font-style:normal;border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
-.cal .d i.live{background:#fde8e6;color:#9f1d15}.cal .d i.due{background:#fff4dc;color:#8a4a06}.cal .d i.exam{background:#e9e3ff;color:#4b22b8}
-@media(max-width:640px){.cal .d{min-height:54px}.cal .d i{font-size:0;padding:0;height:6px}}
-.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.bar>i{display:block;height:100%;background:var(--pri);border-radius:99px}
-dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
-dialog::backdrop{background:#0b1230a8}
-dialog form{padding:22px;display:grid;gap:4px;max-height:86vh;overflow:auto}
-dialog h3{font-size:19px;margin-bottom:10px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#141b2d;color:#fff;padding:12px 18px;border-radius:12px;z-index:60;font-size:14px;box-shadow:0 10px 30px #0005}
-.pill{display:inline-flex;gap:6px;align-items:center}
+.nav{background:var(--card);height:72px;display:flex;align-items:center;gap:8px;padding:0 18px;box-shadow:0 2px 4px #0000001a;position:sticky;top:0;z-index:20}
+.brandblk{display:flex;align-items:center;gap:10px;color:var(--ink);margin-right:20px;line-height:1.15}
+.brandblk:hover{text-decoration:none}
+.brandblk b{display:block;font-size:13px;font-family:Georgia,"Times New Roman",serif}
+.brandblk .hi{display:block;font-size:15px;font-weight:700;color:var(--navy)}
+.brandblk .red{display:block;font-size:11.5px;font-weight:700;color:#c8102e;font-family:Georgia,serif;margin-top:2px}
+.nav nav{display:flex;height:100%}
+.nav nav a{display:flex;align-items:center;padding:0 9px;color:var(--ink);font-size:16px;border-bottom:3px solid transparent}
+.nav nav a.on{font-weight:700;border-bottom-color:var(--pri)}
+.nav nav a:hover{text-decoration:none;background:var(--soft)}
+.iconbtn,html.dark .iconbtn{background:none;border:0;min-height:40px;width:40px;padding:0;display:grid;place-items:center;color:var(--ink);border-radius:.5rem}
+.iconbtn:hover{background:var(--soft)}
+.iconbtn svg{width:22px;height:22px}
+.avbtn,html.dark .avbtn{background:none;border:0;display:flex;align-items:center;gap:4px;padding:0 6px;min-height:44px;color:var(--ink)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:#e9ecef;color:#1d2125;flex:none;font-size:14px}
+.umenu{position:absolute;right:14px;top:66px;background:var(--card);border:1px solid var(--line);border-radius:.5rem;box-shadow:0 6px 18px #0002;min-width:210px;padding:6px 0;z-index:30}
+.umenu a,.umenu button,html.dark .umenu button{display:block;width:100%;text-align:left;padding:8px 16px;color:var(--ink);background:none;border:0;border-radius:0;min-height:0;font-size:15px}
+.umenu a:hover,.umenu button:hover{background:var(--soft);text-decoration:none}
+.umenu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.edit{display:flex;align-items:center;gap:8px;border-left:1px solid var(--line);padding-left:14px;margin-left:6px;font-size:16px}
+.sw{appearance:none;width:36px;height:20px;border-radius:99px;border:1px solid #8f959e;background:#fff;position:relative;cursor:pointer;padding:0;margin:0}
+.sw::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#8f959e;top:2px;left:2px;transition:left .15s}
+.sw:checked{background:var(--pri);border-color:var(--pri)}.sw:checked::after{left:18px;background:#fff}
+#navT{display:none}
+@media(max-width:980px){.nav nav{display:none}.nav nav.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--card);height:auto;box-shadow:0 6px 12px #0002}.nav nav.open a{padding:14px 20px;border:0}#navT{display:grid}.brandblk b,.brandblk .red{display:none}.edit span{display:none}}
+.help,html.dark .help{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:20px;font-weight:600;z-index:15;min-height:0;padding:0;color:var(--ink)}
+.page{max-width:1300px;margin:0 auto;padding:28px clamp(14px,3vw,40px) 60px}
+.page>h1,.ptitle{font-size:clamp(26px,3vw,34px);margin:6px 0 22px}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.dash.nodrawer{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1000px){.dash{grid-template-columns:1fr}}
+.block{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:20px}
+.block h3{font-size:22px;font-weight:600;margin-bottom:16px}
+.ra{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:.5rem;padding:12px;margin-bottom:10px;background:var(--card);color:inherit}
+.ra:hover{text-decoration:none;border-color:var(--pri)}
+.ra .t{min-width:0}.ra b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--pri)}
+.ra span{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aico{width:40px;height:40px;border-radius:.4rem;display:grid;place-items:center;color:#fff;flex:none}
+.aico svg{width:22px;height:22px}
+.aico.forum{background:var(--forum)}.aico.file,.aico.note{background:var(--file)}.aico.assign,.aico.quiz{background:var(--quiz)}.aico.live{background:var(--live)}.aico.video{background:#5b6fd8}
+.mylist a{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:16px}
+.mylist svg{width:20px;height:20px;flex:none}
+.tl .day{font-weight:700;font-size:14px;margin:14px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.tl .ev{display:flex;gap:12px;align-items:center;padding:8px 0}
+.tl .ev .tm{width:64px;font-size:13px;color:var(--mut);flex:none}
+.tl .ev .t{flex:1}.tl .ev .t span{display:block;font-size:13px;color:var(--mut)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filters select,.filters input{width:auto;min-width:120px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:.5rem;overflow:hidden;display:flex;flex-direction:column}
+.ccard .img{height:160px;position:relative;display:block}
+.ccard .img .sem{position:absolute;top:10px;left:10px;background:#0f2d7a;color:#fff;font-size:13px;padding:3px 7px;border-radius:.35rem;border:1px solid #ffffff66}
+.ccard .bd{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ccard .nm{font-size:16px;line-height:1.35}
+.ccard .ft{display:flex;align-items:center;gap:10px;margin-top:auto}
+.kebab,html.dark .kebab{width:26px;height:26px;border-radius:50%;background:#3f5fb8;color:#fff;border:0;min-height:0;padding:0;display:grid;place-items:center;flex:none;position:relative}
+.kebab svg{width:16px;height:16px}
+.prog{flex:1}.prog .bar{height:8px;background:#e9ecef;border-radius:2px;overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--navy)}
+.prog span{display:block;font-size:15px;margin-top:4px}
+.cl{display:flex;gap:14px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}.cl .sw2{width:60px;height:40px;border-radius:.4rem;flex:none}
+.secnav{background:var(--navy);display:flex;gap:2px;padding:0 clamp(14px,8vw,120px);overflow-x:auto}
+.secnav a{color:#fff;padding:17px 16px 15px;font-size:15.5px;border-bottom:3px solid transparent;white-space:nowrap;opacity:.92}
+.secnav a.on{border-bottom-color:#fff;font-weight:700;opacity:1}.secnav a:hover{text-decoration:none;background:#ffffff14}
+.cwrap{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - 128px)}
+.cwrap.closed{grid-template-columns:minmax(0,1fr)}
+.cindex{background:var(--card);border-right:1px solid var(--line);padding:12px 10px 40px;position:sticky;top:72px;height:calc(100vh - 72px);overflow-y:auto}
+.cwrap.closed .cindex{display:none}
+.cindex .x,html.dark .cindex .x{background:none;border:0;font-size:22px;padding:2px 8px;min-height:0;color:var(--ink)}
+.ci-sec,html.dark .ci-sec{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:.5rem;padding:9px 10px;font-weight:600;min-height:0;color:var(--ink);font-size:15px}
+.ci-sec.on,html.dark .ci-sec.on{background:var(--navy);color:#fff}
+.ci-sec svg{width:14px;height:14px;flex:none}
+.ci-it{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 30px;font-size:15px;color:var(--ink);border-radius:.5rem}
+.ci-it:hover{background:var(--soft);text-decoration:none}
+.dot{width:12px;height:12px;border-radius:50%;border:1.5px solid #6a737b;flex:none}.dot.done{background:#5cb85c;border-color:#5cb85c}
+.ci-it .lk{margin-left:auto;display:flex}
+.cmain{padding:28px clamp(14px,4vw,60px) 80px;max-width:1180px;width:100%;margin:0 auto}
+@media(max-width:900px){.cwrap{grid-template-columns:1fr}.cindex{position:fixed;left:0;top:72px;width:290px;z-index:18;box-shadow:4px 0 16px #0003}}
+.openidx,html.dark .openidx{position:fixed;left:14px;top:150px;z-index:12;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 6px #0002;color:var(--ink);font-size:18px}
+.csec{border-bottom:1px solid var(--line);padding:18px 0}
+.csec:last-child{border-bottom:0}
+.csec>.hd{display:flex;align-items:center;gap:10px}
+.csec>.hd button.tg,html.dark .csec>.hd button.tg{background:none;border:0;padding:4px;min-height:0;display:flex;align-items:center;gap:12px;color:var(--ink);font-size:clamp(20px,2.2vw,26px);font-weight:600;text-align:left}
+.csec>.hd svg{width:18px;height:18px;transition:transform .15s;flex:none}
+.csec.col>.hd svg{transform:rotate(-90deg)}
+.csec.col>.bd{display:none}
+.csec>.bd{display:grid;gap:12px;margin-top:16px}
+.act{border:1px solid var(--line);border-radius:.5rem;padding:22px 24px;display:grid;gap:12px}
+.act .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.act .nm{font-size:16px;flex:1;min-width:180px}
+.act .nm small{display:block;color:var(--mut);font-size:13px}
+.done-b,html.dark .done-b{background:var(--ok);color:#fff;border:0;font-size:13px;min-height:30px;padding:3px 10px;border-radius:.35rem;display:inline-flex;align-items:center;gap:4px}
+html.dark .done-b{background:#357a32}
+.mark-b,html.dark .mark-b{background:transparent;border:1px solid var(--line);font-size:13px;min-height:30px;padding:3px 10px;border-radius:.35rem;color:var(--ink);display:inline-flex;align-items:center}
+.dates{background:var(--soft);border-radius:.4rem;padding:12px 16px;font-size:14px}
+.dates p{margin:2px 0}
+.restr{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;display:flex;gap:10px;align-items:center}
+.desc{font-size:14.5px;white-space:pre-wrap}
+.vid{aspect-ratio:16/9;width:100%;border:0;border-radius:.5rem;background:#000}
+.addact{border:1px dashed var(--line);border-radius:.5rem;padding:12px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.cal .h{font-weight:700;text-align:center;padding:8px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft);font-size:14px}
+.cal .d{min-height:100px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;font-size:12px;display:flex;flex-direction:column;gap:3px}
+.cal .d.o{background:var(--soft);color:var(--mut)}.cal .d.today b{background:var(--pri);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.cal .d i{font-style:normal;border-radius:.3rem;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:#fff;display:block}
+.cal .d i.live{background:var(--live)}.cal .d i.due{background:var(--quiz)}.cal .d i.exam{background:#7c4dff}
+@media(max-width:640px){.cal .d{min-height:56px}.cal .d i{font-size:0;padding:0;height:6px}}
+.sstat th{width:30%;background:var(--soft)}
+.sstat td.okc{background:var(--okbg)}.sstat td.badc{background:var(--badbg)}
+dialog{border:0;border-radius:.6rem;padding:0;width:min(600px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#00000080}
+dialog form{display:grid;max-height:88vh}
+dialog .mh{padding:16px 22px;border-bottom:1px solid var(--line);font-size:20px;font-weight:600}
+dialog .mb{padding:18px 22px;overflow:auto}
+dialog .mf{padding:12px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1d2125;color:#fff;padding:12px 18px;border-radius:.5rem;z-index:60;font-size:14px}
 .chk{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line)}.chk input{width:18px;height:18px}
+.post{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.post:last-child{border-bottom:0}
+.foot{text-align:center;color:var(--mut);font-size:13px;padding:24px 0 40px}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(#0f47adcc,#0f47adcc),repeating-linear-gradient(45deg,#2d5fc6 0 22px,#2557bd 22px 44px)}
+.login .box{background:var(--card);border-radius:.6rem;padding:clamp(24px,4vw,44px);width:min(440px,100%);box-shadow:0 20px 50px #0004}
+.login .lg{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:22px;text-align:center}
 @media(max-width:600px){table.stack thead{display:none}table.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}table.stack td{border:0;padding:3px 0}}
 </style>
+<div id="root"></div>
 <dialog id="dlg"><form id="dlgF" method="dialog"></form></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
@@ -138,48 +182,60 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fx=v=>esc(v).replace(/&lt;=/g,'≤').replace(/&gt;=/g,'≥').replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/_([0-9a-zA-Z]+)/g,'<sub>$1</sub>').replace(/\^([0-9a-zA-Z]+)/g,'<sup>$1</sup>');
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
 const L={get(k,d){try{const v=JSON.parse(localStorage.getItem('kk_'+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem('kk_'+k,JSON.stringify(v))}catch(e){}}};
-const fmtD=d=>d?new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
+const fmtLong=d=>d?new Date(d).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).replace(' at ',', ').replace(/\b(am|pm)\b/,m=>m.toUpperCase()):'';
 const fmtDT=d=>d?new Date(d).toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
 const fmtT=d=>new Date(d).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
-const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<3600)return Math.max(1,Math.round(s/60))+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return Math.round(s/86400)+' d ago'};
-const ini=n=>(n||'?').split(/\s+/).filter(Boolean).slice(-2).map(w=>w[0]).join('').toUpperCase();
+const left=d=>{if(!d)return '-';let s=(new Date(d)-Date.now())/1000;const neg=s<0;s=Math.abs(s);const dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60);const t=(dd?dd+' days ':'')+hh+' hours'+(dd?'':' '+mm+' mins');return neg?'Assignment is overdue by: '+t:t};
+const ini=n=>(n||'?').split(/\s+/).filter(w=>w&&!/^dr\.?$/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const num=n=>Math.round(n*100)/100;
 const ymd=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const rn=r=>String(r||'').replace(/\s+/g,'').toLowerCase();
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
-const errText=e=>{const m=String(e?.message||e||'');if(m.includes('Invalid login'))return 'Wrong email or password.';if(m.includes('email_exists'))return 'An account with this email already exists.';if(m.includes('password_short'))return 'Password must be at least 6 characters.';if(m.includes('Failed to fetch'))return 'No internet connection.';return m||'Something went wrong.'};
+function toast(m){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
+const errText=e=>{const m=String(e?.message||e||'');if(m.includes('Invalid login'))return 'Invalid login, please try again.';if(m.includes('email_exists'))return 'An account with this email already exists.';if(m.includes('password_short'))return 'Password must be at least 6 characters.';if(m.includes('Failed to fetch'))return 'No internet connection.';return m||'Something went wrong.'};
 const I={
- home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
- book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>',
- cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
- grade:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
- exam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
- bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>',
- users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/></svg>',
- user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
- out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l4-4-4-4M14 12H3"/></svg>',
- live:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>',
- video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor"/></svg>',
- pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>',
- link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
- note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>',
- due:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',
- menu:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
- moon:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',
- sun:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>'
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ caret:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+ cap:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 1 9l11 5 9-4.1V16h2V9z"/><path d="M5 12.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2z"/></svg>',
+ dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+ forum:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg>',
+ file:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>',
+ assign:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="m8.5 12 2.5 2.5 5-5.5"/></svg>',
+ live:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>',
+ video:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z" fill="#fff"/></svg>',
+ link:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>',
+ check:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>'
 };
-const LOGO='<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2453d6"/><path d="M11 29V11h5v7l7-7h6l-8.5 8.5L30 29h-6l-6-6.5-2 2V29z" fill="#fff"/><circle cx="31" cy="9" r="4" fill="#f59e0b"/></svg>';
-const KIND={video:'Video lecture',pdf:'Notes / PDF',link:'Reading',live:'Live class',note:'Note'};
-
-/* theme */
+const LOGO=(s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" stroke="#0f47ad" stroke-width="2.5"/><circle cx="32" cy="32" r="24" fill="none" stroke="#0f47ad" stroke-width="1" stroke-dasharray="2 3"/><path d="M18 41c4-2 9-2 14 1 5-3 10-3 14-1V24c-4-2-9-2-14 1-5-3-10-3-14-1z" fill="#e8eefc" stroke="#0f47ad" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 25v17" stroke="#0f47ad" stroke-width="1.8"/><circle cx="32" cy="15" r="3.2" fill="#f59e0b"/></svg>`;
+const KIND={video:'Video lecture',pdf:'File',link:'URL',live:'Live class',note:'Page'};
+const ACLS={video:'video',pdf:'file',link:'file',live:'live',note:'note'};
+const AICO={video:I.video,pdf:I.file,link:I.link,live:I.live,note:I.file};
 const applyTheme=()=>document.documentElement.classList.toggle('dark',L.get('theme','light')==='dark');applyTheme();
 
+/* course image patterns (generated) */
+function shade(h,p){const n=parseInt(h.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(p<0?v*(1+p):v+(255-v)*p)));return '#'+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')}
+function pattern(color,seed){
+  const c=/^#[0-9a-f]{6}$/i.test(color||'')?color:'#0f6cbf',a=shade(c,.35),b=shade(c,-.18),d=shade(c,.6),k=(seed||0)%6;let s='';
+  if(k===0){for(let y=0;y<4;y++)for(let x=0;x<8;x++)s+=`<rect x="${x*40}" y="${y*40}" width="40" height="40" fill="${[c,a,b,d][(x*7+y*3+x*y)%4]}"/>`}
+  else if(k===1){for(let y=-1;y<5;y++)for(let x=-1;x<7;x++){const cx=x*60+(y%2?30:0),cy=y*52;s+=`<polygon points="${cx},${cy-34} ${cx+30},${cy-17} ${cx+30},${cy+17} ${cx},${cy+34} ${cx-30},${cy+17} ${cx-30},${cy-17}" fill="${[c,a,b][(x+y+9)%3]}"/>`}}
+  else if(k===2){s=`<rect width="320" height="160" fill="${c}"/>`;for(let y=0;y<3;y++)for(let x=0;x<6;x++){const r=[26,14,20][(x+y)%3];s+=`<circle cx="${x*58+30}" cy="${y*58+30}" r="${r}" fill="none" stroke="${b}" stroke-width="8"/><circle cx="${x*58+30}" cy="${y*58+30}" r="${r/3}" fill="${a}"/>`}}
+  else if(k===3){for(let y=0;y<3;y++)for(let x=-1;x<7;x++){s+=`<polygon points="${x*50},${y*60} ${x*50+50},${y*60} ${x*50+25},${y*60+60}" fill="${[c,a,b][(x+y+3)%3]}"/><polygon points="${x*50+25},${y*60+60} ${x*50+75},${y*60+60} ${x*50+50},${y*60}" fill="${[a,c,d][(x+y+3)%3]}"/>`}}
+  else if(k===4){s=`<rect width="320" height="160" fill="${c}"/>`;for(let y=-1;y<5;y++)for(let x=-1;x<9;x++)s+=`<rect x="${x*40}" y="${y*40}" width="28" height="28" transform="rotate(45 ${x*40+14} ${y*40+14})" fill="${[a,b,d][(x*5+y+15)%3]}" opacity=".85"/>`}
+  else{s=`<rect width="320" height="160" fill="${c}"/>`;for(let i=0;i<16;i++){s+=`<rect x="${i*20}" y="0" width="${i%3?6:12}" height="160" fill="${i%2?a:d}" opacity=".45"/><rect y="${i*20}" x="0" height="${i%3?6:12}" width="320" fill="${i%2?b:d}" opacity=".35"/>`}}
+  return `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">${s}</svg>`)}') center/cover`;
+}
+
 /* ---------- state ---------- */
-const S={me:null,email:'',courses:[],staff:{},enr:[],modules:[],items:[],asg:[],subs:[],ann:[],tests:[],myExam:[],att:[]};
+const S={me:null,email:'',courses:[],staff:{},enr:[],modules:[],items:[],asg:[],subs:[],ann:[],tests:[],myExam:[],att:[],done:[]};
 const isStaff=()=>S.me&&(S.me.role==='faculty'||S.me.role==='admin');
 const isAdmin=()=>S.me?.role==='admin';
+const isStu=()=>S.me?.role==='student';
 const teaches=c=>isAdmin()||c?.faculty_id===S.me?.id;
+const editing=()=>isStaff()&&L.get('edit',false);
 const course=id=>S.courses.find(c=>c.id===id);
+const cIdx=id=>Math.max(0,S.courses.findIndex(c=>c.id===id));
 async function loadAll(){
   const q=await Promise.all([
     sb.from('lms_courses').select('*').order('code'),
@@ -189,13 +245,15 @@ async function loadAll(){
     sb.from('lms_items').select('*').order('position'),
     sb.from('lms_assignments').select('*').order('due_at'),
     sb.from('lms_submissions').select('*'),
-    sb.from('lms_announcements').select('*').order('created_at',{ascending:false}).limit(60),
-    sb.from('exam_tests').select('id,title,duration,course_id,active,attempts_allowed,questions,show_result,created_at').order('created_at',{ascending:false}),
-    S.me.role==='student'?sb.rpc('lms_my_exam_results'):Promise.resolve({data:[]}),
-    sb.from('lms_attendance').select('*')
+    sb.from('lms_announcements').select('*').order('created_at',{ascending:false}).limit(80),
+    sb.from('exam_tests').select('id,title,duration,course_id,active,attempts_allowed,questions,show_result,opens_at,closes_at,info,created_at').order('created_at'),
+    isStu()?sb.rpc('lms_my_exam_results'):Promise.resolve({data:[]}),
+    sb.from('lms_attendance').select('*'),
+    isStu()?sb.from('lms_completions').select('ref_id').eq('student_id',S.me.id):Promise.resolve({data:[]})
   ]);
   const bad=q.find(r=>r.error);if(bad)throw bad.error;
   [S.courses,,S.enr,S.modules,S.items,S.asg,S.subs,S.ann,S.tests,S.myExam,S.att]=q.map(r=>r.data||[]);
+  S.done=(q[11].data||[]).map(x=>x.ref_id);
   S.staff={};q[1].data.forEach(p=>S.staff[p.id]=p);
   S.tests=S.tests.map(t=>({...t,qn:(t.questions||[]).length,questions:undefined}));
 }
@@ -203,76 +261,78 @@ async function loadAll(){
 /* ---------- boot ---------- */
 async function boot(){
   const {data:{session}}=await sb.auth.getSession();
-  if(!session)return landing();
+  if(!session)return loginPage();
   S.email=session.user.email;
   const {data,error}=await sb.from('lms_profiles').select('*').eq('id',session.user.id).maybeSingle();
-  if(error||!data){root.innerHTML='<div class="loginwrap" style="min-height:100vh"><div class="card login"><h2>Account not set up</h2><p class="mut">Your login works but no Kaksha profile exists yet. Ask the admin to add you.</p><button id="lo">Log out</button></div></div>';$('#lo').onclick=logout;return}
+  if(error||!data){root.innerHTML='<div class="login"><div class="box"><h2>Account not set up</h2><p class="mut">Your login works but no Kaksha profile exists yet. Ask the site administrator to add you.</p><button id="lo">Log out</button></div></div>';$('#lo').onclick=logout;return}
   S.me=data;
-  root.innerHTML='<div class="loginwrap" style="min-height:100vh"><p class="mut">Loading your portal…</p></div>';
-  try{await loadAll()}catch(e){root.innerHTML=`<div class="loginwrap" style="min-height:100vh"><div class="card login"><p class="err">${esc(errText(e))}</p><button id="rt">Retry</button></div></div>`;$('#rt').onclick=boot;return}
+  root.innerHTML='<div class="login"><div class="box"><p class="mut" style="margin:0">Loading…</p></div></div>';
+  try{await loadAll()}catch(e){root.innerHTML=`<div class="login"><div class="box"><p class="err">${esc(errText(e))}</p><button id="rt">Retry</button></div></div>`;$('#rt').onclick=boot;return}
   shell();route();
 }
-async function logout(){await sb.auth.signOut();S.me=null;location.hash='';landing()}
+async function logout(){await sb.auth.signOut();S.me=null;location.hash='';loginPage()}
 
-/* ---------- landing / login ---------- */
-function landing(){
-  root.innerHTML=`<div class="land">
-  <section class="hero">
-    <div class="brand">${LOGO.replace('#2453d6','#ffffff22')}Kaksha</div>
-    <h1>Your whole <em>hybrid campus</em> in one place.</h1>
-    <p class="lead">Live classes, recorded lectures, assignments, grades and proctored online exams for working professionals and distance learners.</p>
-    <div class="feat">
-      <div><b>Live + recorded</b>Join weekend live classes; attendance is marked when you join.</div>
-      <div><b>Assignments</b>Submit text, links or files and get marks with feedback.</div>
-      <div><b>Proctored exams</b>Timed tests with webcam, tab-switch tracking and instant results.</div>
-      <div><b>Gradebook</b>Every mark across every course, for students and faculty.</div>
-    </div>
-  </section>
-  <section class="loginwrap"><div class="login">
-    <h2>Sign in</h2><p class="mut" style="margin:0 0 20px">Use the account your institute admin gave you.</p>
+/* ---------- login ---------- */
+function loginPage(){
+  document.title='Log in · Kaksha';
+  root.innerHTML=`<div class="login"><div class="box">
+    <div class="lg">${LOGO(72)}<div><b style="font-family:Georgia,serif">Kaksha Institute of Hybrid Learning</b><div style="color:#c8102e;font-weight:700;font-size:13px;font-family:Georgia,serif">Centre for Online Programmes</div></div></div>
     <form id="lf"><label class="field"><span>Email</span><input id="em" type="email" required autocomplete="email"></label>
     <label class="field"><span>Password</span><input id="pw" type="password" required autocomplete="current-password"></label>
-    <button class="pri" id="go" style="width:100%;min-height:46px">Sign in</button><p class="err" id="er"></p></form>
-    <p class="sm mut" style="margin-top:18px">Taking an exam without an account? <a href="${EXAM_URL}">Open the exam portal</a></p>
-  </div></section></div>`;
+    <button class="pri" id="go" style="width:100%;min-height:44px">Log in</button><p class="err" id="er" role="alert"></p></form>
+    <p class="sm" style="margin:6px 0 0"><button class="link" id="lost" type="button">Lost password?</button></p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+    <p class="sm mut" style="margin:0">Taking an exam with a roll number only? <a href="${EXAM_URL}">Open the exam portal</a></p>
+  </div></div>`;
+  $('#lost').onclick=()=>info('Lost password','<p>Ask the site administrator or your programme office to reset your password. You can change it yourself from your profile after you log in.</p>');
   $('#lf').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;$('#er').textContent='';
     const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
     $('#go').disabled=false;if(error)return $('#er').textContent=errText(error);location.hash='#/';boot()};
 }
 
 /* ---------- shell ---------- */
+let docBound=false;
 function shell(){
-  const nav=[['#/','Dashboard',I.home],['#/courses','My courses',I.book],['#/calendar','Calendar',I.cal],['#/exams','Exams',I.exam],
-    ...(S.me.role==='student'?[['#/grades','Grades',I.grade]]:[]),['#/announcements','Announcements',I.bell]];
-  const admin=isAdmin()?[['#/admin/users','Users',I.users]]:[];
-  root.innerHTML=`<div class="app"><nav class="side" id="side">
-    <div class="brand">${LOGO}Kaksha</div>
-    ${nav.map(([h,t,i])=>`<a href="${h}" data-nav="${h}">${i}${t}</a>`).join('')}
-    ${isStaff()?`<div class="grp">${isAdmin()?'Administration':'Teaching'}</div>${admin.map(([h,t,i])=>`<a href="${h}" data-nav="${h}">${i}${t}</a>`).join('')}<a href="${EXAM_URL}#admin" target="_blank" rel="noopener">${I.exam}Exam admin ↗</a>`:''}
-    <a href="#/profile" data-nav="#/profile">${I.user}Profile</a>
-    <a href="#/" id="loA">${I.out}Log out</a>
-    <div class="me"><div class="av">${esc(ini(S.me.full_name))}</div><div><b style="color:#fff;display:block">${esc(S.me.full_name||S.email)}</b><span style="text-transform:capitalize">${esc(S.me.role)}${S.me.roll?' · '+esc(S.me.roll):''}</span></div></div>
-  </nav>
-  <div><header class="top"><button id="menuT" class="ghost sm" aria-label="Menu">${I.menu}</button><h1 id="ptitle">Dashboard</h1><span class="sp"></span>
-    <button class="ghost sm" id="thB" aria-label="Switch theme">${L.get('theme','light')==='dark'?I.sun:I.moon}</button></header>
-  <main class="main" id="main"></main></div></div>`;
-  $('#loA').onclick=e=>{e.preventDefault();logout()};
-  $('#thB').onclick=()=>{L.set('theme',L.get('theme','light')==='dark'?'light':'dark');applyTheme();$('#thB').innerHTML=L.get('theme')==='dark'?I.sun:I.moon};
-  $('#menuT').onclick=()=>{const s=$('#side');s.classList.add('open');const sc=document.createElement('div');sc.className='scrim';sc.onclick=()=>{s.classList.remove('open');sc.remove()};document.body.appendChild(sc)};
+  const nav=[['#/home','Home'],['#/','Dashboard'],['#/courses','My courses'],['#/calendar','Calendar'],['#/exams','Exams']];
+  root.innerHTML=`<header class="nav">
+    <button class="iconbtn" id="navT" aria-label="Menu">${I.menu}</button>
+    <a class="brandblk" href="#/">${LOGO(52)}<div><b>Kaksha Institute of Hybrid Learning</b><span class="hi">कक्षा · हाइब्रिड लर्निंग</span><span class="red">Centre for Online Programmes (COP)</span></div></a>
+    <nav id="mnav">${nav.map(([h,t])=>`<a href="${h}" data-nav="${h}">${t}</a>`).join('')}</nav>
+    <span class="sp"></span>
+    <button class="iconbtn" id="msgB" aria-label="Announcements" title="Announcements">${I.chat}</button>
+    <button class="avbtn" id="avB" aria-haspopup="true" aria-expanded="false" aria-label="User menu"><span class="av">${esc(ini(S.me.full_name))}</span>${I.caret}</button>
+    ${isStaff()?`<label class="edit"><span>Edit mode</span><input type="checkbox" class="sw" id="edSw" ${editing()?'checked':''} aria-label="Edit mode"></label>`:''}
+    <div class="umenu" id="um" hidden>
+      <div style="padding:8px 16px 4px"><b>${esc(S.me.full_name)}</b><div class="sm mut" style="text-transform:capitalize">${esc(S.me.role)}${S.me.roll?' · '+esc(S.me.roll):''}</div></div><hr>
+      <a href="#/profile">Profile</a>${isStu()?'<a href="#/grades">Grades</a>':''}<a href="#/announcements">Announcements</a><a href="#/calendar">Calendar</a>
+      ${isAdmin()?'<hr><a href="#/admin/users">Site administration: Users</a>':''}${isStaff()?`<a href="${EXAM_URL}#admin" target="_blank" rel="noopener">Exam administration ↗</a>`:''}
+      <hr><button id="thB">${L.get('theme','light')==='dark'?'Light theme':'Dark theme'}</button><button id="loB">Log out</button></div>
+  </header><div id="main"></div><button class="help" id="hlp" aria-label="Help">?</button>`;
+  const um=$('#um');
+  $('#avB').onclick=e=>{e.stopPropagation();um.hidden=!um.hidden;$('#avB').setAttribute('aria-expanded',String(!um.hidden))};
+  if(!docBound){docBound=true;document.addEventListener('click',e=>{const m=$('#um');if(m&&!e.target.closest('#um'))m.hidden=true;if(!e.target.closest('.kebab'))document.querySelectorAll('.kmenu').forEach(x=>x.remove())})}
+  um.addEventListener('click',e=>{if(e.target.closest('a'))um.hidden=true});
+  $('#loB').onclick=logout;
+  $('#thB').onclick=()=>{L.set('theme',L.get('theme','light')==='dark'?'light':'dark');applyTheme();$('#thB').textContent=L.get('theme')==='dark'?'Light theme':'Dark theme'};
+  $('#msgB').onclick=()=>location.hash='#/announcements';
+  $('#navT').onclick=()=>$('#mnav').classList.toggle('open');
+  const ed=$('#edSw');if(ed)ed.onchange=()=>{L.set('edit',ed.checked);route()};
+  $('#hlp').onclick=()=>info('Help',`<p><b>Students:</b> open a course from <a href="#/courses">My courses</a>. Join live classes from the course page (your attendance is marked when you join), submit assignments, and attempt quizzes when they open.</p><p><b>Teachers:</b> switch on <b>Edit mode</b> at the top right to add sections, lectures, live classes and assignments.</p><p>Need an account or a password reset? Contact the site administrator.</p>`);
 }
 function setPage(title,html){
-  $('#ptitle').textContent=title;document.title=title+' · Kaksha';$('#main').innerHTML=html;
-  const h=location.hash||'#/';document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav==='#/'?h==='#/'||h==='':h.startsWith(a.dataset.nav)));
-  $('#side')?.classList.remove('open');document.querySelector('.scrim')?.remove();window.scrollTo(0,0);
+  document.title=title+' · Kaksha';$('#main').innerHTML=html;
+  const h=location.hash||'#/';document.querySelectorAll('[data-nav]').forEach(a=>{const n=a.dataset.nav;a.classList.toggle('on',n==='#/'?(h==='#/'||h===''):h.startsWith(n)||(n==='#/courses'&&(h.startsWith('#/course/')||h.startsWith('#/assignment/'))))});
+  $('#mnav')?.classList.remove('open');window.scrollTo(0,0);
 }
 function route(){
   if(!S.me)return;
   const p=(location.hash.replace(/^#\/?/,'')||'').split('/');
   const r=p[0]||'';
   if(r==='')return dashboard();
+  if(r==='home')return homePage();
   if(r==='courses')return coursesPage();
-  if(r==='course')return coursePage(p[1],p[2]||'content');
-  if(r==='assignment')return assignmentPage(p[1]);
+  if(r==='course')return coursePage(p[1],p[2]||'course');
+  if(r==='assignment')return assignmentPage(p[1],p[2]);
   if(r==='calendar')return calendarPage(+p[1]||0);
   if(r==='exams')return examsPage();
   if(r==='grades')return gradesPage();
@@ -285,352 +345,423 @@ window.addEventListener('hashchange',route);
 async function refresh(){try{await loadAll()}catch(e){toast(errText(e))}route()}
 
 /* ---------- derived ---------- */
-const myCourses=()=>S.me.role==='student'?S.courses.filter(c=>S.enr.some(e=>e.course_id===c.id&&e.student_id===S.me.id)):isAdmin()?S.courses:S.courses.filter(c=>c.faculty_id===S.me.id);
+const myCourses=()=>isStu()?S.courses.filter(c=>S.enr.some(e=>e.course_id===c.id&&e.student_id===S.me.id)):isAdmin()?S.courses:S.courses.filter(c=>c.faculty_id===S.me.id);
 const mySub=a=>S.subs.find(s=>s.assignment_id===a.id&&s.student_id===S.me.id);
 const studentsOf=cid=>S.enr.filter(e=>e.course_id===cid).map(e=>e.student_id);
-function liveState(it){const t=new Date(it.starts_at).getTime(),n=Date.now();if(n<t-15*60e3)return['Upcoming',''];if(n<t+90*60e3)return['Live now','bad'];return['Ended','']}
-function asgState(a){const s=mySub(a);if(s?.marks!=null)return[`Graded ${num(s.marks)}/${num(a.max_marks)}`,'ok'];if(s)return['Submitted','pri'];if(a.due_at&&new Date(a.due_at)<new Date())return['Overdue','bad'];return['Pending','warn']}
+const testsOf=cid=>S.tests.filter(t=>t.course_id===cid&&(isStaff()||t.active));
+function liveState(it){const t=new Date(it.starts_at).getTime(),n=Date.now();if(n<t-15*60e3)return'Upcoming';if(n<t+90*60e3)return'Live now';return'Ended'}
+function examOpen(t){const n=Date.now();if(!t.active)return'closed';if(t.opens_at&&n<new Date(t.opens_at))return'notyet';if(t.closes_at&&n>new Date(t.closes_at))return'closed';return'open'}
+function isDone(kind,obj){
+  if(!isStu())return false;
+  if(kind==='assign')return !!mySub(obj);
+  if(kind==='exam')return S.myExam.some(r=>r.test_id===obj.id&&r.submitted_at);
+  if(obj.kind==='live')return S.att.some(a=>a.item_id===obj.id&&a.student_id===S.me.id)||S.done.includes(obj.id);
+  return S.done.includes(obj.id);
+}
+function progress(cid){const its=S.items.filter(i=>i.course_id===cid),as=S.asg.filter(a=>a.course_id===cid),ts=testsOf(cid);const tot=its.length+as.length+ts.length;if(!tot)return null;
+  const d=its.filter(i=>isDone('item',i)).length+as.filter(a=>isDone('assign',a)).length+ts.filter(t=>isDone('exam',t)).length;return Math.round(d/tot*100)}
+async function markDone(id,on){if(!isStu())return;if(on){if(S.done.includes(id))return;S.done.push(id);const {error}=await sb.from('lms_completions').insert({student_id:S.me.id,ref_id:id});if(error&&!String(error.message).includes('duplicate'))toast(errText(error))}else{S.done=S.done.filter(x=>x!==id);await sb.from('lms_completions').delete().eq('student_id',S.me.id).eq('ref_id',id)}}
+function recent(o){if(!o)return L.get('recent_'+S.me.id,[]);const r=L.get('recent_'+S.me.id,[]).filter(x=>x.id!==o.id);r.unshift(o);L.set('recent_'+S.me.id,r.slice(0,8))}
 function events(){
   const ev=[];const cs=new Set(myCourses().map(c=>c.id));
   S.items.filter(i=>i.kind==='live'&&i.starts_at&&cs.has(i.course_id)).forEach(i=>ev.push({t:'live',d:i.starts_at,title:i.title,c:i.course_id,href:'#/course/'+i.course_id,it:i}));
-  S.asg.filter(a=>a.due_at&&cs.has(a.course_id)).forEach(a=>ev.push({t:'due',d:a.due_at,title:a.title,c:a.course_id,href:'#/assignment/'+a.id,a}));
+  S.asg.filter(a=>a.due_at&&cs.has(a.course_id)).forEach(a=>ev.push({t:'due',d:a.due_at,title:a.title+' is due',c:a.course_id,href:'#/assignment/'+a.id,a}));
+  S.tests.filter(t=>t.opens_at&&t.active&&cs.has(t.course_id)).forEach(t=>ev.push({t:'exam',d:t.opens_at,title:t.title+' opens',c:t.course_id,href:'#/course/'+t.course_id,ex:t}));
   return ev.sort((x,y)=>new Date(x.d)-new Date(y.d));
 }
 const examHref=t=>EXAM_URL+'?t='+encodeURIComponent(t.id)+'&name='+encodeURIComponent(S.me.full_name||'')+'&roll='+encodeURIComponent(S.me.roll||'');
-function evRow(e){const c=course(e.c);
-  if(e.t==='live'){const [st,k]=liveState(e.it);return `<div class="li"><div class="ico live">${I.live}</div><div class="t"><b>${esc(e.title)}</b><span>${esc(c?.code||'')} · ${fmtDT(e.d)}</span></div>${st==='Live now'?`<button class="pri sm" data-join="${esc(e.it.id)}">Join now</button>`:`<span class="badge ${k}">${st}</span>`}</div>`}
-  const [st,k]=S.me.role==='student'?asgState(e.a):['Due',''];
-  return `<div class="li"><div class="ico due">${I.due}</div><div class="t"><a href="${e.href}"><b>${esc(e.title)}</b></a><span>${esc(c?.code||'')} · due ${fmtDT(e.d)}</span></div><span class="badge ${k}">${st}</span></div>`}
-function bindJoin(scope){scope.querySelectorAll('[data-join]').forEach(b=>b.onclick=async()=>{const it=S.items.find(i=>i.id===b.dataset.join);const u=safeUrl(it?.url);
-  if(S.me.role==='student'){const {error}=await sb.from('lms_attendance').upsert({item_id:it.id,student_id:S.me.id},{onConflict:'item_id,student_id',ignoreDuplicates:true});if(!error){S.att.push({item_id:it.id,student_id:S.me.id});toast('Attendance marked')}}
-  if(u)window.open(u,'_blank','noopener');else toast('The class link is not set yet.')})}
-function courseCard(c){const f=S.staff[c.faculty_id];const n=studentsOf(c.id).length;
-  const pend=S.me.role==='student'?S.asg.filter(a=>a.course_id===c.id&&!mySub(a)&&(!a.due_at||new Date(a.due_at)>new Date())).length:S.subs.filter(s=>s.marks==null&&S.asg.find(a=>a.id===s.assignment_id&&a.course_id===c.id)).length;
-  return `<div class="card ccard" data-go="#/course/${esc(c.id)}" tabindex="0" role="link"><div class="band" style="background-color:${esc(c.color)}"><b>${esc(c.code)}</b><span class="sm">${esc(c.semester)}</span></div>
-  <div class="body"><h3>${esc(c.title)}</h3><span class="sm mut">${esc(f?.full_name||'Faculty not assigned')}</span>
-  <div class="row sm">${isStaff()?`<span class="badge">${n} students</span>${pend?`<span class="badge warn">${pend} to grade</span>`:''}`:pend?`<span class="badge warn">${pend} assignment${pend>1?'s':''} pending</span>`:'<span class="badge ok">All caught up</span>'}</div></div></div>`}
-function bindGo(scope){scope.querySelectorAll('[data-go]').forEach(el=>{el.onclick=()=>location.hash=el.dataset.go;el.onkeydown=e=>{if(e.key==='Enter')location.hash=el.dataset.go}})}
+async function joinLive(it){if(!it)return;const u=safeUrl(it.url);
+  if(isStu()){const {error}=await sb.from('lms_attendance').upsert({item_id:it.id,student_id:S.me.id},{onConflict:'item_id,student_id',ignoreDuplicates:true});if(!error&&!S.att.some(a=>a.item_id===it.id&&a.student_id===S.me.id)){S.att.push({item_id:it.id,student_id:S.me.id});toast('Attendance marked')}}
+  recent({id:it.id,type:'live',title:it.title,c:it.course_id,href:'#/course/'+it.course_id});
+  if(u)window.open(u,'_blank','noopener');else toast('The class link is not set yet.')}
+function bindJoin(scope){scope.querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>joinLive(S.items.find(i=>i.id===b.dataset.join)))}
+const footer=()=>`<div class="foot">You are logged in as <a href="#/profile">${esc(S.me.full_name)}</a> (<button class="link sm" data-logout>Log out</button>)<br>Kaksha · Hybrid Learning Portal</div>`;
+document.addEventListener('click',e=>{if(e.target.closest('[data-logout]'))logout()});
+
+/* ---------- home ---------- */
+function homePage(){
+  const site=S.ann.filter(a=>!a.course_id).slice(0,6);
+  setPage('Home',`<div class="page"><h1>Kaksha Institute of Hybrid Learning</h1>
+  <div style="display:grid;gap:24px"><div class="card"><h3 class="bt">Site announcements</h3>${postList(site,false)}</div>
+  <div class="card"><h3 class="bt">My courses</h3><div class="mylist">${myCourses().map(c=>`<a href="#/course/${esc(c.id)}">${I.cap}${esc(c.code)}: ${esc(c.title)}</a>`).join('')||'<p class="empty">No courses.</p>'}</div></div></div>${footer()}</div>`);
+}
 
 /* ---------- dashboard ---------- */
 function dashboard(){
-  const cs=myCourses(),ev=events(),now=Date.now();
-  const upcoming=ev.filter(e=>new Date(e.d).getTime()>now-90*60e3).slice(0,6);
-  const hr=new Date().getHours(),greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
-  let stats;
-  if(S.me.role==='student'){
-    const mine=S.asg.filter(a=>cs.some(c=>c.id===a.course_id));
-    const pending=mine.filter(a=>!mySub(a)).length;
-    const graded=S.subs.filter(s=>s.student_id===S.me.id&&s.marks!=null);
-    const pct=graded.length?Math.round(graded.reduce((s,x)=>{const a=S.asg.find(y=>y.id===x.assignment_id);return s+(a?x.marks/a.max_marks:0)},0)/graded.length*100):null;
-    const liveIds=S.items.filter(i=>i.kind==='live'&&i.starts_at&&new Date(i.starts_at)<new Date()&&cs.some(c=>c.id===i.course_id)).map(i=>i.id);
-    const att=liveIds.length?Math.round(S.att.filter(a=>liveIds.includes(a.item_id)).length/liveIds.length*100):null;
-    stats=[[cs.length,'Enrolled courses'],[pending,'Assignments pending'],[pct==null?'—':pct+'%','Average assignment score'],[att==null?'—':att+'%','Live class attendance']];
-  }else{
-    const ids=cs.map(c=>c.id);const toGrade=S.subs.filter(s=>s.marks==null&&S.asg.some(a=>a.id===s.assignment_id&&ids.includes(a.course_id))).length;
-    const st=new Set(S.enr.filter(e=>ids.includes(e.course_id)).map(e=>e.student_id)).size;
-    stats=[[cs.length,isAdmin()?'Courses':'Courses you teach'],[st,'Students'],[toGrade,'Submissions to grade'],[S.tests.filter(t=>t.active).length,'Open exams']];
-  }
-  const ann=S.ann.slice(0,4);
-  const exams=S.tests.filter(t=>t.active&&(!t.course_id||cs.some(c=>c.id===t.course_id))).slice(0,4);
-  setPage('Dashboard',`
-  <div class="banner" style="background-color:#1b3fa8"><span class="sm" style="opacity:.85">${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</span><h2>${greet}, ${esc((S.me.full_name||'').split(' ').filter(w=>!/^dr\.?$/i.test(w))[0]||'there')}</h2><span style="opacity:.9">${S.me.role==='student'?esc(S.me.program||'Student'):S.me.role==='faculty'?'Faculty dashboard':'Administrator dashboard'}</span></div>
-  <div class="grid g4">${stats.map(([v,l])=>`<div class="card stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
-  <div class="grid g2">
-    <div class="card"><div class="sec"><h2>Up next</h2><span class="sp"></span><a href="#/calendar" class="sm">Calendar</a></div>
-      ${upcoming.length?`<div class="list">${upcoming.map(evRow).join('')}</div>`:'<p class="empty">Nothing scheduled.</p>'}</div>
-    <div class="card"><div class="sec"><h2>Announcements</h2><span class="sp"></span><a href="#/announcements" class="sm">All</a></div>
-      ${ann.length?`<div class="list">${ann.map(a=>`<div class="li"><div class="ico">${I.bell}</div><div class="t"><b>${esc(a.title)}</b><span>${a.course_id?esc(course(a.course_id)?.code||''):'Institute'} · ${ago(a.created_at)}</span></div></div>`).join('')}</div>`:'<p class="empty">No announcements.</p>'}</div>
+  const cs=myCourses(),ev=events().filter(e=>new Date(e.d).getTime()>Date.now()-90*60e3);
+  const showDrawer=L.get('drawer',true),rec=recent(),range=L.get('tl',7);
+  const evR=ev.filter(e=>!range||new Date(e.d)-Date.now()<range*864e5);
+  const byDay={};evR.forEach(e=>{const k=new Date(e.d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});(byDay[k]=byDay[k]||[]).push(e)});
+  const pend=isStu()?S.asg.filter(a=>cs.some(c=>c.id===a.course_id)&&!mySub(a)).length:S.subs.filter(s=>s.marks==null&&S.asg.some(a=>a.id===s.assignment_id&&cs.some(c=>c.id===a.course_id))).length;
+  setPage('Dashboard',`<div class="page"><div class="row"><h1 class="ptitle" style="flex:1">Dashboard</h1>${showDrawer?'':'<button class="out sm" id="opD">Open block drawer</button>'}</div>
+  <div class="dash ${showDrawer?'':'nodrawer'}"><div style="display:grid;gap:24px">
+   <div class="card"><div class="row" style="margin-bottom:4px"><h3 class="bt" style="margin:0;flex:1">Timeline</h3>
+     <select id="tlR" style="width:auto" aria-label="Timeline range">${[[7,'Next 7 days'],[30,'Next 30 days'],[0,'All']].map(([v,l])=>`<option value="${v}" ${range===v?'selected':''}>${l}</option>`).join('')}</select></div>
+     <p class="sm mut" style="margin:0 0 6px">${isStu()?`${pend} assignment${pend===1?'':'s'} still to submit`:`${pend} submission${pend===1?'':'s'} waiting to be graded`}</p>
+     <div class="tl">${Object.entries(byDay).map(([d,es])=>`<div class="day">${esc(d)}</div>${es.map(e=>{const c=course(e.c);const cls=e.t==='live'?'live':'assign';
+       const act=e.t==='live'?(liveState(e.it)==='Live now'?`<button class="pri sm" data-join="${esc(e.it.id)}">Join</button>`:''):e.t==='due'?`<a href="${e.href}"><button class="out sm" tabindex="-1">${isStu()?(mySub(e.a)?'View submission':'Add submission'):'Grade'}</button></a>`:'';
+       return `<div class="ev"><span class="tm">${fmtT(e.d)}</span><div class="aico ${cls}" style="width:34px;height:34px">${e.t==='live'?I.live:I.assign}</div><div class="t"><a href="${e.href}">${esc(e.title)}</a><span>${esc(c?.code||'')} · ${esc(c?.title||'')}</span></div>${act}</div>`}).join('')}`).join('')||'<p class="empty">No upcoming activities due</p>'}</div></div>
+   <div class="card"><h3 class="bt">My courses</h3><div class="mylist">${cs.map(c=>`<a href="#/course/${esc(c.id)}">${I.cap}${esc(c.code)}: ${esc(c.title)}</a>`).join('')||'<p class="empty">You are not enrolled in any course.</p>'}</div></div>
   </div>
-  <div><div class="sec"><h2>${isStaff()?'Your courses':'My courses'}</h2></div><div class="grid g3">${cs.map(courseCard).join('')||'<p class="empty card">No courses yet.</p>'}</div></div>
-  ${exams.length?`<div class="card"><div class="sec"><h2>Online exams</h2><span class="sp"></span><a href="#/exams" class="sm">All exams</a></div><div class="list">${exams.map(examRow).join('')}</div></div>`:''}`);
-  bindGo($('#main'));bindJoin($('#main'));
+  ${showDrawer?`<aside style="display:grid;gap:16px;align-content:start"><div class="row" style="justify-content:flex-end;margin:-52px 0 -6px"><button class="iconbtn" id="clD" aria-label="Close block drawer" style="font-size:24px">×</button></div>
+   <div class="block"><h3>Recently accessed items</h3>${rec.length?rec.slice(0,L.get('more',false)?8:3).map(r=>{const c=course(r.c);const q=r.type==='assign'||r.type==='exam';return `<a class="ra" href="${esc(r.href)}"><div class="aico ${q?'quiz':r.type==='live'?'live':'file'}">${q?I.assign:r.type==='live'?I.live:I.file}</div><div class="t"><b>${esc(r.title)}</b><span>${esc(c?(c.code+':'+c.title):'')}</span></div></a>`}).join('')+(rec.length>3?`<button class="sm" id="more">${L.get('more',false)?'Show fewer items':'Show more items'}</button>`:''):'<p class="mut sm">No recent items</p>'}</div>
+   <div class="block"><h3>Upcoming events</h3>${ev.slice(0,4).map(e=>`<div style="margin-bottom:12px"><a href="${e.href}">${esc(e.title)}</a><div class="sm mut">${fmtDT(e.d)}</div></div>`).join('')||'<p class="mut sm">There are no upcoming events</p>'}<a href="#/calendar" class="sm">Go to calendar…</a></div>
+  </aside>`:''}</div>${footer()}</div>`);
+  $('#tlR').onchange=e=>{L.set('tl',+e.target.value);dashboard()};
+  const cl=$('#clD');if(cl)cl.onclick=()=>{L.set('drawer',false);dashboard()};
+  const op=$('#opD');if(op)op.onclick=()=>{L.set('drawer',true);dashboard()};
+  const mo=$('#more');if(mo)mo.onclick=()=>{L.set('more',!L.get('more',false));dashboard()};
+  bindJoin($('#main'));
 }
-function examRow(t){const c=course(t.course_id);const r=S.myExam.filter(x=>x.test_id===t.id);const last=r[0];
-  let right;
-  if(S.me.role==='student'){const used=r.length,left=!t.attempts_allowed||used<t.attempts_allowed;
-    right=(last?.submitted_at?`<span class="badge ok">${last.released&&last.score!=null?`Scored ${num(last.score)}/${num(last.total)}`:'Submitted'}</span>`:'')+(t.active&&left?`<a class="pri" href="${esc(examHref(t))}" target="_blank" rel="noopener"><button class="pri sm">${last?.submitted_at?'Re-attempt':'Start exam'}</button></a>`:'');}
-  else right=`<span class="badge ${t.active?'ok':''}">${t.active?'Open':'Closed'}</span><a href="${EXAM_URL}#admin" target="_blank" rel="noopener"><button class="sm ghost">Manage</button></a>`;
-  return `<div class="li"><div class="ico exam">${I.exam}</div><div class="t"><b>${esc(t.title)}</b><span>${c?esc(c.code)+' · ':''}${t.qn} questions · ${t.duration} min</span></div><div class="row">${right}</div></div>`}
 
-/* ---------- courses ---------- */
+/* ---------- my courses ---------- */
+const kebab=c=>`<button class="kebab" data-k="${esc(c.id)}" aria-label="Course options for ${esc(c.title)}">${I.dots}</button>`;
 function coursesPage(){
+  const f=L.get('cf',{g:'all',q:'',s:'name',v:'card'});const stars=L.get('stars_'+S.me.id,[]),hidden=L.get('hid_'+S.me.id,[]);
   const cs=myCourses();
-  setPage('My courses',`${isAdmin()?'<div class="row"><button class="pri" id="nc">+ New course</button></div>':''}<div class="grid g3">${cs.map(courseCard).join('')||'<p class="empty card">No courses yet.</p>'}</div>`);
-  bindGo($('#main'));const nc=$('#nc');if(nc)nc.onclick=()=>courseForm();
+  const cards=()=>{const list=cs.filter(c=>(f.g==='hidden'?hidden.includes(c.id):!hidden.includes(c.id))&&(f.g!=='starred'||stars.includes(c.id))&&(f.g!=='inprogress'||((progress(c.id)??0)<100))&&(c.code+' '+c.title).toLowerCase().includes(f.q.toLowerCase()));
+    list.sort((a,b)=>f.s==='name'?(a.code+a.title).localeCompare(b.code+b.title):(L.get('last_'+b.id,0)-L.get('last_'+a.id,0)));
+    if(!list.length)return '<p class="empty">No courses</p>';
+    if(f.v==='list')return `<div style="border:1px solid var(--line);border-radius:.5rem">${list.map(c=>{const p=isStu()?progress(c.id):null;return `<div class="cl"><div class="sw2" style="background:${pattern(c.color,cIdx(c.id))}"></div><div style="flex:1"><div class="sm mut">${esc(c.semester)}</div><a href="#/course/${esc(c.id)}">${stars.includes(c.id)?'★ ':''}${esc(c.code)}: ${esc(c.title)}</a>${p?`<div class="prog" style="max-width:260px"><div class="bar"><i style="width:${p}%"></i></div><span class="sm">${p}% complete</span></div>`:''}</div>${kebab(c)}</div>`}).join('')}</div>`;
+    return `<div class="cgrid">${list.map(c=>{const p=isStu()?progress(c.id):null;return `<div class="ccard"><a class="img" href="#/course/${esc(c.id)}" style="background:${pattern(c.color,cIdx(c.id))}" aria-label="${esc(c.title)}">${c.semester?`<span class="sem">${esc(c.semester)}</span>`:''}</a>
+      <div class="bd"><a class="nm" href="#/course/${esc(c.id)}">${stars.includes(c.id)?'★ ':''}${esc(c.code)}: ${esc(c.title)}</a><div class="ft">${p?`<div class="prog"><div class="bar"><i style="width:${p}%"></i></div><span>${p}% complete</span></div>`:'<span class="sp"></span>'}${kebab(c)}</div></div></div>`}).join('')}</div>`};
+  setPage('My courses',`<div class="page"><h1>My courses</h1><div class="card">
+   <div class="filters"><select id="fg" aria-label="Filter">${[['all','All (except removed from view)'],['inprogress','In progress'],['starred','Starred'],['hidden','Removed from view']].map(([v,l])=>`<option value="${v}" ${f.g===v?'selected':''}>${l}</option>`).join('')}</select>
+   <input type="search" id="fq" placeholder="Search" value="${esc(f.q)}" style="max-width:240px" aria-label="Search courses"><select id="fs" aria-label="Sort"><option value="name" ${f.s==='name'?'selected':''}>Sort by course name</option><option value="last" ${f.s==='last'?'selected':''}>Sort by last accessed</option></select>
+   <select id="fv" aria-label="View"><option value="card" ${f.v==='card'?'selected':''}>Card</option><option value="list" ${f.v==='list'?'selected':''}>List</option></select><span class="sp"></span>${isAdmin()?'<button class="pri" id="nc">Create course</button>':''}</div>
+   <div id="cc">${cards()}</div></div>${footer()}</div>`);
+  const upd=()=>{L.set('cf',f);$('#cc').innerHTML=cards();bindKebab()};
+  $('#fg').onchange=e=>{f.g=e.target.value;upd()};$('#fs').onchange=e=>{f.s=e.target.value;upd()};$('#fv').onchange=e=>{f.v=e.target.value;upd()};$('#fq').oninput=e=>{f.q=e.target.value;$('#cc').innerHTML=cards();bindKebab()};
+  const nc=$('#nc');if(nc)nc.onclick=()=>courseForm();
+  function bindKebab(){document.querySelectorAll('.kebab').forEach(b=>b.onclick=e=>{e.stopPropagation();document.querySelectorAll('.kmenu').forEach(m=>m.remove());const id=b.dataset.k;const m=document.createElement('div');m.className='umenu kmenu';m.style.cssText='position:absolute;right:0;top:30px';
+    m.innerHTML=`<button data-a="star">${stars.includes(id)?'Unstar this course':'Star this course'}</button><button data-a="hide">${hidden.includes(id)?'Restore to view':'Remove from view'}</button>`;b.appendChild(m);
+    m.onclick=ev=>{ev.stopPropagation();const a=ev.target.dataset.a;if(!a)return;const arr=a==='star'?stars:hidden;const i=arr.indexOf(id);i>=0?arr.splice(i,1):arr.push(id);L.set((a==='star'?'stars_':'hid_')+S.me.id,arr);m.remove();upd()}})}
+  bindKebab();
 }
 function courseForm(c){
   const fac=Object.values(S.staff).filter(p=>p.role!=='student');
-  modal(c?'Edit course':'New course',`
-   <div class="row" style="align-items:flex-start"><label class="field" style="width:130px"><span>Code</span><input name="code" required value="${esc(c?.code||'')}" placeholder="CS201"></label><label class="field" style="flex:1"><span>Title</span><input name="title" required value="${esc(c?.title||'')}"></label></div>
-   <label class="field"><span>Description</span><textarea name="description" rows="2">${esc(c?.description||'')}</textarea></label>
-   <div class="row" style="align-items:flex-start"><label class="field" style="flex:1"><span>Semester</span><input name="semester" value="${esc(c?.semester||'')}" placeholder="Semester 3"></label><label class="field" style="width:110px"><span>Colour</span><input name="color" type="color" value="${esc(c?.color||'#2453d6')}" style="height:42px;padding:4px"></label></div>
-   ${isAdmin()?`<label class="field"><span>Faculty</span><select name="faculty_id">${fac.map(p=>`<option value="${esc(p.id)}" ${c?.faculty_id===p.id?'selected':''}>${esc(p.full_name)} (${esc(p.role)})</option>`).join('')}</select></label>`:''}`,
+  modal(c?'Edit course settings':'Add a new course',`
+   <div class="row" style="align-items:flex-start"><label class="field" style="width:150px"><span>Course short name</span><input name="code" required value="${esc(c?.code||'')}" placeholder="CS201"></label><label class="field" style="flex:1"><span>Course full name</span><input name="title" required value="${esc(c?.title||'')}"></label></div>
+   <label class="field"><span>Course summary</span><textarea name="description" rows="3">${esc(c?.description||'')}</textarea></label>
+   <div class="row" style="align-items:flex-start"><label class="field" style="flex:1"><span>Course category</span><input name="semester" value="${esc(c?.semester||'')}" placeholder="Semester - III"></label><label class="field" style="width:120px"><span>Card colour</span><input name="color" type="color" value="${esc(c?.color||'#0f6cbf')}" style="height:42px;padding:3px"></label></div>
+   ${isAdmin()?`<label class="field"><span>Teacher</span><select name="faculty_id">${fac.map(p=>`<option value="${esc(p.id)}" ${c?.faculty_id===p.id?'selected':''}>${esc(p.full_name)} (${esc(p.role)})</option>`).join('')}</select></label>`:''}`,
   async f=>{const row={code:f.code.trim(),title:f.title.trim(),description:f.description.trim(),semester:f.semester.trim(),color:f.color};if(isAdmin())row.faculty_id=f.faculty_id;else if(!c)row.faculty_id=S.me.id;
-    const r=c?await sb.from('lms_courses').update(row).eq('id',c.id):await sb.from('lms_courses').insert(row);return r.error});
+    const r=c?await sb.from('lms_courses').update(row).eq('id',c.id):await sb.from('lms_courses').insert(row);return r.error},null,null,'Save and display');
 }
 
 /* ---------- course page ---------- */
 function coursePage(id,tab){
-  const c=course(id);if(!c)return setPage('Course','<p class="empty card">Course not found, or you are not enrolled in it.</p>');
-  const T=teaches(c);const f=S.staff[c.faculty_id];const n=studentsOf(c.id).length;
-  const tabs=[['content','Content'],['assignments','Assignments'],['exams','Exams'],['announcements','Announcements'],...(T?[['people','Students'],['gradebook','Gradebook']]:[])];
-  const head=`<div class="banner" style="background-color:${esc(c.color)}"><span class="sm" style="opacity:.9">${esc(c.code)} · ${esc(c.semester)}</span><h2>${esc(c.title)}</h2><span style="opacity:.92">${esc(f?.full_name||'')}${T?` · ${n} students`:''}</span>${c.description?`<span class="sm" style="opacity:.85;max-width:70ch">${esc(c.description)}</span>`:''}
-   ${T?`<div class="row" style="margin-top:6px"><button class="sm" id="ec" style="background:#ffffff26;color:#fff">Edit course</button>${isAdmin()?'<button class="sm" id="dc" style="background:#ffffff26;color:#fff">Delete</button>':''}</div>`:''}</div>
-   <div class="tabs">${tabs.map(([k,l])=>`<a href="#/course/${esc(c.id)}/${k}" class="${tab===k?'on':''}">${l}</a>`).join('')}</div>`;
-  const body={content:courseContent,assignments:courseAsg,exams:courseExams,announcements:courseAnn,people:coursePeople,gradebook:courseGrades}[tab]||courseContent;
-  setPage(c.code,head+'<div id="cb"></div>');
-  body(c,T,$('#cb'));
-  if(T){$('#ec').onclick=()=>courseForm(c);const d=$('#dc');if(d)d.onclick=()=>confirmDo('Delete '+c.code+'?','All content, assignments and submissions in this course will be deleted.',async()=>{const r=await sb.from('lms_courses').delete().eq('id',c.id);if(!r.error)location.hash='#/courses';return r.error})}
-}
-function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''}
-function courseContent(c,T,el){
+  const c=course(id);if(!c)return setPage('Course','<div class="page"><div class="card empty">This course does not exist, or you are not enrolled in it.</div></div>');
+  L.set('last_'+c.id,Date.now());
+  const T=teaches(c);
+  const tabs=[['course','Course'],...(T?[['participants','Participants']]:[]),['grades','Grades'],['forum','Announcements'],...(T?[['attendance','Attendance']]:[])];
+  const nav=`<div class="secnav">${tabs.map(([k,l])=>`<a href="#/course/${esc(c.id)}/${k}" class="${tab===k?'on':''}">${l}</a>`).join('')}</div>`;
+  if(tab!=='course'){
+    setPage(c.code,nav+`<div class="page"><h1 class="ptitle">${esc(c.code)}:${esc(c.title)}</h1><div id="cb"></div>${footer()}</div>`);
+    ({participants:coursePeople,grades:courseGrades,forum:courseForum,attendance:courseAttendance}[tab]||courseGrades)(c,T,$('#cb'));return;
+  }
   const mods=S.modules.filter(m=>m.course_id===c.id);
-  el.innerHTML=`${T?'<div class="row"><button class="pri" id="am">+ Add week / module</button></div>':''}
-  ${mods.map(m=>{const its=S.items.filter(i=>i.module_id===m.id);return `<div class="card mod"><div class="row"><h3>${esc(m.title)}</h3><span class="sp"></span>${T?`<button class="sm" data-ai="${esc(m.id)}">+ Add item</button><button class="sm ghost" data-em="${esc(m.id)}">Rename</button><button class="sm del" data-dm="${esc(m.id)}">Delete</button>`:''}</div>
-   <div class="list">${its.map(i=>itemRow(i,T)).join('')||'<p class="empty">No material yet.</p>'}</div></div>`}).join('')||'<p class="empty card">No content has been added yet.</p>'}`;
-  el.querySelectorAll('[data-watch]').forEach(b=>b.onclick=()=>{const it=S.items.find(i=>i.id===b.dataset.watch);const box=b.closest('.li').nextElementSibling;
-    if(box.innerHTML){box.innerHTML='';return}const y=ytId(it.url);box.innerHTML=y?`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${y}" title="${esc(it.title)}" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:'';if(!y&&safeUrl(it.url))window.open(it.url,'_blank','noopener')});
-  el.querySelectorAll('[data-file]').forEach(b=>b.onclick=async()=>{const {data,error}=await sb.storage.from('kaksha').createSignedUrl(b.dataset.file,600);if(error)return toast(errText(error));window.open(data.signedUrl,'_blank','noopener')});
-  bindJoin(el);
-  if(!T)return;
-  $('#am').onclick=()=>modal('Add week / module',`<label class="field"><span>Title</span><input name="title" required placeholder="Week 3 · Trees"></label>`,async f=>(await sb.from('lms_modules').insert({course_id:c.id,title:f.title.trim(),position:mods.length+1})).error);
-  el.querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{const m=mods.find(x=>x.id===b.dataset.em);modal('Rename module',`<label class="field"><span>Title</span><input name="title" required value="${esc(m.title)}"></label>`,async f=>(await sb.from('lms_modules').update({title:f.title.trim()}).eq('id',m.id)).error)});
-  el.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>confirmDo('Delete this module?','Everything inside it will be deleted.',async()=>(await sb.from('lms_modules').delete().eq('id',b.dataset.dm)).error));
-  el.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>itemForm(c,b.dataset.ai));
-  el.querySelectorAll('[data-ei]').forEach(b=>b.onclick=()=>{const it=S.items.find(i=>i.id===b.dataset.ei);itemForm(c,it.module_id,it)});
-  el.querySelectorAll('[data-di]').forEach(b=>b.onclick=()=>confirmDo('Delete this item?','',async()=>(await sb.from('lms_items').delete().eq('id',b.dataset.di)).error));
-  el.querySelectorAll('[data-att]').forEach(b=>b.onclick=()=>{const it=S.items.find(i=>i.id===b.dataset.att);const ids=S.att.filter(a=>a.item_id===it.id).map(a=>a.student_id);const all=studentsOf(c.id);
-    info('Attendance · '+it.title,`<p class="mut">${ids.length} of ${all.length} students joined.</p>${all.map(s=>`<div class="chk"><span class="badge ${ids.includes(s)?'ok':'bad'}">${ids.includes(s)?'Present':'Absent'}</span>${esc(S.staff[s]?.full_name||'Student')}</div>`).join('')}`)});
+  const as=S.asg.filter(a=>a.course_id===c.id),ts=testsOf(c.id);
+  const secs=[{id:'gen',title:'General',items:[{k:'forum',id:'forum-'+c.id}]},
+    {id:'ass',title:'Assessments: Assignments/Quizzes/End Semester Examination',items:[...as.map(a=>({k:'assign',o:a,id:a.id})),...ts.map(t=>({k:'exam',o:t,id:t.id}))]},
+    ...mods.map(m=>({id:m.id,title:m.title,mod:m,items:S.items.filter(i=>i.module_id===m.id).map(i=>({k:'item',o:i,id:i.id}))}))];
+  const col=L.get('col_'+c.id,[]);const idxOpen=L.get('cidx',window.innerWidth>900);const E=T&&editing();
+  const idx=`<aside class="cindex" aria-label="Course index"><div class="row"><button class="x" id="cx" aria-label="Close course index">×</button></div>${secs.map(s=>`<button class="ci-sec" data-sec="${esc(s.id)}">${I.chev}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.title)}</span></button>${s.items.map(it=>{const nm=it.k==='forum'?'Announcements':it.o.title;const lk=it.k==='exam'&&examOpen(it.o)!=='open';return `<a class="ci-it" href="#" data-goto="${esc(it.id)}">${it.k==='forum'||!isStu()?'':`<span class="dot ${isDone(it.k,it.o)?'done':''}"></span>`}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nm)}</span>${lk?`<span class="lk">${I.lock}</span>`:''}</a>`}).join('')}`).join('')}</aside>`;
+  const body=`<div class="cmain"><div class="row"><h1 class="ptitle" style="flex:1">${esc(c.code)}:${esc(c.title)}</h1>${E?'<button class="out sm" id="ec">Edit course settings</button>'+(isAdmin()?'<button class="del sm" id="dc">Delete course</button>':''):''}</div>
+   <div class="card" style="padding:12px clamp(16px,3vw,30px)">
+   ${secs.map((s,i)=>`<section class="csec ${col.includes(s.id)?'col':''}" id="sec-${esc(s.id)}"><div class="hd"><button class="tg" data-tg="${esc(s.id)}" aria-expanded="${!col.includes(s.id)}">${I.chev}${esc(s.title)}</button><span class="sp"></span>${i===0?`<button class="link" id="colA">${col.length>=secs.length?'Expand all':'Collapse all'}</button>`:''}${E&&s.mod?`<button class="sm out" data-em="${esc(s.mod.id)}">Edit</button><button class="sm del" data-dm="${esc(s.mod.id)}">Delete</button>`:''}</div>
+     <div class="bd">${s.id==='gen'&&c.description?`<p class="desc" style="margin:0 0 4px">${esc(c.description)}</p>`:''}${s.items.map(it=>actRow(c,it,E)).join('')||'<p class="mut sm" style="margin:0">No activities in this section.</p>'}
+     ${E?(s.id==='ass'?`<div class="addact"><button class="link" data-addasg="1">+ Add an assignment</button> · <a href="${EXAM_URL}#admin" target="_blank" rel="noopener">+ Add a quiz (exam administration) ↗</a></div>`:s.mod?`<div class="addact"><button class="link" data-ai="${esc(s.mod.id)}">+ Add an activity or resource</button></div>`:''):''}</div></section>`).join('')}
+   ${E?'<div class="addact" style="margin:16px 0"><button class="link" id="am">+ Add section</button></div>':''}</div>${footer()}</div>`;
+  setPage(c.code,nav+`<div class="cwrap ${idxOpen?'':'closed'}">${idx}${body}</div>${idxOpen?'':'<button class="openidx" id="oi" aria-label="Open course index">☰</button>'}`);
+  const setIdx=o=>{L.set('cidx',o);coursePage(id,tab)};
+  $('#cx').onclick=()=>setIdx(false);const oi=$('#oi');if(oi)oi.onclick=()=>setIdx(true);
+  document.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const s=b.dataset.tg;const arr=L.get('col_'+c.id,[]);const i=arr.indexOf(s);i>=0?arr.splice(i,1):arr.push(s);L.set('col_'+c.id,arr);const el=document.getElementById('sec-'+s);el.classList.toggle('col');b.setAttribute('aria-expanded',String(!el.classList.contains('col')))});
+  $('#colA').onclick=()=>{L.set('col_'+c.id,col.length>=secs.length?[]:secs.map(s=>s.id));coursePage(id,tab)};
+  document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{const el=document.getElementById('sec-'+b.dataset.sec);el.classList.remove('col');el.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.ci-sec').forEach(x=>x.classList.toggle('on',x===b))});
+  document.querySelectorAll('[data-goto]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('act-'+a.dataset.goto);if(el){el.closest('.csec').classList.remove('col');el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='3px solid #0f6cbf66';setTimeout(()=>el.style.outline='',1400)}});
+  bindActs(c);
+  if(E){
+    $('#ec').onclick=()=>courseForm(c);const d=$('#dc');if(d)d.onclick=()=>confirmDo('Delete '+c.code+'?','All content, assignments and submissions in this course will be deleted.',async()=>{const r=await sb.from('lms_courses').delete().eq('id',c.id);if(!r.error)location.hash='#/courses';return r.error});
+    $('#am').onclick=()=>modal('Add section',`<label class="field"><span>Section name</span><input name="title" required placeholder="Lectures: Lecture Room and Recordings"></label>`,async f=>(await sb.from('lms_modules').insert({course_id:c.id,title:f.title.trim(),position:mods.length+1})).error);
+    document.querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{const m=mods.find(x=>x.id===b.dataset.em);modal('Edit section',`<label class="field"><span>Section name</span><input name="title" required value="${esc(m.title)}"></label>`,async f=>(await sb.from('lms_modules').update({title:f.title.trim()}).eq('id',m.id)).error)});
+    document.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>confirmDo('Delete this section?','Everything inside it will be deleted.',async()=>(await sb.from('lms_modules').delete().eq('id',b.dataset.dm)).error));
+    document.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>itemForm(c,b.dataset.ai));
+    document.querySelectorAll('[data-addasg]').forEach(b=>b.onclick=()=>asgForm(c));
+    document.querySelectorAll('[data-ei]').forEach(b=>b.onclick=()=>{const it=S.items.find(i=>i.id===b.dataset.ei);itemForm(c,it.module_id,it)});
+    document.querySelectorAll('[data-di]').forEach(b=>b.onclick=()=>confirmDo('Delete this activity?','',async()=>(await sb.from('lms_items').delete().eq('id',b.dataset.di)).error));
+    document.querySelectorAll('[data-ea]').forEach(b=>b.onclick=()=>asgForm(c,S.asg.find(a=>a.id===b.dataset.ea)));
+  }
 }
-function itemRow(i,T){
-  const ico={video:I.video,pdf:I.pdf,link:I.link,live:I.live,note:I.note}[i.kind];
-  let act='',sub=KIND[i.kind];
-  if(i.kind==='live'&&i.starts_at){const [st,k]=liveState(i);sub+=' · '+fmtDT(i.starts_at);const joined=S.att.some(a=>a.item_id===i.id&&a.student_id===S.me.id);
-    act=(T?`<button class="sm ghost" data-att="${esc(i.id)}">${S.att.filter(a=>a.item_id===i.id).length} joined</button>`:joined?'<span class="badge ok">Attended</span>':'')+(st==='Ended'?'<span class="badge">Ended</span>':`<button class="sm ${st==='Live now'?'pri':''}" data-join="${esc(i.id)}">${st==='Live now'?'Join now':'Join link'}</button>`)}
-  else if(i.kind==='video')act=`<button class="sm" data-watch="${esc(i.id)}">Watch</button>`;
-  else if(i.url.startsWith('mat/'))act=`<button class="sm" data-file="${esc(i.url)}">Open</button>`;
-  else if(safeUrl(i.url))act=`<a href="${esc(i.url)}" target="_blank" rel="noopener"><button class="sm">Open</button></a>`;
-  return `<div class="li"><div class="ico ${i.kind==='live'?'live':''}">${ico}</div><div class="t"><b>${esc(i.title)}</b><span>${sub}</span>${i.body?`<div class="sm" style="margin-top:4px;white-space:pre-wrap">${fx(i.body)}</div>`:''}</div><div class="row">${act}${T?`<button class="sm ghost" data-ei="${esc(i.id)}">Edit</button><button class="sm del" data-di="${esc(i.id)}" aria-label="Delete">✕</button>`:''}</div></div><div></div>`}
+function doneBtn(kind,o,manual){if(!isStu())return'';const d=isDone(kind,o);
+  if(manual)return d?`<button class="done-b" data-undone="${esc(o.id)}" title="Marked as done. Click to undo.">${I.check} Done</button>`:`<button class="mark-b" data-mark="${esc(o.id)}">Mark as done</button>`;
+  return d?`<span class="done-b">${I.check} Done</span>`:`<span class="mark-b">To do</span>`}
+function actRow(c,it,E){
+  if(it.k==='forum')return `<div class="act" id="act-${esc(it.id)}"><div class="top"><div class="aico forum">${I.forum}</div><div class="nm"><a href="#/course/${esc(c.id)}/forum">Announcements</a></div><span class="badge">${S.ann.filter(a=>a.course_id===c.id).length} posts</span></div></div>`;
+  if(it.k==='assign'){const a=it.o,s=isStu()?mySub(a):null;
+    return `<div class="act" id="act-${esc(a.id)}"><div class="top"><div class="aico assign">${I.assign}</div><div class="nm"><a href="#/assignment/${esc(a.id)}">${esc(a.title)}</a><small>Assignment</small></div>${s?.marks!=null?`<span class="badge ok">Grade ${num(s.marks)}/${num(a.max_marks)}</span>`:''}${doneBtn('assign',a)}${E?`<button class="sm out" data-ea="${esc(a.id)}">Edit</button>`:''}</div>
+     <div class="dates"><p><b>Opened:</b> ${fmtLong(a.created_at)}</p><p><b>Due:</b> ${fmtLong(a.due_at)}</p></div></div>`}
+  if(it.k==='exam'){const t=it.o,st=examOpen(t),r=S.myExam.filter(x=>x.test_id===t.id),last=r[0];const canMore=!t.attempts_allowed||r.length<t.attempts_allowed;
+    let btn='';if(isStu()){if(st==='open'&&canMore)btn=`<a href="${esc(examHref(t))}" target="_blank" rel="noopener" data-recx="${esc(t.id)}"><button class="pri sm" tabindex="-1">${last?.submitted_at?'Re-attempt quiz':'Attempt quiz'}</button></a>`}else btn=`<a href="${EXAM_URL}#admin" target="_blank" rel="noopener"><button class="out sm" tabindex="-1">Manage</button></a>`;
+    return `<div class="act" id="act-${esc(t.id)}"><div class="top"><div class="aico quiz">${I.assign}</div><div class="nm">${esc(t.title)}<small>Quiz · ${t.qn} questions · Time limit ${t.duration} mins${t.attempts_allowed?' · Attempts allowed: '+t.attempts_allowed:''}</small></div>${last?.submitted_at&&last.released&&last.score!=null?`<span class="badge ok">Grade ${num(last.score)}/${num(last.total)}</span>`:''}${doneBtn('exam',t)}${btn}</div>
+     ${t.info?`<div class="desc mut">${fx(t.info)}</div>`:''}
+     ${t.opens_at||t.closes_at||st!=='open'?`<div class="dates">${t.opens_at?`<p><b>Opens:</b> ${fmtLong(t.opens_at)}</p>`:''}${t.closes_at?`<p><b>Closes:</b> ${fmtLong(t.closes_at)}</p>`:''}${st!=='open'?`<div class="restr">${I.lock}<span>${st==='notyet'?`Not available unless: the quiz opens on <b>${fmtLong(t.opens_at)}</b>`:'This quiz is closed'}</span></div>`:''}</div>`:''}</div>`}
+  const i=it.o;let act='',sub=KIND[i.kind];
+  if(i.kind==='live'&&i.starts_at){const st=liveState(i);sub+=' · '+fmtDT(i.starts_at);
+    act=(isStaff()?`<button class="sm out" data-att="${esc(i.id)}">${S.att.filter(a=>a.item_id===i.id).length} joined</button>`:'')+(st==='Ended'?'<span class="badge">Ended</span>':`<button class="sm ${st==='Live now'?'pri':'out'}" data-join="${esc(i.id)}">${st==='Live now'?'Join session':'Join link'}</button>`)}
+  const name=i.kind==='video'?`<button class="link" data-watch="${esc(i.id)}" style="font-size:16px;text-align:left">${esc(i.title)}</button>`:i.url.startsWith('mat/')?`<button class="link" data-file="${esc(i.url)}" data-fid="${esc(i.id)}" style="font-size:16px;text-align:left">${esc(i.title)}</button>`:safeUrl(i.url)&&i.kind!=='live'?`<a href="${esc(i.url)}" target="_blank" rel="noopener" data-open="${esc(i.id)}">${esc(i.title)}</a>`:esc(i.title);
+  return `<div class="act" id="act-${esc(i.id)}"><div class="top"><div class="aico ${ACLS[i.kind]}">${AICO[i.kind]}</div><div class="nm">${name}<small>${sub}</small></div>${act}${i.kind==='live'?doneBtn('item',i):doneBtn('item',i,true)}${E?`<button class="sm out" data-ei="${esc(i.id)}">Edit</button><button class="sm del" data-di="${esc(i.id)}">Delete</button>`:''}</div>
+   ${i.body?`<div class="desc">${fx(i.body)}</div>`:''}<div data-vbox="${esc(i.id)}"></div></div>`;
+}
+function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:''}
+function bindActs(c){
+  const M=document.getElementById('main');const again=()=>coursePage(c.id,'course');
+  const rec1=it=>recent({id:it.id,type:it.kind==='live'?'live':'file',title:it.title,c:it.course_id,href:'#/course/'+it.course_id});
+  M.querySelectorAll('[data-watch]').forEach(b=>b.onclick=async()=>{const it=S.items.find(i=>i.id===b.dataset.watch);const box=M.querySelector(`[data-vbox="${it.id}"]`);rec1(it);
+    if(box.innerHTML){box.innerHTML='';return}const y=ytId(it.url);if(y)box.innerHTML=`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${y}" title="${esc(it.title)}" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;else if(safeUrl(it.url))window.open(it.url,'_blank','noopener');
+    if(isStu()&&!S.done.includes(it.id)){await markDone(it.id,true);const db=b.closest('.act').querySelector('[data-mark]');if(db)db.outerHTML=`<button class="done-b" data-undone="${esc(it.id)}">${I.check} Done</button>`}});
+  M.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',async()=>{const it=S.items.find(i=>i.id===a.dataset.open);rec1(it);if(isStu()&&!S.done.includes(it.id)){await markDone(it.id,true);setTimeout(again,300)}}));
+  M.querySelectorAll('[data-file]').forEach(b=>b.onclick=async()=>{const {data,error}=await sb.storage.from('kaksha').createSignedUrl(b.dataset.file,600);if(error)return toast(errText(error));window.open(data.signedUrl,'_blank','noopener');const it=S.items.find(i=>i.id===b.dataset.fid);if(it){rec1(it);if(isStu()&&!S.done.includes(it.id)){await markDone(it.id,true);again()}}});
+  S.curC=c.id;if(!M._mk){M._mk=1;M.addEventListener('click',async e=>{const mk=e.target.closest('[data-mark]'),ud=e.target.closest('[data-undone]');if(!mk&&!ud)return;await markDone((mk||ud).dataset[mk?'mark':'undone'],!!mk);coursePage(S.curC,'course')})}
+  M.querySelectorAll('[data-recx]').forEach(a=>a.addEventListener('click',()=>{const x=S.tests.find(z=>z.id===a.dataset.recx);recent({id:x.id,type:'exam',title:x.title,c:x.course_id,href:'#/course/'+x.course_id})}));
+  M.querySelectorAll('[data-att]').forEach(b=>b.onclick=()=>{const it=S.items.find(i=>i.id===b.dataset.att);const ids=S.att.filter(a=>a.item_id===it.id).map(a=>a.student_id);const all=studentsOf(c.id);
+    info('Attendance · '+it.title,`<p class="mut">${ids.length} of ${all.length} students joined.</p>${all.map(s=>`<div class="chk"><span class="badge ${ids.includes(s)?'ok':'bad'}">${ids.includes(s)?'Present':'Absent'}</span>${esc(S.staff[s]?.full_name||'Student')}</div>`).join('')}`)});
+  bindJoin(M);
+}
 function itemForm(c,mid,it){
   const loc=v=>v?new Date(new Date(v).getTime()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16):'';
-  modal(it?'Edit item':'Add item',`
-   <label class="field"><span>Type</span><select name="kind">${Object.entries(KIND).map(([k,l])=>`<option value="${k}" ${it?.kind===k?'selected':''}>${l}</option>`).join('')}</select></label>
-   <label class="field"><span>Title</span><input name="title" required value="${esc(it?.title||'')}"></label>
-   <label class="field"><span>Link (YouTube, Google Meet / Zoom, website)</span><input name="url" type="url" placeholder="https://" value="${esc(it&&!it.url.startsWith('mat/')?it.url:'')}"></label>
-   <label class="field"><span>…or upload a file (PDF, notes)</span><input name="file" type="file"></label>
-   <label class="field"><span>Class date and time (live classes)</span><input name="starts_at" type="datetime-local" value="${loc(it?.starts_at)}"></label>
-   <label class="field"><span>Description (optional)</span><textarea name="body" rows="3">${esc(it?.body||'')}</textarea></label>`,
+  modal(it?'Updating activity':'Add an activity or resource',`
+   <label class="field"><span>Type</span><select name="kind">${Object.entries({video:'Video lecture (YouTube)',live:'Live class (Meet / Zoom / Teams)',pdf:'File (PDF, notes)',link:'URL / reading',note:'Page (text)'}).map(([k,l])=>`<option value="${k}" ${it?.kind===k?'selected':''}>${l}</option>`).join('')}</select></label>
+   <label class="field"><span>Name</span><input name="title" required value="${esc(it?.title||'')}"></label>
+   <label class="field"><span>Link</span><input name="url" type="url" placeholder="https://" value="${esc(it&&!it.url.startsWith('mat/')?it.url:'')}"></label>
+   <label class="field"><span>…or upload a file</span><input name="file" type="file"></label>
+   <label class="field"><span>Session date and time (live classes)</span><input name="starts_at" type="datetime-local" value="${loc(it?.starts_at)}"></label>
+   <label class="field"><span>Description</span><textarea name="body" rows="3">${esc(it?.body||'')}</textarea></label>`,
   async(f,form)=>{let url=f.url.trim();const file=form.file.files[0];
     if(file){const path='mat/'+c.id+'/'+Date.now()+'-'+file.name.replace(/[^\w.\-]+/g,'_');const up=await sb.storage.from('kaksha').upload(path,file);if(up.error)return up.error;url=path}
     else if(it&&it.url.startsWith('mat/')&&!url)url=it.url;
     if(url&&!url.startsWith('mat/')&&!safeUrl(url))return 'Links must start with https://';
+    if(f.kind==='live'&&!f.starts_at)return 'Pick the session date and time for a live class.';
     const row={kind:f.kind,title:f.title.trim(),url,body:f.body.trim(),starts_at:f.starts_at?new Date(f.starts_at).toISOString():null};
-    const r=it?await sb.from('lms_items').update(row).eq('id',it.id):await sb.from('lms_items').insert({...row,course_id:c.id,module_id:mid,position:S.items.filter(i=>i.module_id===mid).length+1});return r.error});
-}
-function courseAsg(c,T,el){
-  const as=S.asg.filter(a=>a.course_id===c.id);
-  el.innerHTML=`${T?'<div class="row"><button class="pri" id="na">+ New assignment</button></div>':''}<div class="card"><div class="list">${as.map(a=>{
-    let right;if(T){const subs=S.subs.filter(s=>s.assignment_id===a.id);right=`<span class="badge">${subs.length}/${studentsOf(c.id).length} submitted</span>${subs.filter(s=>s.marks==null).length?`<span class="badge warn">${subs.filter(s=>s.marks==null).length} to grade</span>`:''}`}else{const [st,k]=asgState(a);right=`<span class="badge ${k}">${st}</span>`}
-    return `<div class="li"><div class="ico due">${I.due}</div><div class="t"><a href="#/assignment/${esc(a.id)}"><b>${esc(a.title)}</b></a><span>Due ${a.due_at?fmtDT(a.due_at):'—'} · ${num(a.max_marks)} marks</span></div><div class="row">${right}</div></div>`}).join('')||'<p class="empty">No assignments yet.</p>'}</div></div>`;
-  if(T)$('#na').onclick=()=>asgForm(c);
+    const r=it?await sb.from('lms_items').update(row).eq('id',it.id):await sb.from('lms_items').insert({...row,course_id:c.id,module_id:mid,position:S.items.filter(i=>i.module_id===mid).length+1});return r.error},null,null,'Save and return to course');
 }
 function asgForm(c,a){
   const loc=v=>v?new Date(new Date(v).getTime()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16):'';
-  modal(a?'Edit assignment':'New assignment',`<label class="field"><span>Title</span><input name="title" required value="${esc(a?.title||'')}"></label>
-   <label class="field"><span>Instructions</span><textarea name="instructions" rows="4">${esc(a?.instructions||'')}</textarea></label>
-   <div class="row" style="align-items:flex-start"><label class="field" style="flex:1"><span>Due date and time</span><input name="due_at" type="datetime-local" required value="${loc(a?.due_at)}"></label><label class="field" style="width:120px"><span>Max marks</span><input name="max_marks" type="number" min="1" step="0.5" required value="${a?a.max_marks:10}"></label></div>`,
+  modal(a?'Updating: Assignment':'Adding a new Assignment',`<label class="field"><span>Assignment name</span><input name="title" required value="${esc(a?.title||'')}"></label>
+   <label class="field"><span>Description</span><textarea name="instructions" rows="4">${esc(a?.instructions||'')}</textarea></label>
+   <div class="row" style="align-items:flex-start"><label class="field" style="flex:1"><span>Due date</span><input name="due_at" type="datetime-local" required value="${loc(a?.due_at)}"></label><label class="field" style="width:140px"><span>Maximum grade</span><input name="max_marks" type="number" min="1" step="0.5" required value="${a?a.max_marks:10}"></label></div>
+   ${a?'<button type="button" class="del sm" id="dA">Delete this assignment</button>':''}`,
   async f=>{const row={title:f.title.trim(),instructions:f.instructions.trim(),due_at:new Date(f.due_at).toISOString(),max_marks:+f.max_marks};
-    const r=a?await sb.from('lms_assignments').update(row).eq('id',a.id):await sb.from('lms_assignments').insert({...row,course_id:c.id});return r.error});
+    const r=a?await sb.from('lms_assignments').update(row).eq('id',a.id):await sb.from('lms_assignments').insert({...row,course_id:c.id});return r.error},
+  form=>{const d=form.querySelector('#dA');if(d)d.onclick=()=>{$('#dlg').close();confirmDo('Delete this assignment?','All submissions for it will be deleted.',async()=>{const r=await sb.from('lms_assignments').delete().eq('id',a.id);if(!r.error&&location.hash.startsWith('#/assignment/'))location.hash='#/course/'+c.id;return r.error})}},null,'Save and return to course');
 }
-function courseExams(c,T,el){
-  const ts=S.tests.filter(t=>t.course_id===c.id);
-  el.innerHTML=`${T?`<div class="card row"><div class="t" style="flex:1"><b>Create and manage exams in the exam admin</b><div class="sm mut">Pick “${esc(c.code)}” as the course when you create a test and it appears here for your students.</div></div><a href="${EXAM_URL}#admin" target="_blank" rel="noopener"><button class="pri">Open exam admin ↗</button></a></div>`:''}
-   <div class="card"><div class="list">${ts.map(examRow).join('')||'<p class="empty">No exams for this course yet.</p>'}</div></div>`;
-}
-function courseAnn(c,T,el){
-  const an=S.ann.filter(a=>a.course_id===c.id);
-  el.innerHTML=`${T?'<div class="row"><button class="pri" id="np">+ Post announcement</button></div>':''}${annList(an,T)}`;
+const postList=(an,canDel)=>an.map(a=>`<div class="post"><div class="av">${esc(ini(S.staff[a.author_id]?.full_name))}</div><div style="flex:1"><div class="row"><b style="font-size:16px">${esc(a.title)}</b><span class="sp"></span>${a.course_id?`<span class="badge">${esc(course(a.course_id)?.code||'')}</span>`:'<span class="badge">Site</span>'}${canDel&&(isAdmin()||a.author_id===S.me.id)?`<button class="sm del" data-dan="${esc(a.id)}">Delete</button>`:''}</div><div class="sm mut">by ${esc(S.staff[a.author_id]?.full_name||'')} - ${fmtLong(a.created_at)}</div><p style="margin:8px 0 0;white-space:pre-wrap">${esc(a.body)}</p></div></div>`).join('')||'<p class="empty">There are no discussion topics yet in this forum</p>';
+function bindAnnDel(el){el.querySelectorAll('[data-dan]').forEach(b=>b.onclick=()=>confirmDo('Delete this post?','',async()=>(await sb.from('lms_announcements').delete().eq('id',b.dataset.dan)).error))}
+function courseForum(c,T,el){
+  el.innerHTML=`<div class="card"><div class="row" style="margin-bottom:6px"><h3 class="bt" style="margin:0;flex:1">Announcements</h3>${T?'<button class="pri" id="np">Add discussion topic</button>':''}</div><p class="mut sm" style="margin:0 0 6px">General news and announcements</p>${postList(S.ann.filter(a=>a.course_id===c.id),T)}</div>`;
   if(T)$('#np').onclick=()=>annForm(c.id);bindAnnDel(el);
 }
-function annList(an,canDel){return `<div class="grid">${an.map(a=>`<div class="card"><div class="row"><span class="badge ${a.course_id?'pri':''}">${a.course_id?esc(course(a.course_id)?.code||'Course'):'Institute'}</span><span class="sm mut">${esc(S.staff[a.author_id]?.full_name||'')} · ${fmtDT(a.created_at)}</span><span class="sp"></span>${canDel&&(isAdmin()||a.author_id===S.me.id)?`<button class="sm del" data-dan="${esc(a.id)}">Delete</button>`:''}</div><h3 style="font-size:16px;margin:10px 0 4px">${esc(a.title)}</h3><p style="margin:0;white-space:pre-wrap">${esc(a.body)}</p></div>`).join('')||'<p class="empty card">No announcements.</p>'}</div>`}
-function bindAnnDel(el){el.querySelectorAll('[data-dan]').forEach(b=>b.onclick=()=>confirmDo('Delete this announcement?','',async()=>(await sb.from('lms_announcements').delete().eq('id',b.dataset.dan)).error))}
 function annForm(cid){
-  const opts=isAdmin()?[['','Everyone (institute-wide)'],...myCourses().map(c=>[c.id,c.code+' · '+c.title])]:myCourses().map(c=>[c.id,c.code+' · '+c.title]);
-  modal('Post announcement',`<label class="field"><span>Send to</span><select name="course">${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===(cid||'')?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
-  <label class="field"><span>Title</span><input name="title" required></label><label class="field"><span>Message</span><textarea name="body" rows="4"></textarea></label>`,
-  async f=>(await sb.from('lms_announcements').insert({course_id:f.course||null,author_id:S.me.id,title:f.title.trim(),body:f.body.trim()})).error);
+  const opts=isAdmin()?[['','Site announcement (everyone)'],...myCourses().map(c=>[c.id,c.code+': '+c.title])]:myCourses().map(c=>[c.id,c.code+': '+c.title]);
+  modal('Add discussion topic',`<label class="field"><span>Forum</span><select name="course">${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===(cid||'')?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+  <label class="field"><span>Subject</span><input name="title" required></label><label class="field"><span>Message</span><textarea name="body" rows="5"></textarea></label>`,
+  async f=>(await sb.from('lms_announcements').insert({course_id:f.course||null,author_id:S.me.id,title:f.title.trim(),body:f.body.trim()})).error,null,null,'Post to forum');
 }
 async function coursePeople(c,T,el){
-  el.innerHTML='<div class="card"><p class="mut">Loading students…</p></div>';
+  el.innerHTML='<div class="card"><p class="mut">Loading…</p></div>';
   const {data,error}=await sb.rpc('lms_students');if(error){el.innerHTML=`<p class="err">${esc(errText(error))}</p>`;return}
-  const ids=studentsOf(c.id);const inC=data.filter(s=>ids.includes(s.id)),out=data.filter(s=>!ids.includes(s.id));
-  el.innerHTML=`<div class="row"><button class="pri" id="en">+ Enrol students</button><span class="mut sm">${inC.length} enrolled</span></div>
-  <div class="card scroll"><table class="stack"><thead><tr><th>Name</th><th>Roll no.</th><th>Email</th><th>Programme</th><th></th></tr></thead><tbody>
-  ${inC.map(s=>`<tr><td><b>${esc(s.full_name)}</b></td><td>${esc(s.roll)}</td><td>${esc(s.email)}</td><td>${esc(s.program)}</td><td><button class="sm del" data-un="${esc(s.id)}">Remove</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No students enrolled.</td></tr>'}</tbody></table></div>`;
-  $('#en').onclick=()=>modal('Enrol students',out.length?`<input type="search" id="fs" placeholder="Search by name or roll number" style="margin-bottom:8px">${out.map(s=>`<label class="chk" data-n="${esc((s.full_name+' '+s.roll).toLowerCase())}"><input type="checkbox" name="s" value="${esc(s.id)}">${esc(s.full_name)} <span class="mut sm">${esc(s.roll)}</span></label>`).join('')}`:'<p class="mut">Every student is already enrolled. Add new students from Users.</p>',
-    async(f,form)=>{const pick=[...form.querySelectorAll('input[name=s]:checked')].map(x=>({course_id:c.id,student_id:x.value}));if(!pick.length)return 'Pick at least one student.';return (await sb.from('lms_enrollments').insert(pick)).error},
-    form=>{const fs=form.querySelector('#fs');if(fs)fs.oninput=()=>form.querySelectorAll('[data-n]').forEach(l=>l.hidden=!l.dataset.n.includes(fs.value.toLowerCase()))});
-  el.querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>confirmDo('Remove this student from '+c.code+'?','Their submissions stay saved.',async()=>(await sb.from('lms_enrollments').delete().eq('course_id',c.id).eq('student_id',b.dataset.un)).error));
+  const ids=studentsOf(c.id);const inC=data.filter(s=>ids.includes(s.id)),out=data.filter(s=>!ids.includes(s.id));const f=S.staff[c.faculty_id];
+  el.innerHTML=`<div class="card"><div class="row" style="margin-bottom:14px"><h3 class="bt" style="margin:0;flex:1">Enrolled users</h3><button class="pri" id="en">Enrol users</button></div><p class="mut">${inC.length+(f?1:0)} participants found</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>First name / Last name</th><th>Email address</th><th>Roll number</th><th>Roles</th><th>Status</th><th></th></tr></thead><tbody>
+  ${f?`<tr><td><div class="row"><span class="av">${esc(ini(f.full_name))}</span>${esc(f.full_name)}</div></td><td class="mut">—</td><td></td><td>Teacher</td><td><span class="badge ok">Active</span></td><td></td></tr>`:''}
+  ${inC.map(s=>`<tr><td><div class="row"><span class="av">${esc(ini(s.full_name))}</span>${esc(s.full_name)}</div></td><td>${esc(s.email)}</td><td>${esc(s.roll)}</td><td>Student</td><td><span class="badge ok">Active</span></td><td><button class="sm del" data-un="${esc(s.id)}">Unenrol</button></td></tr>`).join('')}</tbody></table></div></div>`;
+  $('#en').onclick=()=>modal('Enrol users',out.length?`<input type="search" id="fs" placeholder="Search by name or roll number" style="margin-bottom:8px" aria-label="Search students">${out.map(s=>`<label class="chk" data-n="${esc((s.full_name+' '+s.roll).toLowerCase())}"><input type="checkbox" name="s" value="${esc(s.id)}">${esc(s.full_name)} <span class="mut sm">${esc(s.roll)}</span></label>`).join('')}`:'<p class="mut">Every student is already enrolled. Add new students from Site administration › Users.</p>',
+    async(f,form)=>{const pick=[...form.querySelectorAll('input[name=s]:checked')].map(x=>({course_id:c.id,student_id:x.value}));if(!pick.length)return 'Select at least one user.';return (await sb.from('lms_enrollments').insert(pick)).error},
+    form=>{const fs=form.querySelector('#fs');if(fs)fs.oninput=()=>form.querySelectorAll('[data-n]').forEach(l=>l.hidden=!l.dataset.n.includes(fs.value.toLowerCase()))},null,'Enrol selected users');
+  el.querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>confirmDo('Unenrol this user from '+c.code+'?','Their submissions stay saved.',async()=>(await sb.from('lms_enrollments').delete().eq('course_id',c.id).eq('student_id',b.dataset.un)).error));
 }
 async function courseGrades(c,T,el){
-  el.innerHTML='<div class="card"><p class="mut">Loading gradebook…</p></div>';
-  const ts=S.tests.filter(t=>t.course_id===c.id);
+  const as=S.asg.filter(a=>a.course_id===c.id),ts=testsOf(c.id);
+  if(!T){let got=0,max=0;
+    const rows=as.map(a=>{const s=mySub(a);if(s?.marks!=null){got+=+s.marks;max+=+a.max_marks}return `<tr><td><a href="#/assignment/${esc(a.id)}">${esc(a.title)}</a></td><td>${s?.marks!=null?num(s.marks):'-'}</td><td>0–${num(a.max_marks)}</td><td>${s?.marks!=null?num(s.marks/a.max_marks*100)+' %':'-'}</td><td style="white-space:pre-wrap">${esc(s?.feedback||'')}</td></tr>`});
+    const ex=ts.map(t=>{const r=S.myExam.filter(x=>x.test_id===t.id&&x.submitted_at&&x.released&&x.score!=null);const b=r.length?r.reduce((m,x)=>+x.score>+m.score?x:m):null;if(b){got+=+b.score;max+=+b.total}return `<tr><td>${esc(t.title)}</td><td>${b?num(b.score):'-'}</td><td>${b?'0–'+num(b.total):'-'}</td><td>${b?num(b.score/b.total*100)+' %':'-'}</td><td></td></tr>`});
+    el.innerHTML=`<div class="card"><h3 class="bt">User report</h3><div class="scroll"><table><thead><tr><th>Grade item</th><th>Grade</th><th>Range</th><th>Percentage</th><th>Feedback</th></tr></thead><tbody>${rows.concat(ex).join('')}<tr><td><b>Course total</b></td><td><b>${max?num(got):'-'}</b></td><td>${max?'0–'+num(max):'-'}</td><td><b>${max?num(got/max*100)+' %':'-'}</b></td><td></td></tr></tbody></table></div></div>`;return}
+  el.innerHTML='<div class="card"><p class="mut">Loading grader report…</p></div>';
   const [st,ex]=await Promise.all([sb.rpc('lms_students'),ts.length?sb.from('exam_attempts').select('test_id,roll_norm,score,submitted_at').in('test_id',ts.map(t=>t.id)):Promise.resolve({data:[]})]);
   if(st.error){el.innerHTML=`<p class="err">${esc(errText(st.error))}</p>`;return}
-  const ids=studentsOf(c.id);const studs=st.data.filter(s=>ids.includes(s.id));const as=S.asg.filter(a=>a.course_id===c.id);
+  const ids=studentsOf(c.id);const studs=st.data.filter(s=>ids.includes(s.id));
   const best=(t,s)=>{const r=(ex.data||[]).filter(a=>a.test_id===t.id&&a.roll_norm===rn(s.roll)&&a.submitted_at&&a.score!=null);return r.length?Math.max(...r.map(a=>+a.score)):null};
-  const rows=studs.map(s=>{let got=0,max=0;const cells=as.map(a=>{const sub=S.subs.find(x=>x.assignment_id===a.id&&x.student_id===s.id);max+=+a.max_marks;if(sub?.marks!=null){got+=+sub.marks;return num(sub.marks)}return sub?'<span class="badge warn">Ungraded</span>':'—'});
-    const ec=ts.map(t=>{const b=best(t,s);return b==null?'—':num(b)});return {s,cells,ec,pct:max?Math.round(got/max*100):null}});
+  const rows=studs.map(s=>{let got=0,max=0;const cells=as.map(a=>{const sub=S.subs.find(x=>x.assignment_id===a.id&&x.student_id===s.id);max+=+a.max_marks;if(sub?.marks!=null){got+=+sub.marks;return num(sub.marks)}return sub?'<span class="badge warn">Needs grading</span>':'-'});
+    const ec=ts.map(t=>{const b=best(t,s);return b==null?'-':num(b)});return {s,cells,ec,pct:max?Math.round(got/max*100):null}});
   const csv=()=>['Name,Roll,'+as.map(a=>'"'+a.title.replace(/"/g,'""')+'"').concat(ts.map(t=>'"'+t.title.replace(/"/g,'""')+'"')).join(',')+',Assignment %',...rows.map(r=>[r.s.full_name,r.s.roll,...r.cells.map(x=>String(x).replace(/<[^>]+>/g,'')),...r.ec,r.pct??''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n');
-  el.innerHTML=`<div class="row"><button id="dl">Download CSV</button><span class="sm mut">Exam columns show each student's best submitted score (matched by roll number).</span></div><div class="card scroll"><table><thead><tr><th>Student</th>${as.map(a=>`<th>${esc(a.title)}<br><span style="font-weight:400">/ ${num(a.max_marks)}</span></th>`).join('')}${ts.map(t=>`<th>${esc(t.title)}<br><span style="font-weight:400">exam</span></th>`).join('')}<th>Assignments</th></tr></thead><tbody>
-  ${rows.map(r=>`<tr><td><b>${esc(r.s.full_name)}</b><br><span class="sm mut">${esc(r.s.roll)}</span></td>${r.cells.map(x=>`<td>${x}</td>`).join('')}${r.ec.map(x=>`<td>${x}</td>`).join('')}<td>${r.pct==null?'—':`<b>${r.pct}%</b><div class="bar" style="width:80px;margin-top:4px"><i style="width:${r.pct}%"></i></div>`}</td></tr>`).join('')||'<tr><td class="empty" colspan="9">No students enrolled.</td></tr>'}</tbody></table></div>`;
-  $('#dl').onclick=()=>{const u=URL.createObjectURL(new Blob(['﻿'+csv()],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download=c.code+' gradebook.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+  el.innerHTML=`<div class="card"><div class="row" style="margin-bottom:14px"><h3 class="bt" style="margin:0;flex:1">Grader report</h3><button class="out" id="dl">Export to CSV</button></div><div class="scroll"><table><thead><tr><th>Student</th>${as.map(a=>`<th><a href="#/assignment/${esc(a.id)}">${esc(a.title)}</a><br><span class="mut" style="font-weight:400">/ ${num(a.max_marks)}</span></th>`).join('')}${ts.map(t=>`<th>${esc(t.title)}<br><span class="mut" style="font-weight:400">quiz</span></th>`).join('')}<th>Assignments total</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td><b>${esc(r.s.full_name)}</b><br><span class="sm mut">${esc(r.s.roll)}</span></td>${r.cells.map(x=>`<td>${x}</td>`).join('')}${r.ec.map(x=>`<td>${x}</td>`).join('')}<td>${r.pct==null?'-':`<b>${r.pct} %</b>`}</td></tr>`).join('')||'<tr><td class="empty" colspan="9">No students enrolled.</td></tr>'}</tbody></table></div><p class="sm mut">Quiz columns show each student's best submitted score, matched by roll number.</p></div>`;
+  $('#dl').onclick=()=>{const u=URL.createObjectURL(new Blob(['﻿'+csv()],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download=c.code+' grades.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+}
+function courseAttendance(c,T,el){
+  const lives=S.items.filter(i=>i.course_id===c.id&&i.kind==='live'&&i.starts_at).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));const studs=studentsOf(c.id);const past=lives.filter(l=>new Date(l.starts_at)<new Date()).length;
+  el.innerHTML=`<div class="card"><h3 class="bt">Attendance</h3><p class="mut sm">A student is marked present when they press “Join” on a live class.</p><div class="scroll"><table><thead><tr><th>Student</th>${lives.map(l=>`<th>${esc(l.title)}<br><span class="mut" style="font-weight:400">${fmtDT(l.starts_at)}</span></th>`).join('')}<th>Total</th></tr></thead><tbody>
+  ${studs.map(s=>{const p=lives.filter(l=>S.att.some(a=>a.item_id===l.id&&a.student_id===s)).length;return `<tr><td>${esc(S.staff[s]?.full_name||'Student')}</td>${lives.map(l=>{const on=S.att.some(a=>a.item_id===l.id&&a.student_id===s);return `<td>${on?'<span class="badge ok">P</span>':new Date(l.starts_at)<new Date()?'<span class="badge bad">A</span>':'-'}</td>`}).join('')}<td><b>${p}/${past}</b></td></tr>`}).join('')||'<tr><td class="empty">No students.</td></tr>'}</tbody></table></div></div>`;
 }
 
 /* ---------- assignment ---------- */
-async function assignmentPage(id){
-  const a=S.asg.find(x=>x.id===id);if(!a)return setPage('Assignment','<p class="empty card">Assignment not found.</p>');
-  const c=course(a.course_id),T=teaches(c);const late=a.due_at&&new Date(a.due_at)<new Date();
-  const head=`<div><a href="#/course/${esc(c.id)}/assignments" class="sm">← ${esc(c.code)} assignments</a></div>
-  <div class="card"><div class="row"><h2 style="font-size:22px">${esc(a.title)}</h2><span class="sp"></span>${T?'<button class="sm" id="ea">Edit</button><button class="sm del" id="da">Delete</button>':''}</div>
-  <div class="row" style="margin:10px 0"><span class="badge ${late?'bad':'warn'}">Due ${a.due_at?fmtDT(a.due_at):'—'}</span><span class="badge">${num(a.max_marks)} marks</span></div>
-  <p style="white-space:pre-wrap;margin:0">${fx(a.instructions)}</p></div>`;
+async function assignmentPage(id,mode){
+  const a=S.asg.find(x=>x.id===id);if(!a)return setPage('Assignment','<div class="page"><div class="card empty">Assignment not found.</div></div>');
+  const c=course(a.course_id),T=teaches(c);recent({id:a.id,type:'assign',title:a.title,c:a.course_id,href:'#/assignment/'+a.id});
+  const nav=`<div class="secnav"><a href="#/course/${esc(c.id)}">Course</a>${T?`<a href="#/course/${esc(c.id)}/participants">Participants</a>`:''}<a href="#/course/${esc(c.id)}/grades">Grades</a></div>`;
+  const head=`<p class="sm" style="margin:0 0 6px"><a href="#/course/${esc(c.id)}">${esc(c.code)}</a> / ${esc(a.title)}</p><h1 class="ptitle">${esc(a.title)}</h1>
+  <div class="card" style="margin-bottom:20px"><div class="dates" style="margin-bottom:14px"><p><b>Opened:</b> ${fmtLong(a.created_at)}</p><p><b>Due:</b> ${fmtLong(a.due_at)}</p></div>${T&&editing()?'<div class="row" style="margin-bottom:10px"><button class="out sm" id="ea">Edit settings</button></div>':''}<div class="desc">${fx(a.instructions)}</div></div>`;
   if(T){
-    setPage(c.code,head+'<div id="ab"><div class="card"><p class="mut">Loading submissions…</p></div></div>');
-    $('#ea').onclick=()=>asgForm(c,a);$('#da').onclick=()=>confirmDo('Delete this assignment?','All submissions for it will be deleted.',async()=>{const r=await sb.from('lms_assignments').delete().eq('id',a.id);if(!r.error)location.hash='#/course/'+c.id+'/assignments';return r.error});
+    setPage(c.code,nav+`<div class="page">${head}<div id="ab"><div class="card"><p class="mut">Loading…</p></div></div>${footer()}</div>`);
+    const ea=$('#ea');if(ea)ea.onclick=()=>asgForm(c,a);
     const {data,error}=await sb.rpc('lms_students');if(error){$('#ab').innerHTML=`<p class="err">${esc(errText(error))}</p>`;return}
-    const studs=data.filter(s=>studentsOf(c.id).includes(s.id));
-    $('#ab').innerHTML=`<div class="card scroll"><div class="sec"><h2>Submissions</h2></div><table class="stack"><thead><tr><th>Student</th><th>Status</th><th>Submission</th><th>Marks / ${num(a.max_marks)}</th><th>Feedback</th><th></th></tr></thead><tbody>
-    ${studs.map(s=>{const sub=S.subs.find(x=>x.assignment_id===a.id&&x.student_id===s.id);
+    const studs=data.filter(s=>studentsOf(c.id).includes(s.id));const subs=S.subs.filter(s=>s.assignment_id===a.id);
+    $('#ab').innerHTML=`<div class="card" style="margin-bottom:20px"><h3 class="bt" style="font-size:20px">Grading summary</h3><table class="sstat"><tbody><tr><th>Participants</th><td>${studs.length}</td></tr><tr><th>Submitted</th><td>${subs.length}</td></tr><tr><th>Needs grading</th><td>${subs.filter(s=>s.marks==null).length}</td></tr><tr><th>Time remaining</th><td>${esc(left(a.due_at))}</td></tr></tbody></table></div>
+    <div class="card"><h3 class="bt" style="font-size:20px">Submissions</h3><div class="scroll"><table class="stack"><thead><tr><th>Student</th><th>Status</th><th>Submission</th><th>Grade / ${num(a.max_marks)}</th><th>Feedback comments</th><th></th></tr></thead><tbody>
+    ${studs.map(s=>{const sub=subs.find(x=>x.student_id===s.id);const late=sub&&a.due_at&&new Date(sub.submitted_at)>new Date(a.due_at);
       return `<tr><td><b>${esc(s.full_name)}</b><br><span class="sm mut">${esc(s.roll)}</span></td>
-      <td>${sub?`<span class="badge ${sub.marks!=null?'ok':'pri'}">${sub.marks!=null?'Graded':'Submitted'}</span><br><span class="sm mut">${fmtDT(sub.submitted_at)}${a.due_at&&new Date(sub.submitted_at)>new Date(a.due_at)?' · late':''}</span>`:'<span class="badge">Not submitted</span>'}</td>
-      <td>${sub?`${sub.body?`<div class="sm" style="white-space:pre-wrap;max-width:320px">${esc(sub.body)}</div>`:''}${safeUrl(sub.link)?`<a class="sm" href="${esc(sub.link)}" target="_blank" rel="noopener">Open link ↗</a><br>`:''}${sub.file_path?`<button class="sm" data-file="${esc(sub.file_path)}">Open file</button>`:''}`:''}</td>
-      <td>${sub?`<input type="number" min="0" max="${esc(a.max_marks)}" step="0.5" style="width:90px" data-mk="${esc(sub.id)}" value="${sub.marks??''}">`:''}</td>
-      <td>${sub?`<textarea rows="2" style="min-width:180px" data-fb="${esc(sub.id)}">${esc(sub.feedback)}</textarea>`:''}</td>
-      <td>${sub?`<button class="pri sm" data-sv="${esc(sub.id)}">Save</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6" class="empty">No students enrolled.</td></tr>'}</tbody></table></div>`;
+      <td>${sub?`<span class="badge ok">Submitted for grading</span>${late?'<br><span class="badge bad" style="margin-top:4px">Late</span>':''}<br><span class="sm mut">${fmtDT(sub.submitted_at)}</span>${sub.marks!=null?'<br><span class="badge" style="margin-top:4px">Graded</span>':''}`:'<span class="badge">No submission</span>'}</td>
+      <td>${sub?`${sub.body?`<div class="sm" style="white-space:pre-wrap;max-width:320px">${esc(sub.body)}</div>`:''}${safeUrl(sub.link)?`<a class="sm" href="${esc(sub.link)}" target="_blank" rel="noopener">Open link ↗</a><br>`:''}${sub.file_path?`<button class="sm out" data-file="${esc(sub.file_path)}">Open file</button>`:''}`:''}</td>
+      <td>${sub?`<input type="number" min="0" max="${esc(a.max_marks)}" step="0.5" style="width:90px" data-mk="${esc(sub.id)}" value="${sub.marks??''}" aria-label="Grade for ${esc(s.full_name)}">`:''}</td>
+      <td>${sub?`<textarea rows="2" style="min-width:180px" data-fb="${esc(sub.id)}" aria-label="Feedback for ${esc(s.full_name)}">${esc(sub.feedback)}</textarea>`:''}</td>
+      <td>${sub?`<button class="pri sm" data-sv="${esc(sub.id)}">Save</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6" class="empty">No students enrolled.</td></tr>'}</tbody></table></div></div>`;
     $('#ab').querySelectorAll('[data-file]').forEach(b=>b.onclick=async()=>{const {data,error}=await sb.storage.from('kaksha').createSignedUrl(b.dataset.file,600);if(error)return toast(errText(error));window.open(data.signedUrl,'_blank','noopener')});
     $('#ab').querySelectorAll('[data-sv]').forEach(b=>b.onclick=async()=>{const id=b.dataset.sv;const mk=$(`[data-mk="${id}"]`).value;const m=mk===''?null:+mk;
-      if(m!=null&&(m<0||m>+a.max_marks))return toast('Marks must be between 0 and '+num(a.max_marks));b.disabled=true;
-      const {error}=await sb.from('lms_submissions').update({marks:m,feedback:$(`[data-fb="${id}"]`).value.trim(),graded_at:m==null?null:new Date().toISOString()}).eq('id',id);b.disabled=false;
-      if(error)return toast(errText(error));const s=S.subs.find(x=>x.id===id);Object.assign(s,{marks:m,feedback:$(`[data-fb="${id}"]`).value.trim()});toast('Marks saved')});
+      if(m!=null&&(m<0||m>+a.max_marks))return toast('Grade must be between 0 and '+num(a.max_marks));b.disabled=true;
+      const fb=$(`[data-fb="${id}"]`).value.trim();const {error}=await sb.from('lms_submissions').update({marks:m,feedback:fb,graded_at:m==null?null:new Date().toISOString()}).eq('id',id);b.disabled=false;
+      if(error)return toast(errText(error));Object.assign(S.subs.find(x=>x.id===id),{marks:m,feedback:fb});toast('Changes saved')});
     return;
   }
-  const sub=mySub(a);
-  let box;
-  if(sub?.marks!=null)box=`<div class="card"><div class="sec"><h2>Your grade</h2></div><p style="font-size:32px;font-weight:800;margin:0">${num(sub.marks)} <span class="mut" style="font-size:18px">/ ${num(a.max_marks)}</span></p>${sub.feedback?`<p style="white-space:pre-wrap"><b>Feedback:</b> ${esc(sub.feedback)}</p>`:''}<p class="sm mut">Submitted ${fmtDT(sub.submitted_at)}</p></div>`;
-  else box=`<div class="card"><div class="sec"><h2>${sub?'Your submission':'Submit your work'}</h2>${sub?`<span class="badge pri">Submitted ${fmtDT(sub.submitted_at)}</span>`:''}</div>
-   <form id="sf"><label class="field"><span>Answer</span><textarea name="body" rows="6" placeholder="Type your answer here">${esc(sub?.body||'')}</textarea></label>
+  const sub=mySub(a),late=a.due_at&&new Date(a.due_at)<new Date();
+  const status=`<div class="card"><h3 class="bt" style="font-size:20px">Submission status</h3><table class="sstat"><tbody>
+   <tr><th>Attempt number</th><td>This is attempt 1.</td></tr>
+   <tr><th>Submission status</th><td class="${sub?'okc':''}">${sub?'Submitted for grading':'No submissions have been made yet'}</td></tr>
+   <tr><th>Grading status</th><td class="${sub?.marks!=null?'okc':''}">${sub?.marks!=null?'Graded':'Not graded'}</td></tr>
+   <tr><th>Time remaining</th><td class="${!sub&&late?'badc':''}">${sub?'Assignment was submitted '+(a.due_at&&new Date(sub.submitted_at)>new Date(a.due_at)?'late':'early'):esc(left(a.due_at))}</td></tr>
+   <tr><th>Last modified</th><td>${sub?fmtLong(sub.submitted_at):'-'}</td></tr>
+   ${sub?`<tr><th>Submission</th><td>${sub.body?`<div style="white-space:pre-wrap">${esc(sub.body)}</div>`:''}${safeUrl(sub.link)?`<a href="${esc(sub.link)}" target="_blank" rel="noopener">${esc(sub.link)}</a><br>`:''}${sub.file_path?`<button class="sm out" data-file="${esc(sub.file_path)}">${esc(sub.file_path.split('/').pop().replace(/^[^-]+-[^-]+-[^-]+-[^-]+-[^-]+-\d+-/,''))}</button>`:''}</td></tr>`:''}
+  </tbody></table>
+  ${sub?.marks!=null?`<h3 class="bt" style="font-size:20px;margin-top:22px">Feedback</h3><table class="sstat"><tbody><tr><th>Grade</th><td>${num(sub.marks)} / ${num(a.max_marks)}</td></tr><tr><th>Graded on</th><td>${fmtLong(sub.graded_at)}</td></tr><tr><th>Feedback comments</th><td style="white-space:pre-wrap">${esc(sub.feedback||'-')}</td></tr></tbody></table>`:
+  `<div class="row" style="justify-content:center;margin-top:18px"><button class="pri" id="addS">${sub?'Edit submission':'Add submission'}</button></div><p class="sm mut" style="text-align:center">${sub?'Make changes to your submission':'You have not made a submission yet.'}</p>`}</div>`;
+  const form=mode==='edit'&&sub?.marks==null?`<div class="card"><form id="sf"><h3 class="bt" style="font-size:20px">${sub?'Edit submission':'Add submission'}</h3><label class="field"><span>Online text</span><textarea name="body" rows="7">${esc(sub?.body||'')}</textarea></label>
    <label class="field"><span>Link (Google Drive, GitHub, etc.)</span><input name="link" type="url" placeholder="https://" value="${esc(sub?.link||'')}"></label>
-   <label class="field"><span>File (PDF, image or document, up to 20 MB)</span><input name="file" type="file"></label>${sub?.file_path?`<p class="sm">Current file: <button type="button" class="sm" data-file="${esc(sub.file_path)}">Open</button></p>`:''}
-   <div class="row"><button class="pri" id="sb">${sub?'Update submission':'Submit assignment'}</button>${late?'<span class="badge bad">Past due date: your submission will be marked late</span>':''}</div><p class="err" id="se"></p></form></div>`;
-  setPage(c.code,head+box);
+   <label class="field"><span>File submissions (maximum size 20 MB)</span><input name="file" type="file"></label>
+   <div class="row"><button class="pri" id="sb">Save changes</button><a href="#/assignment/${esc(a.id)}"><button type="button" tabindex="-1">Cancel</button></a></div><p class="err" id="se" role="alert"></p></form></div>`:'';
+  setPage(c.code,nav+`<div class="page">${head}${form||status}${footer()}</div>`);
   document.querySelectorAll('[data-file]').forEach(b=>b.onclick=async()=>{const {data,error}=await sb.storage.from('kaksha').createSignedUrl(b.dataset.file,600);if(error)return toast(errText(error));window.open(data.signedUrl,'_blank','noopener')});
+  const ad=$('#addS');if(ad)ad.onclick=()=>location.hash='#/assignment/'+a.id+'/edit';
   const f=$('#sf');if(!f)return;
   f.onsubmit=async e=>{e.preventDefault();$('#se').textContent='';const body=f.body.value.trim(),link=f.link.value.trim(),file=f.file.files[0];
-    if(!body&&!link&&!file&&!sub?.file_path)return $('#se').textContent='Add an answer, a link or a file.';
+    if(!body&&!link&&!file&&!sub?.file_path)return $('#se').textContent='Add online text, a link or a file.';
     if(link&&!safeUrl(link))return $('#se').textContent='The link must start with https://';
     $('#sb').disabled=true;$('#sb').textContent='Uploading…';
     let file_path=sub?.file_path||'';
-    if(file){if(file.size>20*1048576){$('#sb').disabled=false;$('#sb').textContent='Submit';return $('#se').textContent='File is larger than 20 MB.'}
-      const path='sub/'+S.me.id+'/'+a.id+'-'+Date.now()+'-'+file.name.replace(/[^\w.\-]+/g,'_');const up=await sb.storage.from('kaksha').upload(path,file);
-      if(up.error){$('#sb').disabled=false;$('#sb').textContent='Submit';return $('#se').textContent=errText(up.error)}file_path=path}
+    const fail=m=>{$('#sb').disabled=false;$('#sb').textContent='Save changes';$('#se').textContent=m};
+    if(file){if(file.size>20*1048576)return fail('File is larger than 20 MB.');
+      const path='sub/'+S.me.id+'/'+a.id+'-'+Date.now()+'-'+file.name.replace(/[^\w.\-]+/g,'_');const up=await sb.storage.from('kaksha').upload(path,file);if(up.error)return fail(errText(up.error));file_path=path}
     const r=sub?await sb.from('lms_submissions').update({body,link,file_path}).eq('id',sub.id):await sb.from('lms_submissions').insert({assignment_id:a.id,student_id:S.me.id,body,link,file_path});
-    if(r.error){$('#sb').disabled=false;$('#sb').textContent='Submit';return $('#se').textContent=errText(r.error)}
-    toast('Assignment submitted');await refresh()};
+    if(r.error)return fail(errText(r.error));
+    toast('Submission saved');await loadAll().catch(()=>{});location.hash='#/assignment/'+a.id};
 }
 
 /* ---------- calendar ---------- */
 function calendarPage(off){
   const base=new Date();base.setDate(1);base.setMonth(base.getMonth()+off);
   const y=base.getFullYear(),m=base.getMonth(),first=new Date(y,m,1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
-  const ev=events();const tests=S.tests.filter(t=>t.active&&myCourses().some(c=>c.id===t.course_id));
-  const byDay={};ev.forEach(e=>{(byDay[ymd(e.d)]=byDay[ymd(e.d)]||[]).push(e)});
+  const ev=events();const byDay={};ev.forEach(e=>{(byDay[ymd(e.d)]=byDay[ymd(e.d)]||[]).push(e)});
   const days=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);days.push(d)}
-  const today=ymd(new Date());
-  const ahead=ev.filter(e=>new Date(e.d)>Date.now()-90*60e3).slice(0,12);
-  setPage('Calendar',`<div class="card"><div class="row" style="margin-bottom:12px"><a href="#/calendar/${off-1}"><button class="sm ghost" aria-label="Previous month">‹</button></a><h2 style="font-size:18px;min-width:170px;text-align:center">${base.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</h2><a href="#/calendar/${off+1}"><button class="sm ghost" aria-label="Next month">›</button></a><span class="sp"></span><span class="badge" style="background:#fde8e6;color:#9f1d15">Live class</span><span class="badge" style="background:#fff4dc;color:#8a4a06">Assignment due</span></div>
+  const today=ymd(new Date());const ahead=ev.filter(e=>new Date(e.d)>Date.now()-90*60e3).slice(0,8);
+  setPage('Calendar',`<div class="page"><h1>Calendar</h1><div class="dash"><div class="card"><div class="row" style="margin-bottom:14px"><a href="#/calendar/${off-1}">◀ ${new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long'})}</a><span class="sp"></span><h2 style="font-size:22px">${base.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2><span class="sp"></span><a href="#/calendar/${off+1}">${new Date(y,m+1,1).toLocaleDateString('en-GB',{month:'long'})} ▶</a></div>
    <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="h">${d}</div>`).join('')}
-   ${days.map(d=>{const k=ymd(d);return `<div class="d ${d.getMonth()!==m?'o':''} ${k===today?'today':''}"><b>${d.getDate()}</b>${(byDay[k]||[]).slice(0,3).map(e=>`<i class="${e.t}" title="${esc(e.title)}">${e.t==='live'?fmtT(e.d)+' ':''}${esc(course(e.c)?.code||'')}</i>`).join('')}${(byDay[k]||[]).length>3?`<span class="mut">+${byDay[k].length-3}</span>`:''}</div>`}).join('')}</div></div>
-  <div class="card"><div class="sec"><h2>Agenda</h2></div>${ahead.length?`<div class="list">${ahead.map(evRow).join('')}</div>`:'<p class="empty">Nothing coming up.</p>'}${tests.length?`<div class="sec" style="margin-top:16px"><h2>Open exams</h2></div><div class="list">${tests.map(examRow).join('')}</div>`:''}</div>`);
+   ${days.map(d=>{const k=ymd(d);return `<div class="d ${d.getMonth()!==m?'o':''} ${k===today?'today':''}"><b>${d.getDate()}</b>${(byDay[k]||[]).slice(0,3).map(e=>`<a href="${e.href}" style="text-decoration:none"><i class="${e.t}" title="${esc(e.title)}">${esc(e.title)}</i></a>`).join('')}${(byDay[k]||[]).length>3?`<span class="mut">+${byDay[k].length-3} more</span>`:''}</div>`}).join('')}</div>
+   <div class="row sm" style="margin-top:12px"><span class="badge" style="background:var(--live);color:#fff;border:0">Live class</span><span class="badge" style="background:var(--quiz);color:#fff;border:0">Assignment due</span><span class="badge" style="background:#7c4dff;color:#fff;border:0">Quiz opens</span></div></div>
+   <aside class="block"><h3>Upcoming events</h3>${ahead.map(e=>`<div style="margin-bottom:12px"><a href="${e.href}">${esc(e.title)}</a><div class="sm mut">${esc(course(e.c)?.code||'')} · ${fmtDT(e.d)}</div>${e.t==='live'&&liveState(e.it)==='Live now'?`<button class="pri sm" data-join="${esc(e.it.id)}" style="margin-top:4px">Join</button>`:''}</div>`).join('')||'<p class="mut sm">There are no upcoming events</p>'}</aside></div>${footer()}</div>`);
   bindJoin($('#main'));
 }
 
 /* ---------- exams ---------- */
 function examsPage(){
   const cs=myCourses();
-  const ts=S.tests.filter(t=>isAdmin()||!t.course_id||cs.some(c=>c.id===t.course_id)).filter(t=>isStaff()||t.active);
+  const ts=S.tests.filter(t=>isAdmin()||cs.some(c=>c.id===t.course_id)||!t.course_id).filter(t=>isStaff()||t.active);
   const res=S.myExam.filter(r=>r.submitted_at);
-  setPage('Exams',`<div class="card row"><div style="flex:1"><b>Proctored online exams</b><div class="sm mut">Exams open in a secure exam window with a timer, webcam preview and tab-switch tracking. Your name and roll number are filled in for you.</div></div>${isStaff()?`<a href="${EXAM_URL}#admin" target="_blank" rel="noopener"><button class="pri">Exam admin ↗</button></a>`:''}</div>
-  <div class="card"><div class="sec"><h2>${isStaff()?'All exams':'Available exams'}</h2></div><div class="list">${ts.map(examRow).join('')||'<p class="empty">No exams right now.</p>'}</div></div>
-  ${S.me.role==='student'?`<div class="card"><div class="sec"><h2>My attempts</h2></div>${res.length?`<div class="scroll"><table><thead><tr><th>Exam</th><th>Attempt</th><th>Submitted</th><th>Score</th></tr></thead><tbody>${res.map(r=>`<tr><td>${esc(r.title)}</td><td>#${r.attempt_no}</td><td>${fmtDT(r.submitted_at)}</td><td>${r.released&&r.score!=null?`<b>${num(r.score)}</b> / ${num(r.total)}`:'<span class="badge">Result not released</span>'}</td></tr>`).join('')}</tbody></table></div>`:`<p class="empty">No attempts yet.${S.me.roll?'':' Ask the admin to add your roll number to your profile so your exam results show here.'}</p>`}</div>`:''}`);
+  setPage('Exams',`<div class="page"><h1>Quizzes and examinations</h1><div class="card" style="margin-bottom:20px"><p style="margin:0">Quizzes open in the secure exam window with a timer, webcam preview and tab-switch tracking. Your name and roll number are filled in for you.</p>${isStaff()?`<p style="margin:10px 0 0"><a href="${EXAM_URL}#admin" target="_blank" rel="noopener">Open exam administration ↗</a></p>`:''}</div>
+  <div class="card" style="margin-bottom:20px"><div class="scroll"><table class="stack"><thead><tr><th>Quiz</th><th>Course</th><th>Opens</th><th>Closes</th><th>Time limit</th><th></th></tr></thead><tbody>
+  ${ts.map(t=>{const c=course(t.course_id),st=examOpen(t),r=S.myExam.filter(x=>x.test_id===t.id),canMore=!t.attempts_allowed||r.length<t.attempts_allowed;
+    return `<tr><td><b>${esc(t.title)}</b><br><span class="sm mut">${t.qn} questions</span></td><td>${c?`<a href="#/course/${esc(c.id)}">${esc(c.code)}</a>`:'—'}</td><td>${t.opens_at?fmtDT(t.opens_at):'—'}</td><td>${t.closes_at?fmtDT(t.closes_at):'—'}</td><td>${t.duration} mins</td>
+    <td>${isStu()?(st==='open'&&canMore?`<a href="${esc(examHref(t))}" target="_blank" rel="noopener"><button class="pri sm" tabindex="-1">${r.length?'Re-attempt':'Attempt quiz'}</button></a>`:st==='notyet'?`<span class="badge">${I.lock} Not open yet</span>`:st==='closed'?'<span class="badge">Closed</span>':'<span class="badge ok">Attempted</span>'):`<span class="badge ${st==='open'?'ok':''}">${st==='open'?'Open':st==='notyet'?'Scheduled':'Closed'}</span>`}</td></tr>`}).join('')||'<tr><td colspan="6" class="empty">No quizzes</td></tr>'}</tbody></table></div></div>
+  ${isStu()?`<div class="card"><h3 class="bt" style="font-size:20px">Summary of your previous attempts</h3>${res.length?`<div class="scroll"><table><thead><tr><th>Quiz</th><th>Attempt</th><th>Completed</th><th>Grade</th></tr></thead><tbody>${res.map(r=>`<tr><td>${esc(r.title)}</td><td>${r.attempt_no}</td><td>${fmtLong(r.submitted_at)}</td><td>${r.released&&r.score!=null?`<b>${num(r.score)}</b> / ${num(r.total)}`:'Not yet available'}</td></tr>`).join('')}</tbody></table></div>`:`<p class="empty">No attempts yet.${S.me.roll?'':' Ask the administrator to add your roll number to your profile so your results appear here.'}</p>`}</div>`:''}${footer()}</div>`);
 }
 
-/* ---------- grades ---------- */
+/* ---------- grades overview ---------- */
 function gradesPage(){
   const cs=myCourses();
-  setPage('Grades',`<div class="grid">${cs.map(c=>{const as=S.asg.filter(a=>a.course_id===c.id);let got=0,max=0;
-    const rows=as.map(a=>{const s=mySub(a);if(s?.marks!=null){got+=+s.marks;max+=+a.max_marks}return `<tr><td><a href="#/assignment/${esc(a.id)}">${esc(a.title)}</a></td><td>Assignment</td><td>${s?.marks!=null?`<b>${num(s.marks)}</b> / ${num(a.max_marks)}`:s?'<span class="badge pri">Submitted</span>':'<span class="badge">—</span>'}</td></tr>`});
-    const ex=S.myExam.filter(r=>r.course_id===c.id&&r.submitted_at).map(r=>`<tr><td>${esc(r.title)} <span class="mut sm">#${r.attempt_no}</span></td><td>Exam</td><td>${r.released&&r.score!=null?`<b>${num(r.score)}</b> / ${num(r.total)}`:'<span class="badge">Not released</span>'}</td></tr>`);
-    const pct=max?Math.round(got/max*100):null;
-    return `<div class="card"><div class="row" style="margin-bottom:10px"><span class="badge" style="background:${esc(c.color)};color:#fff">${esc(c.code)}</span><h2 style="font-size:17px">${esc(c.title)}</h2><span class="sp"></span>${pct!=null?`<div style="width:160px"><div class="row sm"><span class="mut">Graded work</span><span class="sp"></span><b>${pct}%</b></div><div class="bar"><i style="width:${pct}%"></i></div></div>`:''}</div>
-    <div class="scroll"><table><thead><tr><th>Item</th><th>Type</th><th>Result</th></tr></thead><tbody>${rows.concat(ex).join('')||'<tr><td colspan="3" class="empty">No graded work yet.</td></tr>'}</tbody></table></div></div>`}).join('')||'<p class="empty card">No courses.</p>'}</div>`);
+  setPage('Grades',`<div class="page"><h1>Grades overview</h1><div class="card"><div class="scroll"><table><thead><tr><th>Course name</th><th>Grade</th><th>Progress</th></tr></thead><tbody>
+  ${cs.map(c=>{let got=0,max=0;S.asg.filter(a=>a.course_id===c.id).forEach(a=>{const s=mySub(a);if(s?.marks!=null){got+=+s.marks;max+=+a.max_marks}});
+    S.myExam.filter(r=>r.course_id===c.id&&r.submitted_at&&r.released&&r.score!=null).forEach(r=>{got+=+r.score;max+=+r.total});const p=progress(c.id);
+    return `<tr><td><a href="#/course/${esc(c.id)}/grades">${esc(c.code)}: ${esc(c.title)}</a></td><td>${max?num(got)+' / '+num(max)+' ('+Math.round(got/max*100)+' %)':'-'}</td><td style="min-width:160px">${p!=null?`<div class="prog"><div class="bar"><i style="width:${p}%"></i></div><span class="sm">${p}% complete</span></div>`:'-'}</td></tr>`}).join('')||'<tr><td colspan="3" class="empty">No courses</td></tr>'}</tbody></table></div></div>${footer()}</div>`);
 }
 
 /* ---------- announcements ---------- */
 function annPage(){
-  setPage('Announcements',`${isStaff()?'<div class="row"><button class="pri" id="np">+ Post announcement</button></div>':''}${annList(S.ann,isStaff())}`);
+  setPage('Announcements',`<div class="page"><div class="row"><h1 class="ptitle" style="flex:1">Announcements</h1>${isStaff()?'<button class="pri" id="np">Add discussion topic</button>':''}</div><div class="card">${postList(S.ann,isStaff())}</div>${footer()}</div>`);
   const n=$('#np');if(n)n.onclick=()=>annForm('');bindAnnDel($('#main'));
 }
 
 /* ---------- profile ---------- */
 function profilePage(){
   const me=S.me;
-  setPage('Profile',`<div class="grid g2"><div class="card"><div class="row" style="margin-bottom:16px"><div class="av" style="width:56px;height:56px;font-size:20px">${esc(ini(me.full_name))}</div><div><h2 style="font-size:20px">${esc(me.full_name)}</h2><span class="mut" style="text-transform:capitalize">${esc(me.role)}</span></div></div>
-   <table><tbody><tr><th>Email</th><td>${esc(S.email)}</td></tr>${me.roll?`<tr><th>Roll number</th><td>${esc(me.roll)}</td></tr>`:''}${me.program?`<tr><th>Programme</th><td>${esc(me.program)}</td></tr>`:''}<tr><th>Courses</th><td>${myCourses().length}</td></tr></tbody></table></div>
-   <div class="card"><form id="pf"><div class="sec"><h2>Edit details</h2></div><label class="field"><span>Full name</span><input name="name" required value="${esc(me.full_name)}"></label><label class="field"><span>Phone</span><input name="phone" value="${esc(me.phone)}"></label><button class="pri">Save</button></form>
-   <form id="pw" style="margin-top:24px"><div class="sec"><h2>Change password</h2></div><label class="field"><span>New password</span><input name="p" type="password" minlength="6" required autocomplete="new-password"></label><button>Change password</button></form></div></div>`);
-  $('#pf').onsubmit=async e=>{e.preventDefault();const f=e.target;const {error}=await sb.rpc('lms_update_me',{p_name:f.name.value,p_phone:f.phone.value});if(error)return toast(errText(error));S.me.full_name=f.name.value.trim();S.me.phone=f.phone.value.trim();toast('Saved');shell();route()};
-  $('#pw').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:e.target.p.value});if(error)return toast(errText(error));e.target.reset();toast('Password changed')};
+  setPage('Profile',`<div class="page"><div class="row" style="margin-bottom:22px"><div class="av" style="width:90px;height:90px;font-size:32px">${esc(ini(me.full_name))}</div><h1 class="ptitle" style="margin:0">${esc(me.full_name)}</h1></div>
+   <div style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+   <div class="card"><h3 class="bt" style="font-size:20px">User details</h3><p><b>Email address</b><br>${esc(S.email)}</p>${me.roll?`<p><b>Roll number</b><br>${esc(me.roll)}</p>`:''}${me.program?`<p><b>Programme</b><br>${esc(me.program)}</p>`:''}${me.phone?`<p><b>Phone</b><br>${esc(me.phone)}</p>`:''}<p><b>Role</b><br><span style="text-transform:capitalize">${esc(me.role)}</span></p>
+    <h3 class="bt" style="font-size:20px;margin-top:20px">Course details</h3><p><b>Course profiles</b><br>${myCourses().map(c=>`<a href="#/course/${esc(c.id)}">${esc(c.code)}: ${esc(c.title)}</a>`).join(', ')||'-'}</p></div>
+   <div class="card"><form id="pf"><h3 class="bt" style="font-size:20px">Edit profile</h3><label class="field"><span>Full name</span><input name="name" required value="${esc(me.full_name)}"></label><label class="field"><span>Phone</span><input name="phone" value="${esc(me.phone)}"></label><button class="pri">Update profile</button></form>
+   <form id="pw" style="margin-top:26px"><h3 class="bt" style="font-size:20px">Change password</h3><label class="field"><span>New password</span><input name="p" type="password" minlength="6" required autocomplete="new-password"></label><button>Save changes</button></form></div></div>${footer()}</div>`);
+  $('#pf').onsubmit=async e=>{e.preventDefault();const f=e.target;const {error}=await sb.rpc('lms_update_me',{p_name:f.name.value,p_phone:f.phone.value});if(error)return toast(errText(error));S.me.full_name=f.name.value.trim();S.me.phone=f.phone.value.trim();toast('Changes saved');shell();route()};
+  $('#pw').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:e.target.p.value});if(error)return toast(errText(error));e.target.reset();toast('Password has been changed')};
 }
 
 /* ---------- admin: users ---------- */
 async function usersPage(){
-  setPage('Users','<div class="card"><p class="mut">Loading…</p></div>');
-  const {data,error}=await sb.rpc('lms_people');if(error)return $('#main').innerHTML=`<p class="err">${esc(errText(error))}</p>`;
+  setPage('Users','<div class="page"><h1>Site administration · Users</h1><div class="card"><p class="mut">Loading…</p></div></div>');
+  const {data,error}=await sb.rpc('lms_people');if(error)return $('#main').innerHTML=`<div class="page"><p class="err">${esc(errText(error))}</p></div>`;
   const cnt=r=>data.filter(p=>p.role===r).length;
-  $('#main').innerHTML=`<div class="grid g4">${[['student','Students'],['faculty','Faculty'],['admin','Admins']].map(([r,l])=>`<div class="card stat"><b>${cnt(r)}</b><span>${l}</span></div>`).join('')}</div>
-  <div class="row"><button class="pri" id="nu">+ Add user</button><input type="search" id="q" placeholder="Search users" style="max-width:280px"></div>
-  <div class="card scroll"><table class="stack"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Roll no.</th><th>Programme</th><th></th></tr></thead><tbody id="ut">
-  ${data.map(p=>`<tr data-q="${esc((p.full_name+' '+p.email+' '+p.roll).toLowerCase())}"><td><b>${esc(p.full_name)}</b></td><td>${esc(p.email)}</td><td><select data-role="${esc(p.id)}" ${p.id===S.me.id?'disabled':''} style="width:auto">${['student','faculty','admin'].map(r=>`<option ${p.role===r?'selected':''}>${r}</option>`).join('')}</select></td><td>${esc(p.roll)}</td><td>${esc(p.program)}</td>
-  <td><div class="row"><button class="sm" data-edit="${esc(p.id)}">Edit</button><button class="sm ghost" data-pw="${esc(p.id)}">Reset password</button></div></td></tr>`).join('')}</tbody></table></div>`;
+  $('#main').innerHTML=`<div class="page"><h1>Site administration · Users</h1><div class="card"><div class="row" style="margin-bottom:14px"><button class="pri" id="nu">Add a new user</button><button class="out" id="bu">Upload users</button><input type="search" id="q" placeholder="Search" style="max-width:260px" aria-label="Search users"><span class="sp"></span><span class="mut sm">${cnt('student')} students · ${cnt('faculty')} faculty · ${cnt('admin')} admins</span></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Full name</th><th>Email address</th><th>System role</th><th>Roll number</th><th>Programme</th><th></th></tr></thead><tbody id="ut">
+  ${data.map(p=>`<tr data-q="${esc((p.full_name+' '+p.email+' '+p.roll).toLowerCase())}"><td><div class="row"><span class="av">${esc(ini(p.full_name))}</span><b>${esc(p.full_name)}</b></div></td><td>${esc(p.email)}</td><td><select data-role="${esc(p.id)}" ${p.id===S.me.id?'disabled':''} style="width:auto" aria-label="Role for ${esc(p.full_name)}">${['student','faculty','admin'].map(r=>`<option ${p.role===r?'selected':''}>${r}</option>`).join('')}</select></td><td>${esc(p.roll)}</td><td>${esc(p.program)}</td>
+  <td><div class="row"><button class="sm out" data-edit="${esc(p.id)}">Edit</button><button class="sm out" data-pw="${esc(p.id)}">Reset password</button></div></td></tr>`).join('')}</tbody></table></div></div>${footer()}</div>`;
   $('#q').oninput=e=>document.querySelectorAll('#ut tr').forEach(r=>r.hidden=!r.dataset.q.includes(e.target.value.toLowerCase()));
-  $('#nu').onclick=()=>modal('Add user',`<label class="field"><span>Full name</span><input name="name" required></label><label class="field"><span>Email (used to sign in)</span><input name="email" type="email" required></label>
-   <label class="field"><span>Password</span><input name="pw" required minlength="6" value="${'Kaksha@'+Math.floor(1000+Math.random()*9000)}"></label>
-   <div class="row" style="align-items:flex-start"><label class="field" style="width:150px"><span>Role</span><select name="role"><option>student</option><option>faculty</option><option>admin</option></select></label><label class="field" style="flex:1"><span>Roll number (students)</span><input name="roll"></label></div>
+  const pw=()=>'Kaksha@'+Math.floor(1000+Math.random()*9000);
+  $('#nu').onclick=()=>modal('Add a new user',`<label class="field"><span>Full name</span><input name="name" required></label><label class="field"><span>Email address (used to log in)</span><input name="email" type="email" required></label>
+   <label class="field"><span>New password</span><input name="pw" required minlength="6" value="${pw()}"></label>
+   <div class="row" style="align-items:flex-start"><label class="field" style="width:150px"><span>System role</span><select name="role"><option>student</option><option>faculty</option><option>admin</option></select></label><label class="field" style="flex:1"><span>Roll number (students)</span><input name="roll"></label></div>
    <label class="field"><span>Programme (students)</span><input name="program" placeholder="B.Sc. (Hybrid) Computer Science"></label><p class="sm mut">Share the email and password with the user. They can change the password from their profile.</p>`,
-   async f=>(await sb.rpc('lms_create_user',{p_email:f.email,p_password:f.pw,p_name:f.name,p_role:f.role,p_roll:f.roll,p_program:f.program})).error,null,usersPage);
+   async f=>(await sb.rpc('lms_create_user',{p_email:f.email,p_password:f.pw,p_name:f.name,p_role:f.role,p_roll:f.roll,p_program:f.program})).error,null,usersPage,'Create user');
+  $('#bu').onclick=()=>modal('Upload users',`<p class="sm">Paste one user per line: <code>name, email, roll number, programme</code>. Everyone is created as a student with the password below.</p><textarea name="csv" rows="8" placeholder="Rahul Verma, rahul@example.com, 2301CS10, B.Sc. (Hybrid) Computer Science" aria-label="Users"></textarea><label class="field" style="margin-top:12px"><span>Password for all new users</span><input name="pw" required minlength="6" value="${pw()}"></label>`,
+   async f=>{const lines=f.csv.split('\n').map(l=>l.split(',').map(x=>x.trim())).filter(x=>x[0]&&x[1]);if(!lines.length)return 'Paste at least one line.';let ok=0;const bad=[];
+     for(const [n,e,r,p] of lines){const {error}=await sb.rpc('lms_create_user',{p_email:e,p_password:f.pw,p_name:n,p_role:'student',p_roll:r||'',p_program:p||''});error?bad.push(e+': '+errText(error)):ok++}
+     toast(ok+' users created');if(bad.length)return bad.join('\n')},null,usersPage,'Upload users');
   document.querySelectorAll('[data-role]').forEach(s=>s.onchange=async()=>{const {error}=await sb.from('lms_profiles').update({role:s.value}).eq('id',s.dataset.role);toast(error?errText(error):'Role updated');if(!error)refreshSilent()});
-  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const p=data.find(x=>x.id===b.dataset.edit);modal('Edit user',`<label class="field"><span>Full name</span><input name="name" required value="${esc(p.full_name)}"></label><label class="field"><span>Roll number</span><input name="roll" value="${esc(p.roll)}"></label><label class="field"><span>Programme</span><input name="program" value="${esc(p.program)}"></label>`,
-    async f=>(await sb.from('lms_profiles').update({full_name:f.name.trim(),roll:f.roll.trim(),program:f.program.trim()}).eq('id',p.id)).error,null,usersPage)});
-  document.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>modal('Reset password',`<label class="field"><span>New password</span><input name="pw" required minlength="6" value="${'Kaksha@'+Math.floor(1000+Math.random()*9000)}"></label>`,async f=>(await sb.rpc('lms_set_password',{p_user:b.dataset.pw,p_password:f.pw})).error,null,()=>toast('Password changed')));
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const p=data.find(x=>x.id===b.dataset.edit);modal('Edit profile',`<label class="field"><span>Full name</span><input name="name" required value="${esc(p.full_name)}"></label><label class="field"><span>Roll number</span><input name="roll" value="${esc(p.roll)}"></label><label class="field"><span>Programme</span><input name="program" value="${esc(p.program)}"></label>`,
+    async f=>(await sb.from('lms_profiles').update({full_name:f.name.trim(),roll:f.roll.trim(),program:f.program.trim()}).eq('id',p.id)).error,null,usersPage,'Update profile')});
+  document.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>modal('Reset password',`<label class="field"><span>New password</span><input name="pw" required minlength="6" value="${pw()}"></label>`,async f=>(await sb.rpc('lms_set_password',{p_user:b.dataset.pw,p_password:f.pw})).error,null,()=>toast('Password changed'),'Change password'));
 }
 async function refreshSilent(){try{await loadAll()}catch(e){}}
 
 /* ---------- dialogs ---------- */
-function modal(title,inner,onSave,onOpen,after){
+function modal(title,inner,onSave,onOpen,after,saveLabel){
   const d=$('#dlg'),f=$('#dlgF');
-  f.innerHTML=`<h3>${esc(title)}</h3>${inner}<p class="err" id="me"></p><div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" id="mc">Cancel</button><button class="pri" id="ms">Save</button></div>`;
+  f.innerHTML=`<div class="mh">${esc(title)}</div><div class="mb">${inner}<p class="err" id="me" role="alert" style="white-space:pre-wrap"></p></div><div class="mf"><button type="button" id="mc">Cancel</button><button class="pri" id="ms">${esc(saveLabel||'Save changes')}</button></div>`;
   $('#mc').onclick=()=>d.close();
-  f.onsubmit=async e=>{e.preventDefault();const vals={};new FormData(f).forEach((v,k)=>{if(typeof v==='string')vals[k]=v});$('#ms').disabled=true;$('#ms').textContent='Saving…';
+  f.onsubmit=async e=>{e.preventDefault();const vals={};new FormData(f).forEach((v,k)=>{if(typeof v==='string')vals[k]=v});const lb=$('#ms').textContent;$('#ms').disabled=true;$('#ms').textContent='Saving…';
     let err;try{err=await onSave(vals,f)}catch(x){err=x}
-    $('#ms').disabled=false;$('#ms').textContent='Save';if(err){$('#me').textContent=errText(err);return}
-    d.close();toast('Saved');if(after)after();else refresh()};
+    $('#ms').disabled=false;$('#ms').textContent=lb;if(err){$('#me').textContent=errText(err);return}
+    d.close();toast('Changes saved');if(after)after();else refresh()};
   if(onOpen)onOpen(f);d.showModal();
 }
-function confirmDo(title,body,fn){modal(title,body?`<p class="mut">${esc(body)}</p>`:'',async()=>await fn());$('#ms').textContent='Confirm';$('#ms').className='del'}
-function info(title,html){const d=$('#dlg'),f=$('#dlgF');f.innerHTML=`<h3>${esc(title)}</h3>${html}<div class="row" style="justify-content:flex-end;margin-top:12px"><button type="button" id="mc">Close</button></div>`;f.onsubmit=e=>e.preventDefault();$('#mc').onclick=()=>d.close();d.showModal()}
+function confirmDo(title,body,fn){modal(title,`<p>${esc(body||'Are you sure?')}</p>`,async()=>await fn(),null,null,'Delete');$('#ms').className='del'}
+function info(title,html){const d=$('#dlg'),f=$('#dlgF');f.innerHTML=`<div class="mh">${esc(title)}</div><div class="mb">${html}</div><div class="mf"><button type="button" id="mc">Close</button></div>`;f.onsubmit=e=>e.preventDefault();$('#mc').onclick=()=>d.close();d.showModal()}
 
-sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&S.me){S.me=null;landing()}});
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&S.me){S.me=null;loginPage()}});
 boot();
 }
 </script>

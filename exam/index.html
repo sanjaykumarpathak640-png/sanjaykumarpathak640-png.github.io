@@ -289,7 +289,7 @@ function setTab(t){$('#tabline').textContent=t;document.title=t;applyTheme()}
 async function home(){
   S.view='home';stopTimer();setTab('Online Examination');
   app.innerHTML='<h1>Available examinations</h1><div class="card"><p>Loading tests…</p></div>';
-  const {data,error}=await sb.from('exam_tests').select('id,title,duration,info,questions,show_result,neg,attempts_allowed,opens_at,closes_at,created_at').eq('active',true).order('created_at',{ascending:false});
+  const {data,error}=await sb.from('exam_tests').select('id,title,duration,info,questions,show_result,neg,attempts_allowed,opens_at,closes_at,require_checklist,created_at').eq('active',true).order('created_at',{ascending:false});
   if(S.view!=='home')return;
   if(error){app.innerHTML=`<h1>Available examinations</h1><div class="card"><p class="err">${esc(errMsg(error))}</p><button id="rl">Retry</button></div>`;$('#rl').onclick=home;return}
   S.tests=data;
@@ -521,6 +521,7 @@ function editor(){
    <label class="field" style="max-width:420px"><span>Course (shows this test inside the Kaksha course page)</span><select id="cs"><option value="">— No course —</option>${(A.courses||[]).map(c=>`<option value="${esc(c.id)}" ${e.course_id===c.id?'selected':''}>${esc(c.code)} · ${esc(c.title)}</option>`).join('')}</select></label>
    <div class="row" style="align-items:flex-end"><label class="field" style="width:240px"><span>Opens (optional)</span><input type="datetime-local" id="op" value="${e.opens_at?new Date(new Date(e.opens_at).getTime()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16):''}"></label>
    <label class="field" style="width:240px"><span>Closes (optional)</span><input type="datetime-local" id="cl" value="${e.closes_at?new Date(new Date(e.closes_at).getTime()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16):''}"></label></div>
+   <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="rc" ${e.require_checklist?'checked':''}> Require the course Examination Mandatory Checklist before this exam</label>
    <label class="field" style="max-width:260px"><span>Attempts allowed per student</span><select id="at">${[1,2,3,4,5,0].map(v=>`<option value="${v}" ${(e.attempts_allowed??1)===v?'selected':''}>${v||'Unlimited'}</option>`).join('')}</select></label>
    <p class="note" style="margin-top:-4px">Tip: write x_1 for x₁, x^2 for x², &lt;= for ≤ and &gt;= for ≥. Press Enter in a question for a new line.</p>
    <label class="field"><span>Instructions (optional)</span><textarea id="in" rows="2">${esc(e.info)}</textarea></label></div>
@@ -540,7 +541,7 @@ c) M F Hussain
 d) Rabindranath Tagore</pre><textarea id="bt" rows="8"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="bd">Add these questions</button></div></div>
   <p class="err" id="ee"></p><p class="okm" id="eo"></p>
   <div class="row" style="margin-top:18px;position:sticky;bottom:0;background:var(--bg);padding:10px 0;z-index:2"><button id="cn">Cancel</button><button class="pri" id="sv">Save test</button></div>`;
-  const sync=()=>{e.title=$('#ti').value;e.duration=Math.max(1,parseInt($('#du').value)||1);e.neg=Math.max(0,+$('#ng').value||0);e.active=$('#ac').checked;e.show_result=$('#sr').checked;e.attempts_allowed=+$('#at').value;e.opens_at=$('#op').value?new Date($('#op').value).toISOString():null;e.closes_at=$('#cl').value?new Date($('#cl').value).toISOString():null;e.course_id=$('#cs')?$('#cs').value||null:(e.course_id||null);e.info=$('#in').value;
+  const sync=()=>{e.title=$('#ti').value;e.duration=Math.max(1,parseInt($('#du').value)||1);e.neg=Math.max(0,+$('#ng').value||0);e.active=$('#ac').checked;e.show_result=$('#sr').checked;e.attempts_allowed=+$('#at').value;e.opens_at=$('#op').value?new Date($('#op').value).toISOString():null;e.closes_at=$('#cl').value?new Date($('#cl').value).toISOString():null;e.require_checklist=$('#rc')?$('#rc').checked:(e.require_checklist||false);e.course_id=$('#cs')?$('#cs').value||null:(e.course_id||null);e.info=$('#in').value;
     app.querySelectorAll('[data-q]').forEach(x=>e.questions[+x.dataset.q].q=x.value);
     app.querySelectorAll('[data-m]').forEach(x=>e.questions[+x.dataset.m].marks=Math.max(0,+x.value||0));
     app.querySelectorAll('input[data-o]').forEach(x=>{const [i,k]=x.dataset.o.split('-').map(Number);e.questions[i].opts[k]=x.value});
@@ -565,7 +566,7 @@ d) Rabindranath Tagore</pre><textarea id="bt" rows="8"></textarea><div class="ro
     const bad=e.questions.findIndex(q=>!q.q.trim()||q.opts.filter(o=>o.trim()).length<2||!q.opts[q.c]?.trim());
     if(bad>=0)return $('#ee').textContent='Question '+(bad+1)+' needs text, at least 2 options, and a correct answer that is not empty.';
     const qs=e.questions.map(q=>{const kp=q.opts.map((o,k)=>({o:o.trim(),k})).filter(x=>x.o);return {q:q.q.trim(),opts:kp.map(x=>x.o),marks:+q.marks,c:kp.findIndex(x=>x.k===q.c)}});
-    const row={id:e.id,title:e.title.trim(),duration:e.duration,neg:e.neg,info:e.info.trim(),active:e.active,show_result:e.show_result,attempts_allowed:e.attempts_allowed??1,course_id:e.course_id||null,opens_at:e.opens_at||null,closes_at:e.closes_at||null,questions:qs.map(({q,opts,marks})=>({q,opts,marks}))};
+    const row={id:e.id,title:e.title.trim(),duration:e.duration,neg:e.neg,info:e.info.trim(),active:e.active,show_result:e.show_result,attempts_allowed:e.attempts_allowed??1,course_id:e.course_id||null,opens_at:e.opens_at||null,closes_at:e.closes_at||null,require_checklist:!!e.require_checklist,questions:qs.map(({q,opts,marks})=>({q,opts,marks}))};
     $('#sv').disabled=true;$('#sv').textContent='Saving…';
     const r1=await sb.from('exam_tests').upsert(row);
     const r2=r1.error?r1:await sb.from('exam_keys').upsert({test_id:e.id,correct:qs.map(q=>q.c)});

@@ -209,9 +209,9 @@ const I={
  check:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>'
 };
 const LOGO=(s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" stroke="#0f47ad" stroke-width="2.5"/><circle cx="32" cy="32" r="24" fill="none" stroke="#0f47ad" stroke-width="1" stroke-dasharray="2 3"/><path d="M18 41c4-2 9-2 14 1 5-3 10-3 14-1V24c-4-2-9-2-14 1-5-3-10-3-14-1z" fill="#e8eefc" stroke="#0f47ad" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 25v17" stroke="#0f47ad" stroke-width="1.8"/><circle cx="32" cy="15" r="3.2" fill="#f59e0b"/></svg>`;
-const KIND={video:'Video lecture',pdf:'File',link:'URL',live:'Live class',note:'Page'};
-const ACLS={video:'video',pdf:'file',link:'file',live:'live',note:'note'};
-const AICO={video:I.video,pdf:I.file,link:I.link,live:I.live,note:I.file};
+const KIND={video:'Video lecture',pdf:'File',link:'URL',live:'Live class',note:'Page',checklist:'Mandatory declaration'};
+const ACLS={video:'video',pdf:'file',link:'file',live:'live',note:'note',checklist:'quiz'};
+const AICO={video:I.video,pdf:I.file,link:I.link,live:I.live,note:I.file,checklist:I.assign};
 const applyTheme=()=>document.documentElement.classList.toggle('dark',L.get('theme','light')==='dark');applyTheme();
 
 /* course image patterns (generated) */
@@ -228,7 +228,7 @@ function pattern(color,seed){
 }
 
 /* ---------- state ---------- */
-const S={me:null,email:'',courses:[],staff:{},enr:[],modules:[],items:[],asg:[],subs:[],ann:[],tests:[],myExam:[],att:[],done:[]};
+const S={me:null,email:'',courses:[],staff:{},enr:[],modules:[],items:[],asg:[],subs:[],ann:[],tests:[],myExam:[],att:[],done:[],comps:[]};
 const isStaff=()=>S.me&&(S.me.role==='faculty'||S.me.role==='admin');
 const isAdmin=()=>S.me?.role==='admin';
 const isStu=()=>S.me?.role==='student';
@@ -244,16 +244,17 @@ async function loadAll(){
     sb.from('lms_modules').select('*').order('position'),
     sb.from('lms_items').select('*').order('position'),
     sb.from('lms_assignments').select('*').order('due_at'),
+    sb.from('lms_competencies').select('*').order('position'),
     sb.from('lms_submissions').select('*'),
     sb.from('lms_announcements').select('*').order('created_at',{ascending:false}).limit(80),
-    sb.from('exam_tests').select('id,title,duration,course_id,active,attempts_allowed,questions,show_result,opens_at,closes_at,info,created_at').order('created_at'),
+    sb.from('exam_tests').select('id,title,duration,course_id,active,attempts_allowed,questions,show_result,opens_at,closes_at,require_checklist,info,created_at').order('created_at'),
     isStu()?sb.rpc('lms_my_exam_results'):Promise.resolve({data:[]}),
     sb.from('lms_attendance').select('*'),
     isStu()?sb.from('lms_completions').select('ref_id').eq('student_id',S.me.id):Promise.resolve({data:[]})
   ]);
   const bad=q.find(r=>r.error);if(bad)throw bad.error;
-  [S.courses,,S.enr,S.modules,S.items,S.asg,S.subs,S.ann,S.tests,S.myExam,S.att]=q.map(r=>r.data||[]);
-  S.done=(q[11].data||[]).map(x=>x.ref_id);
+  [S.courses,,S.enr,S.modules,S.items,S.asg,S.comps,S.subs,S.ann,S.tests,S.myExam,S.att]=q.map(r=>r.data||[]);
+  S.done=(q[12].data||[]).map(x=>x.ref_id);
   S.staff={};q[1].data.forEach(p=>S.staff[p.id]=p);
   S.tests=S.tests.map(t=>({...t,qn:(t.questions||[]).length,questions:undefined}));
 }
@@ -350,7 +351,9 @@ const mySub=a=>S.subs.find(s=>s.assignment_id===a.id&&s.student_id===S.me.id);
 const studentsOf=cid=>S.enr.filter(e=>e.course_id===cid).map(e=>e.student_id);
 const testsOf=cid=>S.tests.filter(t=>t.course_id===cid&&(isStaff()||t.active));
 function liveState(it){const t=new Date(it.starts_at).getTime(),n=Date.now();if(n<t-15*60e3)return'Upcoming';if(n<t+90*60e3)return'Live now';return'Ended'}
-function examOpen(t){const n=Date.now();if(!t.active)return'closed';if(t.opens_at&&n<new Date(t.opens_at))return'notyet';if(t.closes_at&&n>new Date(t.closes_at))return'closed';return'open'}
+const checklistItems=cid=>S.items.filter(i=>i.course_id===cid&&i.kind==='checklist');
+const checklistDone=cid=>isStu()?checklistItems(cid).every(i=>S.done.includes(i.id)):true;
+function examOpen(t){const n=Date.now();if(!t.active)return'closed';if(t.require_checklist&&isStu()&&!checklistDone(t.course_id))return'checklist';if(t.opens_at&&n<new Date(t.opens_at))return'notyet';if(t.closes_at&&n>new Date(t.closes_at))return'closed';return'open'}
 function isDone(kind,obj){
   if(!isStu())return false;
   if(kind==='assign')return !!mySub(obj);
@@ -454,11 +457,11 @@ function coursePage(id,tab){
   const c=course(id);if(!c)return setPage('Course','<div class="page"><div class="card empty">This course does not exist, or you are not enrolled in it.</div></div>');
   L.set('last_'+c.id,Date.now());
   const T=teaches(c);
-  const tabs=[['course','Course'],...(T?[['participants','Participants']]:[]),['grades','Grades'],['forum','Announcements'],...(T?[['attendance','Attendance']]:[])];
+  const tabs=[['course','Course'],...(T?[['participants','Participants']]:[]),['grades','Grades'],['competencies','Competencies'],['forum','Announcements'],...(T?[['attendance','Attendance']]:[])];
   const nav=`<div class="secnav">${tabs.map(([k,l])=>`<a href="#/course/${esc(c.id)}/${k}" class="${tab===k?'on':''}">${l}</a>`).join('')}</div>`;
   if(tab!=='course'){
     setPage(c.code,nav+`<div class="page"><h1 class="ptitle">${esc(c.code)}:${esc(c.title)}</h1><div id="cb"></div>${footer()}</div>`);
-    ({participants:coursePeople,grades:courseGrades,forum:courseForum,attendance:courseAttendance}[tab]||courseGrades)(c,T,$('#cb'));return;
+    ({participants:coursePeople,grades:courseGrades,competencies:courseCompetencies,forum:courseForum,attendance:courseAttendance}[tab]||courseGrades)(c,T,$('#cb'));return;
   }
   const mods=S.modules.filter(m=>m.course_id===c.id);
   const as=S.asg.filter(a=>a.course_id===c.id),ts=testsOf(c.id);
@@ -500,12 +503,16 @@ function actRow(c,it,E){
   if(it.k==='forum')return `<div class="act" id="act-${esc(it.id)}"><div class="top"><div class="aico forum">${I.forum}</div><div class="nm"><a href="#/course/${esc(c.id)}/forum">Announcements</a></div><span class="badge">${S.ann.filter(a=>a.course_id===c.id).length} posts</span></div></div>`;
   if(it.k==='assign'){const a=it.o,s=isStu()?mySub(a):null;
     return `<div class="act" id="act-${esc(a.id)}"><div class="top"><div class="aico assign">${I.assign}</div><div class="nm"><a href="#/assignment/${esc(a.id)}">${esc(a.title)}</a><small>Assignment</small></div>${s?.marks!=null?`<span class="badge ok">Grade ${num(s.marks)}/${num(a.max_marks)}</span>`:''}${doneBtn('assign',a)}${E?`<button class="sm out" data-ea="${esc(a.id)}">Edit</button>`:''}</div>
-     <div class="dates"><p><b>Opened:</b> ${fmtLong(a.created_at)}</p><p><b>Due:</b> ${fmtLong(a.due_at)}</p></div></div>`}
+     <div class="dates"><p><b>Opened:</b> ${fmtLong(a.created_at)}</p><p><b>Due:</b> ${fmtLong(a.due_at)}</p>${a.close_at?`<p><b>Closed:</b> ${fmtLong(a.close_at)}</p>`:''}</div></div>`}
   if(it.k==='exam'){const t=it.o,st=examOpen(t),r=S.myExam.filter(x=>x.test_id===t.id),last=r[0];const canMore=!t.attempts_allowed||r.length<t.attempts_allowed;
     let btn='';if(isStu()){if(st==='open'&&canMore)btn=`<a href="${esc(examHref(t))}" target="_blank" rel="noopener" data-recx="${esc(t.id)}"><button class="pri sm" tabindex="-1">${last?.submitted_at?'Re-attempt quiz':'Attempt quiz'}</button></a>`}else btn=`<a href="${EXAM_URL}#admin" target="_blank" rel="noopener"><button class="out sm" tabindex="-1">Manage</button></a>`;
     return `<div class="act" id="act-${esc(t.id)}"><div class="top"><div class="aico quiz">${I.assign}</div><div class="nm">${esc(t.title)}<small>Quiz · ${t.qn} questions · Time limit ${t.duration} mins${t.attempts_allowed?' · Attempts allowed: '+t.attempts_allowed:''}</small></div>${last?.submitted_at&&last.released&&last.score!=null?`<span class="badge ok">Grade ${num(last.score)}/${num(last.total)}</span>`:''}${doneBtn('exam',t)}${btn}</div>
      ${t.info?`<div class="desc mut">${fx(t.info)}</div>`:''}
-     ${t.opens_at||t.closes_at||st!=='open'?`<div class="dates">${t.opens_at?`<p><b>Opens:</b> ${fmtLong(t.opens_at)}</p>`:''}${t.closes_at?`<p><b>Closes:</b> ${fmtLong(t.closes_at)}</p>`:''}${st!=='open'?`<div class="restr">${I.lock}<span>${st==='notyet'?`Not available unless: the quiz opens on <b>${fmtLong(t.opens_at)}</b>`:'This quiz is closed'}</span></div>`:''}</div>`:''}</div>`}
+     ${t.opens_at||t.closes_at||st!=='open'?`<div class="dates">${t.opens_at?`<p><b>Opens:</b> ${fmtLong(t.opens_at)}</p>`:''}${t.closes_at?`<p><b>Closes:</b> ${fmtLong(t.closes_at)}</p>`:''}${st!=='open'?`<div class="restr">${I.lock}<span>${st==='checklist'?'Not available unless: You complete the <b>Examination Mandatory Checklist</b>':st==='notyet'?`Not available unless: the quiz opens on <b>${fmtLong(t.opens_at)}</b>`:'This quiz is closed'}</span></div>`:''}</div>`:''}</div>`}
+  if(it.k==='item'&&it.o.kind==='checklist'){const i=it.o;const done=isDone('item',i);
+    return `<div class="act" id="act-${esc(i.id)}"><div class="top"><div class="aico quiz">${I.assign}</div><div class="nm">${esc(i.title)}<small>Mandatory declaration</small></div>${isStu()?(done?`<span class="done-b">${I.check} Completed</span>`:'<span class="badge warn">Required before the exam</span>'):''}${E?`<button class="sm out" data-ei="${esc(i.id)}">Edit</button><button class="sm del" data-di="${esc(i.id)}">Delete</button>`:''}</div>
+     ${i.body?`<div class="desc" style="background:var(--soft);border-radius:.4rem;padding:14px 16px">${fx(i.body)}</div>`:''}
+     ${isStu()?(done?'<p class="sm mut" style="margin:0">You accepted this declaration. You can now attempt the examination.</p>':`<label class="row" style="gap:10px;align-items:flex-start"><input type="checkbox" data-agree="${esc(i.id)}" style="width:18px;height:18px;margin-top:3px"><span>I have read and I agree to the declaration above, and I will abide by all the examination rules.</span></label>`):''}</div>`}
   const i=it.o;let act='',sub=KIND[i.kind];
   if(i.kind==='live'&&i.starts_at){const st=liveState(i);sub+=' · '+fmtDT(i.starts_at);
     act=(isStaff()?`<button class="sm out" data-att="${esc(i.id)}">${S.att.filter(a=>a.item_id===i.id).length} joined</button>`:'')+(st==='Ended'?'<span class="badge">Ended</span>':`<button class="sm ${st==='Live now'?'pri':'out'}" data-join="${esc(i.id)}">${st==='Live now'?'Join session':'Join link'}</button>`)}
@@ -526,12 +533,13 @@ function bindActs(c){
   M.querySelectorAll('[data-recx]').forEach(a=>a.addEventListener('click',()=>{const x=S.tests.find(z=>z.id===a.dataset.recx);recent({id:x.id,type:'exam',title:x.title,c:x.course_id,href:'#/course/'+x.course_id})}));
   M.querySelectorAll('[data-att]').forEach(b=>b.onclick=()=>{const it=S.items.find(i=>i.id===b.dataset.att);const ids=S.att.filter(a=>a.item_id===it.id).map(a=>a.student_id);const all=studentsOf(c.id);
     info('Attendance · '+it.title,`<p class="mut">${ids.length} of ${all.length} students joined.</p>${all.map(s=>`<div class="chk"><span class="badge ${ids.includes(s)?'ok':'bad'}">${ids.includes(s)?'Present':'Absent'}</span>${esc(S.staff[s]?.full_name||'Student')}</div>`).join('')}`)});
+  M.querySelectorAll('[data-agree]').forEach(b=>b.onchange=async()=>{if(b.checked){await markDone(b.dataset.agree,true);toast('Declaration accepted');coursePage(c.id,'course')}});
   bindJoin(M);
 }
 function itemForm(c,mid,it){
   const loc=v=>v?new Date(new Date(v).getTime()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16):'';
   modal(it?'Updating activity':'Add an activity or resource',`
-   <label class="field"><span>Type</span><select name="kind">${Object.entries({video:'Video lecture (YouTube)',live:'Live class (Meet / Zoom / Teams)',pdf:'File (PDF, notes)',link:'URL / reading',note:'Page (text)'}).map(([k,l])=>`<option value="${k}" ${it?.kind===k?'selected':''}>${l}</option>`).join('')}</select></label>
+   <label class="field"><span>Type</span><select name="kind">${Object.entries({video:'Video lecture (YouTube)',live:'Live class (Meet / Zoom / Teams)',pdf:'File (PDF, notes)',link:'URL / reading',note:'Page (text)',checklist:'Examination checklist / declaration'}).map(([k,l])=>`<option value="${k}" ${it?.kind===k?'selected':''}>${l}</option>`).join('')}</select></label>
    <label class="field"><span>Name</span><input name="title" required value="${esc(it?.title||'')}"></label>
    <label class="field"><span>Link</span><input name="url" type="url" placeholder="https://" value="${esc(it&&!it.url.startsWith('mat/')?it.url:'')}"></label>
    <label class="field"><span>…or upload a file</span><input name="file" type="file"></label>
@@ -549,9 +557,9 @@ function asgForm(c,a){
   const loc=v=>v?new Date(new Date(v).getTime()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16):'';
   modal(a?'Updating: Assignment':'Adding a new Assignment',`<label class="field"><span>Assignment name</span><input name="title" required value="${esc(a?.title||'')}"></label>
    <label class="field"><span>Description</span><textarea name="instructions" rows="4">${esc(a?.instructions||'')}</textarea></label>
-   <div class="row" style="align-items:flex-start"><label class="field" style="flex:1"><span>Due date</span><input name="due_at" type="datetime-local" required value="${loc(a?.due_at)}"></label><label class="field" style="width:140px"><span>Maximum grade</span><input name="max_marks" type="number" min="1" step="0.5" required value="${a?a.max_marks:10}"></label></div>
+   <div class="row" style="align-items:flex-start"><label class="field" style="flex:1"><span>Due date</span><input name="due_at" type="datetime-local" required value="${loc(a?.due_at)}"></label><label class="field" style="flex:1"><span>Cut-off / closed date (optional)</span><input name="close_at" type="datetime-local" value="${loc(a?.close_at)}"></label><label class="field" style="width:140px"><span>Maximum grade</span><input name="max_marks" type="number" min="1" step="0.5" required value="${a?a.max_marks:10}"></label></div>
    ${a?'<button type="button" class="del sm" id="dA">Delete this assignment</button>':''}`,
-  async f=>{const row={title:f.title.trim(),instructions:f.instructions.trim(),due_at:new Date(f.due_at).toISOString(),max_marks:+f.max_marks};
+  async f=>{const row={title:f.title.trim(),instructions:f.instructions.trim(),due_at:new Date(f.due_at).toISOString(),close_at:f.close_at?new Date(f.close_at).toISOString():null,max_marks:+f.max_marks};
     const r=a?await sb.from('lms_assignments').update(row).eq('id',a.id):await sb.from('lms_assignments').insert({...row,course_id:c.id});return r.error},
   form=>{const d=form.querySelector('#dA');if(d)d.onclick=()=>{$('#dlg').close();confirmDo('Delete this assignment?','All submissions for it will be deleted.',async()=>{const r=await sb.from('lms_assignments').delete().eq('id',a.id);if(!r.error&&location.hash.startsWith('#/assignment/'))location.hash='#/course/'+c.id;return r.error})}},null,'Save and return to course');
 }
@@ -598,6 +606,18 @@ async function courseGrades(c,T,el){
   ${rows.map(r=>`<tr><td><b>${esc(r.s.full_name)}</b><br><span class="sm mut">${esc(r.s.roll)}</span></td>${r.cells.map(x=>`<td>${x}</td>`).join('')}${r.ec.map(x=>`<td>${x}</td>`).join('')}<td>${r.pct==null?'-':`<b>${r.pct} %</b>`}</td></tr>`).join('')||'<tr><td class="empty" colspan="9">No students enrolled.</td></tr>'}</tbody></table></div><p class="sm mut">Quiz columns show each student's best submitted score, matched by roll number.</p></div>`;
   $('#dl').onclick=()=>{const u=URL.createObjectURL(new Blob(['﻿'+csv()],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download=c.code+' grades.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
 }
+function courseCompetencies(c,T,el){
+  const cps=S.comps.filter(x=>x.course_id===c.id);
+  el.innerHTML=`<div class="card"><div class="row" style="margin-bottom:14px"><h3 class="bt" style="margin:0;flex:1">Course competencies</h3>${T?'<button class="pri" id="nk">Add competency</button>':''}</div>
+   <p class="mut sm" style="margin:0 0 10px">The skills a student is expected to demonstrate in this course.</p>
+   <div class="scroll"><table><thead><tr><th style="width:40px">#</th><th>Competency</th><th>Description</th>${T?'<th></th>':''}</tr></thead><tbody>
+   ${cps.map((k,i)=>`<tr><td>${i+1}</td><td><b>${esc(k.title)}</b></td><td>${esc(k.description)}</td>${T?`<td><div class="row"><button class="sm out" data-ek="${esc(k.id)}">Edit</button><button class="sm del" data-dk="${esc(k.id)}">Delete</button></div></td>`:''}</tr>`).join('')||`<tr><td colspan="${T?4:3}" class="empty">No competencies have been added for this course yet.</td></tr>`}</tbody></table></div></div>`;
+  const kf=(k)=>modal(k?'Edit competency':'Add competency',`<label class="field"><span>Competency</span><input name="title" required value="${esc(k?.title||'')}"></label><label class="field"><span>Description</span><textarea name="description" rows="3">${esc(k?.description||'')}</textarea></label>`,
+    async f=>{const row={title:f.title.trim(),description:f.description.trim()};const r=k?await sb.from('lms_competencies').update(row).eq('id',k.id):await sb.from('lms_competencies').insert({...row,course_id:c.id,position:cps.length+1});return r.error});
+  const nk=$('#nk');if(nk)nk.onclick=()=>kf();
+  el.querySelectorAll('[data-ek]').forEach(b=>b.onclick=()=>kf(cps.find(x=>x.id===b.dataset.ek)));
+  el.querySelectorAll('[data-dk]').forEach(b=>b.onclick=()=>confirmDo('Delete this competency?','',async()=>(await sb.from('lms_competencies').delete().eq('id',b.dataset.dk)).error));
+}
 function courseAttendance(c,T,el){
   const lives=S.items.filter(i=>i.course_id===c.id&&i.kind==='live'&&i.starts_at).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));const studs=studentsOf(c.id);const past=lives.filter(l=>new Date(l.starts_at)<new Date()).length;
   el.innerHTML=`<div class="card"><h3 class="bt">Attendance</h3><p class="mut sm">A student is marked present when they press “Join” on a live class.</p><div class="scroll"><table><thead><tr><th>Student</th>${lives.map(l=>`<th>${esc(l.title)}<br><span class="mut" style="font-weight:400">${fmtDT(l.starts_at)}</span></th>`).join('')}<th>Total</th></tr></thead><tbody>
@@ -610,7 +630,7 @@ async function assignmentPage(id,mode){
   const c=course(a.course_id),T=teaches(c);recent({id:a.id,type:'assign',title:a.title,c:a.course_id,href:'#/assignment/'+a.id});
   const nav=`<div class="secnav"><a href="#/course/${esc(c.id)}">Course</a>${T?`<a href="#/course/${esc(c.id)}/participants">Participants</a>`:''}<a href="#/course/${esc(c.id)}/grades">Grades</a></div>`;
   const head=`<p class="sm" style="margin:0 0 6px"><a href="#/course/${esc(c.id)}">${esc(c.code)}</a> / ${esc(a.title)}</p><h1 class="ptitle">${esc(a.title)}</h1>
-  <div class="card" style="margin-bottom:20px"><div class="dates" style="margin-bottom:14px"><p><b>Opened:</b> ${fmtLong(a.created_at)}</p><p><b>Due:</b> ${fmtLong(a.due_at)}</p></div>${T&&editing()?'<div class="row" style="margin-bottom:10px"><button class="out sm" id="ea">Edit settings</button></div>':''}<div class="desc">${fx(a.instructions)}</div></div>`;
+  <div class="card" style="margin-bottom:20px"><div class="dates" style="margin-bottom:14px"><p><b>Opened:</b> ${fmtLong(a.created_at)}</p><p><b>Due:</b> ${fmtLong(a.due_at)}</p>${a.close_at?`<p><b>Closed:</b> ${fmtLong(a.close_at)}</p>`:''}</div>${T&&editing()?'<div class="row" style="margin-bottom:10px"><button class="out sm" id="ea">Edit settings</button></div>':''}<div class="desc">${fx(a.instructions)}</div></div>`;
   if(T){
     setPage(c.code,nav+`<div class="page">${head}<div id="ab"><div class="card"><p class="mut">Loading…</p></div></div>${footer()}</div>`);
     const ea=$('#ea');if(ea)ea.onclick=()=>asgForm(c,a);
@@ -688,7 +708,7 @@ function examsPage(){
   <div class="card" style="margin-bottom:20px"><div class="scroll"><table class="stack"><thead><tr><th>Quiz</th><th>Course</th><th>Opens</th><th>Closes</th><th>Time limit</th><th></th></tr></thead><tbody>
   ${ts.map(t=>{const c=course(t.course_id),st=examOpen(t),r=S.myExam.filter(x=>x.test_id===t.id),canMore=!t.attempts_allowed||r.length<t.attempts_allowed;
     return `<tr><td><b>${esc(t.title)}</b><br><span class="sm mut">${t.qn} questions</span></td><td>${c?`<a href="#/course/${esc(c.id)}">${esc(c.code)}</a>`:'—'}</td><td>${t.opens_at?fmtDT(t.opens_at):'—'}</td><td>${t.closes_at?fmtDT(t.closes_at):'—'}</td><td>${t.duration} mins</td>
-    <td>${isStu()?(st==='open'&&canMore?`<a href="${esc(examHref(t))}" target="_blank" rel="noopener"><button class="pri sm" tabindex="-1">${r.length?'Re-attempt':'Attempt quiz'}</button></a>`:st==='notyet'?`<span class="badge">${I.lock} Not open yet</span>`:st==='closed'?'<span class="badge">Closed</span>':'<span class="badge ok">Attempted</span>'):`<span class="badge ${st==='open'?'ok':''}">${st==='open'?'Open':st==='notyet'?'Scheduled':'Closed'}</span>`}</td></tr>`}).join('')||'<tr><td colspan="6" class="empty">No quizzes</td></tr>'}</tbody></table></div></div>
+    <td>${isStu()?(st==='open'&&canMore?`<a href="${esc(examHref(t))}" target="_blank" rel="noopener"><button class="pri sm" tabindex="-1">${r.length?'Re-attempt':'Attempt quiz'}</button></a>`:st==='checklist'?`<span class="badge">${I.lock} Complete checklist first</span>`:st==='notyet'?`<span class="badge">${I.lock} Not open yet</span>`:st==='closed'?'<span class="badge">Closed</span>':'<span class="badge ok">Attempted</span>'):`<span class="badge ${st==='open'?'ok':''}">${st==='open'?'Open':st==='notyet'?'Scheduled':st==='checklist'?'Checklist required':'Closed'}</span>`}</td></tr>`}).join('')||'<tr><td colspan="6" class="empty">No quizzes</td></tr>'}</tbody></table></div></div>
   ${isStu()?`<div class="card"><h3 class="bt" style="font-size:20px">Summary of your previous attempts</h3>${res.length?`<div class="scroll"><table><thead><tr><th>Quiz</th><th>Attempt</th><th>Completed</th><th>Grade</th></tr></thead><tbody>${res.map(r=>`<tr><td>${esc(r.title)}</td><td>${r.attempt_no}</td><td>${fmtLong(r.submitted_at)}</td><td>${r.released&&r.score!=null?`<b>${num(r.score)}</b> / ${num(r.total)}`:'Not yet available'}</td></tr>`).join('')}</tbody></table></div>`:`<p class="empty">No attempts yet.${S.me.roll?'':' Ask the administrator to add your roll number to your profile so your results appear here.'}</p>`}</div>`:''}${footer()}</div>`);
 }
 

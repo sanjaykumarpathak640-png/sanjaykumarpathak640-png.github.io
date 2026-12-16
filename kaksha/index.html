@@ -92,8 +92,9 @@ h3.bt{font-size:22px;font-weight:600;margin-bottom:14px}
 .qlinks a:hover{background:var(--soft);text-decoration:none}
 .qlinks a .qi{width:30px;height:30px;color:var(--pri);flex:none;display:grid;place-items:center}
 .qlinks a .qi svg{width:26px;height:26px}
-.welcome{text-align:center;padding:6px 0 14px}
-.welcome b{font-size:18px}
+.welcome{text-align:center;padding:4px 0 16px;color:var(--ok);font-weight:600}
+.qlinks{max-width:none}
+.qlinks a{padding:10px 6px}
 .mylist svg{width:20px;height:20px;flex:none}
 .tl .day{font-weight:700;font-size:14px;margin:14px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
 .tl .ev{display:flex;gap:12px;align-items:center;padding:8px 0}
@@ -412,7 +413,7 @@ function dashboard(){
   const pend=isStu()?S.asg.filter(a=>cs.some(c=>c.id===a.course_id)&&!mySub(a)).length:S.subs.filter(s=>s.marks==null&&S.asg.some(a=>a.id===s.assignment_id&&cs.some(c=>c.id===a.course_id))).length;
   setPage('Dashboard',`<div class="page"><div class="row"><h1 class="ptitle" style="flex:1">Dashboard</h1>${showDrawer?'':'<button class="out sm" id="opD">Open block drawer</button>'}</div>
   <div class="dash ${showDrawer?'':'nodrawer'}"><div style="display:grid;gap:24px">
-   <div class="card"><div class="welcome"><b>${esc((S.me.full_name||'').split(' ').filter(w=>!/^dr\\.?$/i.test(w))[0]||'there')}, welcome back to Kaksha</b><div class="sm mut">${esc(S.me.program||(S.me.role==='student'?'Student':S.me.role))}</div></div>
+   <div class="card"><h3 class="bt" style="margin-bottom:6px">Quick access</h3><div class="welcome">${esc((S.me.full_name||'').split(' ').filter(w=>!/^dr\\.?$/i.test(w))[0]||'there')}, you are logged in to the Kaksha hybrid learning portal</div>
      <div class="qlinks"><a href="#/announcements"><span class="qi">${I.bellw}</span>Announcements &amp; notices</a><a href="#/calendar"><span class="qi">${I.calw}</span>My calendar &amp; live classes</a><a href="${EXAM_URL}" target="_blank" rel="noopener"><span class="qi">${I.examw}</span>Secure exam portal</a>${isStu()?`<a href="#/grades"><span class="qi">${I.drive}</span>My grades</a>`:''}<a href="#/profile"><span class="qi">${I.gearw}</span>Profile &amp; settings</a></div></div>
    <div class="card"><h3 class="bt">My courses</h3><div class="mylist">${cs.map(c=>`<a href="#/course/${esc(c.id)}">${I.cap}${esc(c.code)}: ${esc(c.title)}</a>`).join('')||'<p class="empty">You are not enrolled in any course.</p>'}</div></div>
    <div class="card"><div class="row" style="margin-bottom:4px"><h3 class="bt" style="margin:0;flex:1">Timeline</h3>
